@@ -1,7 +1,16 @@
-The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html)
+_The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is a world-class compression expert and has implemented many parameters within ZPAQ which, for simplicity, I will call voodoo.If you don't know what you're talking about ... don't worry, it's pretty normal_
+'''
+Hint: -m0 = no compression (only deduplication), use with encrypted container ex. TrueCrypt, VMDHx  
+-m1 = default. Fast and no too much RAM used. Highly suggested ex vmdk  
+-m2 = better compression than -m1, slower, more RAM. Use on DOC, XLS etc  
+-m3 = good compression, but much RAM needed  
+-m4 = very good compression, huge RAM  
+-m5 = paranoid-level, too slow and too much RAM for practical use
+'''
 
--mtype[Blocksize[.pre[.arg][comp[.arg]]...]]
--method type[Blocksize[.pre[.arg][comp[.arg]]...]]
+
+-mtype[Blocksize[.pre[.arg][comp[.arg]]...]]  
+-method type[Blocksize[.pre[.arg][comp[.arg]]...]]  
 With add, select a compression method. type may be 0, 1, 2, 3, 4, 5, x, or s. The optional Blocksize may be 0..11, written with no space after the type, like -m10 or -method 511. The remaining arguments, separated by periods or commas without spaces, are only allowed for types x or s, for example -mx4.3ci1.
 
 If type is numeric, then higher numbers compress better but are slower. The default is -m1. It is recommended for backups. -m2 compresses slower but decompresses just as fast as 1. It is recommended for archives to be compressed once and decompressed many times, such as downloads. -m0 stores with deduplication but no further compression.
