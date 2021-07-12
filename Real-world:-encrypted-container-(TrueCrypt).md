@@ -25,10 +25,10 @@ _But with zpaqfranz ONLY the differences will be added, maintaining the "from al
 
 ### zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\myvolume  -force -method 0 -checksum -pakka -test
 
-    k:\test\cloud\provona.zpaq  = the output file
-    e:\parte\myvolume = the giant unmounted file
-    -force = do not care of timestamp (TrueCrypt does not change)
-    -method 0 = do not compress (only deduplicate). You can't compress encrypted data
-    -pakka = smart ETA (or use -noeta for batch)
-    -test = verify just after add
+k:\test\cloud\provona.zpaq  = the output file
+e:\parte\myvolume = the giant unmounted file
+-force = do not care of timestamp (TrueCrypt does not change)
+-method 0 = do not compress (only deduplicate). You can't compress encrypted data
+-pakka = smart ETA (or use -noeta for batch)
+-test = verify just after add
 
