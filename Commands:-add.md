@@ -93,19 +93,14 @@ _-until is rather risky with add. For backward compatibility is maintained, but 
 
 ## **-timestamp X**  
 Setting version datetime @X, ex 2021-12-30_01:03:04 to freeze zfs snapshots.
-ust be monotonic. increasing (v[i+1].date>v[i]+date)
+Must be monotonic increasing (v[i+1].date>v[i]+date)
 
-## -find
-## -replace
-
-## **-forcewindows **  
-Store ADS stuff             (default: NO)
+## -find pippo
+## -replace pluto
+Find and replace strings into filenames from "pippo" to "pluto", useful to "sterilize" headers of filename, for easy checking, comparing and extracting in different OS (ex. Linux vs Windows etc)
 
 ## **-xls**  
 Do NOT force adding of .XLS (default: NO)
-
-## **-forcezfs**  
-Do NOT ignore .zfs          (default: YES)
 
 ## **-715**  
 Runs just about like 7.15
@@ -150,7 +145,7 @@ Force to NOT ignore .zfs (typycally FreeBSD snapshots)
 Force to NOT ignore "@Recently-Snapshot" and "@Recycle"
 
 ## forcewindows
-Force to NOT ignore "System Volume Information" and "$RECYCLE.BIN"
+Force to NOT ignore "System Volume Information" and "$RECYCLE.BIN" and the ADS (alternate data stream)
 
 ## nopath
 Do not store the full path when adding
