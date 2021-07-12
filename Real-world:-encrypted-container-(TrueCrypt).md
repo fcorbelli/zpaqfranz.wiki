@@ -32,3 +32,13 @@ e:\parte\myvolume = the giant unmounted file
 -pakka = smart ETA (or use -noeta for batch)
 -test = verify just after add
 ```
+Now you will get a k:\test\cloud\provona.zpaq backup of the e:\parte\myvolume, 30GB (in our example).
+The next day we will mount the volume as f:\ write something (ex. 100MB) etc, unmount
+Then, again
+### zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\myvolume  -force -method 0 -checksum -pakka -test
+
+What will happen?
+The k:\test\cloud\provona.zpaq file will grow for (say) 100MB, becoming 30.1GB, and again for the next days.
+
+Conventional archivers require 30GB x day growing very quickly to unfeasible size.
+zpaqfranz, instead, after the first "big" run will consume as little as possible space, maintaining all the data
