@@ -14,11 +14,11 @@ zpaqfranz a z:\3.zpaq c:\nz\ -test
 
 ### Add two files:                       
 zpaqfranz a z:\4.zpaq.zpaq c:\vecchio.sql r:\1.txt  
-_Note: files, not folders
+_Note: files, not folders_
 
 ### Add as zpaq 7.15 (no checksum):      
 zpaqfranz a z:\5.zpaq c:\audio -715  
-_Disable zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), do not ignore .zfs and ADS etc
+_Disable zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), do not ignore .zfs and ADS etc_
 
 ### Add and mark version:                
 zpaqfranz a z:\6.zpaq c:\data\* -comment first_copy
