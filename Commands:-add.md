@@ -4,7 +4,9 @@ If a name is a directory, then it recursively includes all files and subdirector
 In Windows, files may contain wildcards * and ? in the last component of the path (after the last slash). * matches any string and ? matches any character. 
 In Unix/Linux, wildcards are expanded by the shell, which has the same effect.
 
-A change is an addition, update, or deletion of any file or directory in files or any of its subdirectories to any depth. A file or directory is considered changed if its size or last-modified date (with 1 second resolution), or Windows attributes or Unix/Linux permissions (if saved) differ between the internal and external versions. File contents are not compared. If the attributes but not the date has changed, then the attributes are updated in the archive with the assumption that the file contents have not changed.
+A change is an addition, update, or deletion of any file or directory in files or any of its subdirectories to any depth. A file or directory is considered changed if its size or last-modified date (with 1 second resolution), or Windows attributes or Unix/Linux permissions (if saved) differ between the internal and external versions. File contents are not compared. If the attributes but not the date has changed, then the attributes are updated in the archive with the assumption that the file contents have not changed.  
+
+**By default every .XLS file is forcibily added (check of datetime is not reliable for ancient XLS to detect changes). Can be disabled by -xls**
 
 Files are added by splitting them into fragments along content-dependent boundaries, computing their SHA-1 hashes, and comparing with hashes already stored in the archive. If the hash matches, it is assumed that the fragments are identical and only a pointer to the previous compressed fragment is saved.  
 zpaqfranz, by default, double-check against SHA-1 collisions with CRC-32: in this case a blocking error (GURU) is throwed.  
@@ -12,8 +14,9 @@ Unmatched fragments are packed into blocks, compressed, and appended to the arch
 **This is extremely important: only the final portion of the .zpaq archive is modified, all the initial part remains the same. This allows you to use mechanisms such as rsync --append to transfer only the modified portion of the data, instead of the entire file.**
 
 For each added or updated file or directory, the following information is saved in the archive: the compressed contents, fragment hashes, the file or directory name as it appears in files plus any trailing path, the last-modified date with 1 second resolution, and the Unix/Linux permissions or Windows attributes, **CRC-32 and XXH3 of entire file**.  
-Other metadata such as owner, group, ACLs, last access time, etc. are not saved. Symbolic links are not saved or followed. Hard links are followed as if they were ordinary files. Special file types such as devices, named pipes, and named sockets are not saved. The 64 bit Windows version will **NOT** save alternate data streams (ADS) if not forced to.  
-**By default files with .zfs into the path will be ignored; .xls files they are always appended to the file, ignoring short checks**
+Other metadata such as owner, group, ACLs, last access time, etc. are not saved. Symbolic links are not saved or followed. Hard links are followed as if they were ordinary files. Special file types such as devices, named pipes, and named sockets are not saved. The 64 bit Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715).  
+**By default files with .zfs into the path will be ignored; .xls files they are always appended to the file, ignoring short checks. Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier for you to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no duplication check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until**
+
 
 If any file cannot be read (e.g. permission denied), then it is skipped and a warning is reported. However, other files are still added and the update is still valid.
 
@@ -33,6 +36,9 @@ As the archive is updated, the program will report the percent complete, estimat
 
 
 ## Specific switches
+
+### -test
+Run a thorough check of all added files, re-reading them from the filesystem. This gives ample guarantees, but slows down the procedure, especially if you are operating on a network
 
 ### **-f**  
 ### **-force**  
