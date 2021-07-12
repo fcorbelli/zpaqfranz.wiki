@@ -1,4 +1,4 @@
-**zpaqfranz is excellent for making backups of encrypted or unencrypted volumes, such as TrueCrypt/VeraCrypt, Microsoft VHD/VHDx, virtual vmdk/vbox  **
+# zpaqfranz is excellent for making backups of encrypted or unencrypted volumes, such as TrueCrypt/VeraCrypt, Microsoft VHD/VHDx, virtual vmdk/vbox
 
 _To be sure of making a reliable backup of some data, it is possible to adopt a particular but effective strategy (we will refer to Windows but it is the same for other systems)_
 
