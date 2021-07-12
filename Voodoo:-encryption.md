@@ -10,4 +10,6 @@ An archive is encrypted with AES-256 in CTR mode. The password is strengthened u
 
 Encryption provides secrecy but not authentication. An attacker who knows or can guess any bits of the plaintext can set them without knowing the key.
 
-### Hint: use a LONG password
+### Hint: better to use a LONG password, instead of a short "strange" one
+_!Ab1 have a search space of ~8 x 10^7_  
+_betterlongthanshort ~ 8 x 10^26_
