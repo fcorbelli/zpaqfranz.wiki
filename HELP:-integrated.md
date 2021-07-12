@@ -34,3 +34,14 @@ will show the help for the a (add) command
 zpaqfranz -? voodoo
 ```
 will show the help for the voodoo switches
+
+
+### Same thing for embedded examples
+```
+zpaqfranz -he
+zpaqfranz -helpe
+zpaqfranz -examples
+zpaqfranz -example
+zpaqfranz -examples l
+```
+examples for the l (list) command
