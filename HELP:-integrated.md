@@ -48,3 +48,9 @@ zpaqfranz -example
 zpaqfranz -examples l
 ```
 _examples for the l (list) command_
+
+### Diffs against 7.15
+
+```
+zpaqfranz -diff
+```
