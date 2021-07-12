@@ -11,7 +11,7 @@ Multi-part archive name               | ????? => "test_?????.zpaq"
  -h: Long help (-?)       -diff: against zpaq 715     -examples: common examples
  Help parameter: a c d dir f i k l m n r s sha1 t utf x z franz main normal voodoo
 ```
-### It is possible to get the (very) long help with 
+### It is possible to get the (very) long help with one of this
 ```
 zpaqfranz -h
 zpaqfranz h
@@ -21,4 +21,16 @@ zpaqfranz help
 zpaqfranz -help
 zpaqfranz --help
 ```
-
+### You can ask for a single help (remember the last line of default's help)
+```
+ Help parameter: a c d dir f i k l m n r s sha1 t utf x z franz main normal voodoo
+```
+### For example
+```
+zpaqfranz -? a
+```
+will show the help for the a (add) command
+```
+zpaqfranz -? voodoo
+```
+will show the help for the voodoo switches
