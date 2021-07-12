@@ -3,8 +3,8 @@ _The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is
 ### Short version: 
 
     -m0 = no compression (only deduplication), use with encrypted container ex. TrueCrypt, VMDHx, MP4, MKV etc
-    -m1 = default. Fast and no too much RAM used. Highly suggested ex vmdk  
-    -m2 = better compression than -m1, slower, more RAM. Use on DOC, XLS etc  
+    -m1 = default. Fast and no too much RAM used. Highly suggested ex vmdk    
+    -m2 = better compression than -m1, slower, more RAM. Use on DOC, XLS etc. Compresses slower but decompresses just as fast as 1. It is recommended for archives to be compressed once and decompressed many times, such as downloads.
     -m3 = good compression, but much RAM needed  
     -m4 = very good compression, huge RAM  
     -m5 = placebo-level, too slow and too much RAM for practical use
@@ -15,7 +15,7 @@ _The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is
 **-method type[Blocksize[.pre[.arg][comp[.arg]]...]]**  
 With add, select a compression method. type may be 0, 1, 2, 3, 4, 5, x, or s. The optional Blocksize may be 0..11, written with no space after the type, like -m10 or -method 511. The remaining arguments, separated by periods or commas without spaces, are only allowed for types x or s, for example -mx4.3ci1.
 
-If type is numeric, then higher numbers compress better but are slower. The default is -m1. It is recommended for backups. -m2 compresses slower but decompresses just as fast as 1. It is recommended for archives to be compressed once and decompressed many times, such as downloads. -m0 stores with deduplication but no further compression.
+If type is numeric, then higher numbers compress better but are slower. 
 
 Blocksize says to pack fragments into blocks up to 2^Blocksize MiB. Using larger blocks can improve compression but require more memory and may be slower because each block is compressed or decompressed by a separate thread. The memory requirement is up to 8 times Blocksize per thread for levels up to 4 and 16 times block size per thread for level 5. The default Blocksize is 4 (16 MiB) for types 0 and 1, and 6 (64 MiB) otherwise.
 
@@ -24,12 +24,12 @@ Types x and s are for experimental use. Normally, zpaq selects different methods
     -method x6.3ci1
 selects a journaling archive (x), block size 2^6 = 64 MiB, BWT transform (3), an order 0 ICM (c), and order 1 ISSE (i1). (zpaq normally selects this method for level 3 text compression). type is as follows.
 
-x
+**x**  
 Selects normal (journaling) mode. Files are split into fragments, deduplicated, packed into blocks, and compressed by the method described. The compressed blocks are preceded by a transaction header giving the date of the update. The blocks are followed by a list of fragment hashes and sizes and a list of files added, updated, or deleted. Each added or updated file lists the last-modifed date, attributes, and a list of fragment IDs.
 
-s
-Selectes streaming mode for single-pass extraction and compatibility with zpaq versions prior to 6.00 (2012). Streaming archives do not support deduplication or rollback. Files are split into fragments of size 2^blocksize MiB - 4 KiB. Each file or fragment is compressed in a separate block with no attempt at deduplication. The file name, date, and attributes are stored in the header of the first fragment. The hashes are stored in the trailers of each block. There is no transaction block to allow rollback. Files are added to the previously dated update. Streaming mode with -index is an error.  
-_Strongly DEPRECATED_
+**s**  
+Selects streaming mode for single-pass extraction and compatibility with zpaq versions prior to 6.00 (2012). Streaming archives do not support deduplication or rollback. Files are split into fragments of size 2^blocksize MiB - 4 KiB. Each file or fragment is compressed in a separate block with no attempt at deduplication. The file name, date, and attributes are stored in the header of the first fragment. The hashes are stored in the trailers of each block. There is no transaction block to allow rollback. Files are added to the previously dated update. Streaming mode with -index is an error.  
+### _Strongly DEPRECATED_
 
 **pre[.min1.min2.depth.size[.lookahead]]**  
 pre selects a pre/post processing step before context modeling as follows.
