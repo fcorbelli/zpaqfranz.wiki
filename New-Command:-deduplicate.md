@@ -10,8 +10,8 @@ zpaqfranz d z:\thefolder\ -verbose
 
 
 ### Deduplicate WITHOUT MERCY!          
-zpaqfranz d z:\thefolder\ -force
-Do the "wet run"
+zpaqfranz d z:\thefolder\ -force  
+Do the "wet run", with a captcha
 
 ### Show duplicate using SHA-256 instead of XXH3
 zpaqfranz d z:\thefolder\ -sha256 -verbose
