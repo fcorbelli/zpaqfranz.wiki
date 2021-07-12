@@ -1,16 +1,18 @@
 _The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is a world-class compression expert and has implemented many parameters within ZPAQ which, for simplicity, I will call voodoo.If you don't know what you're talking about ... don't worry, it's pretty normal_
-'''
-Hint: -m0 = no compression (only deduplication), use with encrypted container ex. TrueCrypt, VMDHx  
--m1 = default. Fast and no too much RAM used. Highly suggested ex vmdk  
--m2 = better compression than -m1, slower, more RAM. Use on DOC, XLS etc  
--m3 = good compression, but much RAM needed  
--m4 = very good compression, huge RAM  
--m5 = paranoid-level, too slow and too much RAM for practical use
-'''
+
+### Short version: 
+
+    -m0 = no compression (only deduplication), use with encrypted container ex. TrueCrypt, VMDHx, MP4, MKV etc
+    -m1 = default. Fast and no too much RAM used. Highly suggested ex vmdk  
+    -m2 = better compression than -m1, slower, more RAM. Use on DOC, XLS etc  
+    -m3 = good compression, but much RAM needed  
+    -m4 = very good compression, huge RAM  
+    -m5 = placebo-level, too slow and too much RAM for practical use
 
 
--mtype[Blocksize[.pre[.arg][comp[.arg]]...]]  
--method type[Blocksize[.pre[.arg][comp[.arg]]...]]  
+
+**-mtype[Blocksize[.pre[.arg][comp[.arg]]...]]**  
+**-method type[Blocksize[.pre[.arg][comp[.arg]]...]]**  
 With add, select a compression method. type may be 0, 1, 2, 3, 4, 5, x, or s. The optional Blocksize may be 0..11, written with no space after the type, like -m10 or -method 511. The remaining arguments, separated by periods or commas without spaces, are only allowed for types x or s, for example -mx4.3ci1.
 
 If type is numeric, then higher numbers compress better but are slower. The default is -m1. It is recommended for backups. -m2 compresses slower but decompresses just as fast as 1. It is recommended for archives to be compressed once and decompressed many times, such as downloads. -m0 stores with deduplication but no further compression.
@@ -26,9 +28,10 @@ x
 Selects normal (journaling) mode. Files are split into fragments, deduplicated, packed into blocks, and compressed by the method described. The compressed blocks are preceded by a transaction header giving the date of the update. The blocks are followed by a list of fragment hashes and sizes and a list of files added, updated, or deleted. Each added or updated file lists the last-modifed date, attributes, and a list of fragment IDs.
 
 s
-Selectes streaming mode for single-pass extraction and compatibility with zpaq versions prior to 6.00 (2012). Streaming archives do not support deduplication or rollback. Files are split into fragments of size 2^blocksize MiB - 4 KiB. Each file or fragment is compressed in a separate block with no attempt at deduplication. The file name, date, and attributes are stored in the header of the first fragment. The hashes are stored in the trailers of each block. There is no transaction block to allow rollback. Files are added to the previously dated update. Streaming mode with -index is an error.
+Selectes streaming mode for single-pass extraction and compatibility with zpaq versions prior to 6.00 (2012). Streaming archives do not support deduplication or rollback. Files are split into fragments of size 2^blocksize MiB - 4 KiB. Each file or fragment is compressed in a separate block with no attempt at deduplication. The file name, date, and attributes are stored in the header of the first fragment. The hashes are stored in the trailers of each block. There is no transaction block to allow rollback. Files are added to the previously dated update. Streaming mode with -index is an error.  
+_Strongly DEPRECATED_
 
-pre[.min1.min2.depth.size[.lookahead]]
+**pre[.min1.min2.depth.size[.lookahead]]**  
 pre selects a pre/post processing step before context modeling as follows.
 
     0 = no preprocessing
@@ -54,7 +57,7 @@ specifies 64 MiB blocks (6), variable length LZ77 without E8E9 (1), minimum matc
 
 comp specifies a component of a context model. If this section is empty, then no further compression is performed. Otherwise the block is compressed by an array of components. Each component takes a context and possibly the outputs of earlier components, and outputs a prediction, a probability that the next bit of input is a 1. The final prediction is used to arithmetic code the bit. Components normally allocate memory equal to the block size, or less for smaller contexts as needed. Components are as follows:
 
-c[.maxcount[.offset[.mask]...]]
+**c[.maxcount[.offset[.mask]...]]**
 Specifies a context model (CM), or indirect context model (ICM). A CM maps a context hash to a prediction by looking up the context in a table, and then adjusts the prediction to reduce the coding error by 1/count, where count is bounded by maxcount x 4, and maxcount is in 1..255.
 
 If maxcount is 0, then specify an ICM. An ICM maps a context to a state representing two bit counts and the most recent bit. That state is mapped to a prediction and updated at a fixed rate. An ICM adapts faster to changing statistics. A CM with a high count compresses stationary data better. The default is 0 (ICM).
@@ -67,20 +70,22 @@ Each mask is ANDed with previous bytes. For example, c0.0.255.255.255 is an ICM 
 
 A mask greater than 1000 is shorthand for mask - 1000 zeros. For example, the sparse context c0.0.255.1003.255 is equivalent to c0.0.255.0.0.0.255.
 
-m[size[.rate]]
+**m[size[.rate]]**  
 Specifies a MIX (mixer). A MIX computes a weighted average of the predictions of all previous components. (The averaging is in the logistic domain: log(p / (1 - p))). The weights are then adjusted in proportion to rate (0..255) to reduce the prediction error. A size bit context can be used to select a set of weights to be used. The first 8 bits of context are the previously coded bits of the current byte. The default is m8.24. A MIX with n inputs requires 4n x 2^size bytes of memory.
 
-t[size[.rate]]
+**t[size[.rate]]**  
 Specifies a MIX2. A MIX2 is like a MIX except that it takes only the last 2 components as input, and its weights are constrained to add to 1. A MIX2 requires 4 x 2^size bytes of memory. The default is t8.24.
 
-s[size[.mincount[.maxcount]]]
+**s[size[.mincount[.maxcount]]]**  
 Specifes a SSE (secondary symbol estimator). A SSE takes the last size bits of context and the quantized and interpolated prediction of the previous component as input to output an adjusted prediction. The output is adjusted to reduce the prediction error by 1/count, where the count is constrained between mincount and 4 x maxcount. The default is s8.32.255.
 
-iorder[.increment]...
+**iorder[.increment]...**  
 Specifies an ISSE (indirect secondary symbol estimator) chain. An ISSE adjusts the predition of the previous component by mixing it with a constant 1. The pair of mixing weights is selected by a bit history state (like an ICM). The bit history is selected by a hash of the last order bytes hashed together with the context of the previous component. Each increment specifies an additional ISSE whose context order is increased by increment. For example, ci1.1.2 specifies an order 0 ICM and order 1, 2, and 4 ISSEs.
 
-w[order[.A[.Z[.cap[.mul[.mem]]]]]]
+**w[order[.A[.Z[.cap[.mul[.mem]]]]]]**  
 Specifies an ICM-ISSE chain of length order taking as contexts the hashes of the last 1, 2, 3..., order whole words. A word is defined as a sequence of characters in the range A to A + Z - 1, ANDed with cap before hashing. The hash H is updated by byte c as H := (H x mul + c) (mod 2^(blocksize + 24 - mem)). Each component requires 2^(blocksize - mem) MiB. The default is w1.65.26.223.20.0, which defines a word as 65..90 (A..Z). ANDing with 223 converts to upper case before hashing. mul = 20 has the effect of shifting 2 bits left. For typical block sizes (28 or 30 bit H), the word hash depends on the last 14 or 15 letters.
 
-a[mul[.bmem][.hmem]]]
+**a[mul[.bmem][.hmem]]]**  
 Specifies a MATCH. A MATCH searches for a past matching context and predicts whatever bit came next. The search is done by updating a context hash H with byte c by H := H x mul + c (mod 2^(blocksize + 18 - hmem)). A MATCH uses 2^(blocksize - bmem) MiB history buffer and a 2^(blocksize - hmem) MiB hash table. The default is a24.0.0. If blocksize is 6, then H is 24 bits. mul = 24 shifts 4 bits left, making the context hash effectively order 6.
+
+### VERY short version: leave the default on :)
