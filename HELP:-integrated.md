@@ -33,15 +33,18 @@ will show the help for the a (add) command
 ```
 zpaqfranz -? voodoo
 ```
-will show the help for the voodoo switches
+_will show the help for the voodoo switches_
 
 
-### Same thing for embedded examples
+### Same thing for embedded examples, without parameter
 ```
 zpaqfranz -he
 zpaqfranz -helpe
 zpaqfranz -examples
 zpaqfranz -example
+```
+### Or with one
+```
 zpaqfranz -examples l
 ```
-examples for the l (list) command
+_examples for the l (list) command_
