@@ -25,17 +25,14 @@ Updates are transacted. If zpaq is interrupted before completing the update, the
 As the archive is updated, the program will report the percent complete, estimated time remaining, the name and size of the file preceded by + if the file is being added, # if updated, or - if deleted. If the file is deduplicated, then the new size after deduplication but before compression is shown.
 
 
+### Specific switches
 
-
--f
--force
+**-f**  
+**-force**  
 With add, attempt to add files even if the last-modified date has not changed. Files are added only if they really are different, based on comparing the computed and stored SHA-1 hashes
 
-
-
--index indexfile
+**-index indexfile**  
 With add, create archive.zpaq as a suffix to append to a remote archive which is assumed to be identical to indexfile except that indexfile contains no compressed file contents (D blocks). Then update indexfile by appending a copy of archive.zpaq without the D blocks. With extract, specify the index to create for archive.zpaq and do not extract any files.
-
 The purpose is to maintain a backup offsite without using much local disk space. The normal usage is to append the suffix at the remote site and delete it locally, keeping only the much smaller index. For example:
 
     zpaq add part files -index index.zpaq
@@ -52,67 +49,34 @@ With add, it is an error if the archive to be created already exists, or if inde
 
 
 
--noattributes
+**-noattributes**  
 With add, do not save Windows attributes or Unix/Linux permissions to the archive. With extract, ignore the saved values and extract using default values. With list, do not list or compare attributes.
 
--not [file]...
--not =[#+-?^]...
-In the first form, do not add, extract, or list files that match any file by name. file may contain wildcards * and ? that match any string or character respectively, including /. A match to a directory also matches all of its contents. In Windows, matches are not case sensitive, and \ matches /. In Unix/Linux, arguments with wildcards must be quoted to protect them from the shell.
+**-not [file]...**  
+Do not add files that match any file by name. file may contain wildcards * and ? that match any string or character respectively, including /. A match to a directory also matches all of its contents. In Windows, matches are not case sensitive, and \ matches /. In Unix/Linux, arguments with wildcards must be quoted to protect them from the shell.
+ternal files with +, and duplicates (list -summary) with ^.
 
-When comparing with list files, -not = means do not list identical files. Additonally it is possible to suppress listing of differences with #, missing external files with -, missing internal files with +, and duplicates (list -summary) with ^.
-
--only file...
-Do not add, extract, or list any files unless they match at least one argument. The rules for matching wildcards are the same as -not. The default is * which matches everything.
+**-only file...**  
+Do not add list any files unless they match at least one argument. The rules for matching wildcards are the same as -not. The default is * which matches everything.
 
 If a file matches an argument to both -only and -not, then -not takes precedence.
 
--repack new_archive [new_password]
-With extract, store the extracted files in new_archive instead of writing them individually to disk. If new_password is specified, then the output is encrypted with this password. Otherwise the output is not encrypted, even if the input is.
+**-tN**  
+**-threads N**  
+Add at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaqfranz is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
 
-It is an error if new_archive exists unless -force is used to allow it to be overwritten. new_archive does not automatically get a .zpaq extension.
-
-Repacking is implemented by copying those D blocks (compressed file contents) which are referenced by at least one selected file. This can result in a larger archive than a new one because unreferenced fragments in the same block are also copied.
-
-The repacked archive block dates range from the first to last update of the input archive. Using add -until with a date between these two dates will result in the date being adjust to 1 second after the last update.
-
-With -all, the input archive is simply copied without modification except to decrypt and encrypt. Thus, the input may be any file, not just an archive. files and the options -to, -not, -only, -until, -noattributes, and -method are not valid with -repack -all.
-
--sN
--summary N
-With list, sort by decreasing size and show only the N largest files and directories. Label duplicates of the previous file with ^. A file is a duplicate if its contents are identical (based on stored hashes) although the name, dates, and attributes may differ. If files is specified, then these are included in the listing but not compared with internal files or each other. Internal and external files are labeled with - and + respectively.
-
-If N is negative as in -s-1 then list normally but show fragment IDs after each file name. Files with identical fragment IDs have identical contents.
-
-With add and extract, when N > 0, do not list files as they are added or extracted. Show only percent completed and estimated time remaining on a 1 line display.
-
--tN
--threads N
-Add or extract at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaq is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
-
--to name...
-With add and list rename external files to respective internal names. With extract, rename internal files to external names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters. For example:
-
-    zpaq extract archive file dir -to newfile newdir
-extracts file as newfile and dir as newdir.
-
-    zpaq extract archive -to tmp
-will extract foo or /foo as tmp/foo and extract C:/foo or C:foo as tmp/C/foo.
+**-to name...**  
+With add rename external files to respective internal names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters. For example:
 
     zpaq add archive dir -to newdir
 will save dir/file as newdir/file, and so on.
 
-    zpaq list archive dir -to newdir
-will compare external dir with internal newdir.
-
 The -only and -not options apply prior to renaming.
 
--until date | [-]version
+**-until date | [-]version**  
 Ignore any part of the archive updated after date or after version updates or -versions from the end if negative. Additionally, add will truncate the archive at this point before appending the next update. When a date is specified, the update will be timestamped with date rather than the current date.
 
 A date is specified as a 4 digit year (1900 to 2999), 2 digit month (01 to 12), 2 digit day (01 to 31), optional 2 digit hour (00 to 23, default 23), optional 2 digit minute (00 to 59, default 59), and optional 2 digit seconds (00 to 59, default 59). Dates and times are always universal time zone (UT), not local time. Numbers up to 9999999 are interpreted as version numbers rather than dates. Dates may contain spaces and punctuation characters for readability but are ignored. For example:
-
-    zpaq list backup -until 3
-shows the archive as it existed after the first 3 updates.
 
     zpaq add backup files -until 2014/04/30 11:30
 truncates any data added after April 30, 2014 at 11:30:59 universal time, then appends the update as if this were the current time. (It does not matter if any files are dated in the future).
