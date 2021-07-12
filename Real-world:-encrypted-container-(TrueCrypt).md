@@ -38,7 +38,7 @@ Then, again
 ### zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\myvolume  -force -method 0 -checksum -pakka -test
 
 What will happen?
-The k:\test\cloud\provona.zpaq file will grow for (say) 100MB, becoming 30.1GB, and again for the next days.
+The k:\test\cloud\provona.zpaq file will grow for (say) 100MB, becoming 30.1GB, and again for the next days (30.2GB, 30.3GB... 31GB... 32GB... 40... 50GB)
 
 Conventional archivers require 30GB x day growing very quickly to unfeasible size.
 zpaqfranz, instead, after the first "big" run will consume as little as possible space, maintaining all the data
