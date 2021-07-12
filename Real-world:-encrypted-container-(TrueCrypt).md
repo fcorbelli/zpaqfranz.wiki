@@ -19,6 +19,16 @@ _However, what normally happens is that multiple data backups, for example daily
 
 _Every day, using 7z (/robocopy...) for example, I will use 30GB of space, because the whole volume will be copied_
 
+***
+
 _But with zpaqfranz ONLY the differences will be added, maintaining the "from always to always" image-level backup. How?_
 
-### c:\cloud\zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\myvolume  -force -method 0 -checksum -pakka -test
+### zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\myvolume  -force -method 0 -checksum -pakka -test
+
+    k:\test\cloud\provona.zpaq  = the output file
+    e:\parte\myvolume = the giant unmounted file
+    -force = do not care of timestamp (TrueCrypt does not change)
+    -method 0 = do not compress (only deduplicate). You can't compress encrypted data
+    -pakka = smart ETA (or use -noeta for batch)
+    -test = verify just after add
+
