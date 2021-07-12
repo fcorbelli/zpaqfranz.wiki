@@ -15,6 +15,10 @@ _This is essentially impossible with ordinary methods as the size of the created
 
 _The same for zpaqfranz: the FIRST backup will be 30GB_
 
+_However, what normally happens is that multiple data backups, for example daily, are taken_.
 
+_Every day, using 7z (/robocopy...) for example, I will use 30GB of space, because the whole volume will be copied_
+
+_But with zpaqfranz ONLY the differences will be added, maintaining the "from always to always" image-level backup. How?_
 
 c:\cloud\zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\BKmusicall3p  -force -method 0 -checksum -pakka -test
