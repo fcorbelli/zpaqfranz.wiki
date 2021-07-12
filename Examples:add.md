@@ -8,6 +8,8 @@ zpaqfranz a z:\1.zpaq c:\data\* d:\pippo\*
 ### Add one folder, NO compression (only deduplication):          
 zpaqfranz a z:\1.zpaq c:\nz\* -m0
 
+### Add one folder, better compression
+zpaqfranz a z:\1.zpaq c:\nz\* -m2
 
 ### Add folder, storing full hash SHA1:  
 zpaqfranz a z:\2.zpaq c:\nz\ -checksum  
