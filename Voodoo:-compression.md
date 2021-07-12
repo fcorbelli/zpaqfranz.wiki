@@ -1,4 +1,4 @@
-_The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is a world-class compression expert and has implemented many parameters within ZPAQ which, for simplicity, I will call voodoo.If you don't know what you're talking about ... don't worry, it's pretty normal_
+_The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is a world-class compression expert and has implemented many parameters within ZPAQ which, for simplicity, I will call voodoo. If you don't know what we are talking about ... don't worry, it's pretty normal_
 
 ### Short version: 
 
