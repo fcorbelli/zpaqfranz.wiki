@@ -42,3 +42,5 @@ The k:\test\cloud\provona.zpaq file will grow for (say) 100MB, becoming 30.1GB, 
 
 Conventional archivers require 30GB x day growing very quickly to unfeasible size.
 zpaqfranz, instead, after the first "big" run will consume as little as possible space, maintaining all the data
+
+#For uncrypted volumes you will NOT use -m0 (therefore maintaining compression as default)
