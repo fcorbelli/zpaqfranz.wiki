@@ -25,13 +25,13 @@ Updates are transacted. If zpaq is interrupted before completing the update, the
 As the archive is updated, the program will report the percent complete, estimated time remaining, the name and size of the file preceded by + if the file is being added, # if updated, or - if deleted. If the file is deduplicated, then the new size after deduplication but before compression is shown.
 
 
-### Specific switches
+## Specific switches
 
-**-f**  
-**-force**  
+### **-f**  
+### **-force**  
 With add, attempt to add files even if the last-modified date has not changed. Files are added only if they really are different, based on comparing the computed and stored SHA-1 hashes
 
-**-index indexfile**  
+### **-index indexfile**  
 With add, create archive.zpaq as a suffix to append to a remote archive which is assumed to be identical to indexfile except that indexfile contains no compressed file contents (D blocks). Then update indexfile by appending a copy of archive.zpaq without the D blocks. With extract, specify the index to create for archive.zpaq and do not extract any files.
 The purpose is to maintain a backup offsite without using much local disk space. The normal usage is to append the suffix at the remote site and delete it locally, keeping only the much smaller index. For example:
 
@@ -49,23 +49,24 @@ With add, it is an error if the archive to be created already exists, or if inde
 
 
 
-**-noattributes**  
+## **-noattributes**  
 With add, do not save Windows attributes or Unix/Linux permissions to the archive. With extract, ignore the saved values and extract using default values. With list, do not list or compare attributes.
 
-**-not [file]...**  
+## **-not [file]...**  
 Do not add files that match any file by name. file may contain wildcards * and ? that match any string or character respectively, including /. A match to a directory also matches all of its contents. In Windows, matches are not case sensitive, and \ matches /. In Unix/Linux, arguments with wildcards must be quoted to protect them from the shell.
 ternal files with +, and duplicates (list -summary) with ^.
 
-**-only file...**  
+## **-only file...**  
 Do not add list any files unless they match at least one argument. The rules for matching wildcards are the same as -not. The default is * which matches everything.
 
 If a file matches an argument to both -only and -not, then -not takes precedence.
 
-**-tN**  
-**-threads N**  
+## **-tN**  
+## **-threads N**  
+_Please note the SPACE from -tN and -threads N_
 Add at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaqfranz is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
 
-**-to name...**  
+## **-to name...**  
 With add rename external files to respective internal names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters. For example:
 
     zpaq add archive dir -to newdir
@@ -73,7 +74,7 @@ will save dir/file as newdir/file, and so on.
 
 The -only and -not options apply prior to renaming.
 
-**-until date | [-]version**  
+## **-until date | [-]version**  
 Ignore any part of the archive updated after date or after version updates or -versions from the end if negative. Additionally, add will truncate the archive at this point before appending the next update. When a date is specified, the update will be timestamped with date rather than the current date.
 
 A date is specified as a 4 digit year (1900 to 2999), 2 digit month (01 to 12), 2 digit day (01 to 31), optional 2 digit hour (00 to 23, default 23), optional 2 digit minute (00 to 59, default 59), and optional 2 digit seconds (00 to 59, default 59). Dates and times are always universal time zone (UT), not local time. Numbers up to 9999999 are interpreted as version numbers rather than dates. Dates may contain spaces and punctuation characters for readability but are ignored. For example:
@@ -90,51 +91,54 @@ Truncating and appending an encrypted archive with add -until (even -until 0) do
 
 _-until is rather risky with add. For backward compatibility is maintained, but use the new -timestamp instead_
 
-**-timestamp X**  
+## **-timestamp X**  
 Setting version datetime @X, ex 2021-12-30_01:03:04 to freeze zfs snapshots.
 ust be monotonic. increasing (v[i+1].date>v[i]+date)
 
-**-forcewindows **  
+## -find
+## -replace
+
+## **-forcewindows **  
 Store ADS stuff             (default: NO)
 
-**-xls**  
+## **-xls**  
 Do NOT force adding of .XLS (default: NO)
 
-**-forcezfs**  
+## **-forcezfs**  
 Do NOT ignore .zfs          (default: YES)
 
-**-715**  
+## **-715**  
 Runs just about like 7.15
 
-**-crc32**  
+## **-crc32**  
 NOT retain CRC-32/XXH3   (default: YES)
 
-**-checksum**  
+## **-checksum**  
 Double check SHA1 of each file (slower, 200% IO).
 
-**-test**  
+## **-test**  
 Do a post-add test (doveryay, no proveryay).
 
-**-vss**  
+## **-vss**  
 Volume Shadow Copies (Win with admin rights) to backup files from %users%.
 
-**-comment foo**  
+## **-comment foo**  
 Add a version with ASCII text 'foo'
 
-**-noeta**  
+## **-noeta**  
 Do not show ETA (reduce script redirection clutter)
 
-**-verbose**  
+## **-verbose**  
 Verbose output
 
-**-pakka**  
+## **-pakka**  
 New-style output (by chunks)
 
-**-debug**  
+## **-debug**  
 Show LOTS of infos
 
-**-summary**
+## **-summary**
 Be brief
 
-**-filelist**  
+## **-filelist**  
 Add the list of file to be added in a VFILE
