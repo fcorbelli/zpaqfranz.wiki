@@ -1,17 +1,24 @@
+Starting from build 52 (by default) zpaqfranz will store the CRC-32 and XXH3 codes of each file, without significant slowdown.
+This information, if present, can be shown with appropriate switches of the command l (list). See related examples
+
+
 ### Add two folders to archive:          
 zpaqfranz a z:\1.zpaq c:\data\* d:\pippo\*
 
 ### Add folder, storing full hash SHA1:  
-zpaqfranz a z:\2.zpaq c:\nz\ -checksum
+zpaqfranz a z:\2.zpaq c:\nz\ -checksum  
+_Deprecated: the SHA-1 code of each file will be stored (as in versions prior to 52), but with a significant slowdown._
 
 ### Add folder, then verification:       
 zpaqfranz a z:\3.zpaq c:\nz\ -test
 
 ### Add two files:                       
-zpaqfranz a z:\4.zpaq.zpaq c:\vecchio.sql r:\1.txt
+zpaqfranz a z:\4.zpaq.zpaq c:\vecchio.sql r:\1.txt 
+__Note: files, not folders
 
 ### Add as zpaq 7.15 (no checksum):      
-zpaqfranz a z:\5.zpaq c:\audio -715
+zpaqfranz a z:\5.zpaq c:\audio -715  
+__Disable zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), do not ignore .zfs and ADS etc
 
 ### Add and mark version:                
 zpaqfranz a z:\6.zpaq c:\data\* -comment first_copy
