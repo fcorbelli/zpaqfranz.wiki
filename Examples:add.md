@@ -69,6 +69,6 @@ zpaqfranz a z:\d.zpaq c:\nz\ -filelist
 _The VirtualFile is a .txt with all the files added to version X. Can be used with x -filelist to quickly create a list, faster than command l (list) for very BIG archives_
 
 ### Add one folders to nothing, default compression:          
-zpaqfranz a "" c:\nz\\* 
+zpaqfranz a "" c:\nz\\*  
 _Note the empty filename "". Typycally for debug, benchmarking or developing_
 
