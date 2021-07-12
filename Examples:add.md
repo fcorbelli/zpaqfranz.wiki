@@ -14,12 +14,20 @@ zpaqfranz a z:\1.zpaq c:\nz\\* -m2
 ### Add folder, maximum compress:        
 zpaqfranz a z:\c.zpaq c:\nz\ -m5
 
+### Add folder (c:\zpaqfranz) => renaming into y:\mynewplace:        
+zpaqfranz a z:\1.zpaq c:\zpaqfranz\\* -find c:/zpaqfranz/ -replace y:/mynewplace/ -noeta  
+_do not show ETA_
+
 ### Add two files:                       
-zpaqfranz a z:\4.zpaq.zpaq c:\vecchio.sql r:\1.txt  
+zpaqfranz a z:\4.zpaq.zpaq c:\vecchio.sql r:\1.txt
 _Note: files, not folders_
 
 ### Add folder, with encryption:         
 zpaqfranz a z:\b.zpaq c:\nz\ -key mygoodpassword
+
+### Add a file, ignoring date and time, no compression, brief output and verify: 
+zpaqfranz a z:\test\backup\thecopy.zpaq e:\parte\container.truecrypt -force -method 0 -pakka -test  
+_When running with TrueCrypt/VeraCrypt volume you need to enforce the add(), disabling compression (useless with encrypted archive)_
 
 ### Add folder, storing full hash SHA1:  
 zpaqfranz a z:\2.zpaq c:\nz\ -checksum  
@@ -36,7 +44,7 @@ _Disable zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), do not ign
 zpaqfranz a z:\e.zpaq c:\nz\ -crc32  
 _Enabled zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), ignore .zfs and ADS etc_
 
-### Add and mark a version:                
+### Add and mark the versions with ASCII text:                
 zpaqfranz a z:\6.zpaq c:\data\\* -comment first_copy  
 zpaqfranz a z:\6.zpaq c:\data\\* -comment second_copy  
 zpaqfranz a z:\6.zpaq c:\data\\* -comment third_copy
@@ -59,3 +67,5 @@ zpaqfranz a "z:\a_???.zpaq" c:\data\\ -index z:\a_000.zpaq
 ### Store the filelist VFILE:            
 zpaqfranz a z:\d.zpaq c:\nz\ -filelist  
 _The VirtualFile is a .txt with all the files added to version X. Can be used with x -filelist to quickly create a list, faster than command l (list) for very BIG archives_
+
+
