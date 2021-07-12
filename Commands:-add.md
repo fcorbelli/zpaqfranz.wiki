@@ -87,3 +87,54 @@ deletes backup.zpaq and creates a new archive.
 add -until is an error on multi-part archives or with an index. A multi-part archive can be rolled back by deleting the highest numbered parts.
 
 Truncating and appending an encrypted archive with add -until (even -until 0) does not change the salt or keystream. Thus, it is possible for an attacker with the old and new versions to obtain the XOR of the trailing plaintexts without a password.
+
+_-until is rather risky with add. For backward compatibility is maintained, but use the new -timestamp instead_
+
+**-timestamp X**  
+Setting version datetime @X, ex 2021-12-30_01:03:04 to freeze zfs snapshots.
+ust be monotonic. increasing (v[i+1].date>v[i]+date)
+
+**-forcewindows **  
+Store ADS stuff             (default: NO)
+
+**-xls**  
+Do NOT force adding of .XLS (default: NO)
+
+**-forcezfs**  
+Do NOT ignore .zfs          (default: YES)
+
+**-715**  
+Runs just about like 7.15
+
+**-crc32**  
+NOT retain CRC-32/XXH3   (default: YES)
+
+**-checksum**  
+Double check SHA1 of each file (slower, 200% IO).
+
+**-test**  
+Do a post-add test (doveryay, no proveryay).
+
+**-vss**  
+Volume Shadow Copies (Win with admin rights) to backup files from %users%.
+
+**-comment foo**  
+Add a version with ASCII text 'foo'
+
+**-noeta**  
+Do not show ETA (reduce script redirection clutter)
+
+**-verbose**  
+Verbose output
+
+**-pakka**  
+New-style output (by chunks)
+
+**-debug**  
+Show LOTS of infos
+
+**-summary**
+Be brief
+
+**-filelist**  
+Add the list of file to be added in a VFILE
