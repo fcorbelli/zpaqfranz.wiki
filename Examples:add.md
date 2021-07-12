@@ -33,7 +33,7 @@ zpaqfranz a z:\5.zpaq c:\audio -715
 _Disable zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), do not ignore .zfs and ADS etc_
 
 ### Add WITHOUT CRC-32/hash:  
-zpaqfranz a z:\e.zpaq c:\nz\ -crc32
+zpaqfranz a z:\e.zpaq c:\nz\ -crc32  
 _Enabled zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), ignore .zfs and ADS etc_
 
 ### Add and mark a version:                
@@ -42,20 +42,20 @@ zpaqfranz a z:\6.zpaq c:\data\\* -comment second_copy
 zpaqfranz a z:\6.zpaq c:\data\\* -comment third_copy
 
 ### Add by a VSS (Windows admin):        
-zpaqfranz a z:\7.zpaq c:\users\utente\\* -vss
+zpaqfranz a z:\7.zpaq c:\users\utente\\* -vss  
 _Only on Windows, will DELETE ALL VSS on C:\_
 
 ### Add folder with timestamping (zfs):  
-zpaqfranz a z:\8.zpaq c:\data\\* -timestamp 2021-12-30_01:03:04
+zpaqfranz a z:\8.zpaq c:\data\\* -timestamp 2021-12-30_01:03:04  
 _Please note: versions MUST be in monotonic increasing order. Use appropriate zfSnap or whatever_
 
 ### Create multipart archive:            
-zpaqfranz a "z:\9_????.zpaq" c:\data\\
+zpaqfranz a "z:\9_????.zpaq" c:\data\\  
 _In this example with 4 digits (because 4 question marks)_
 
 ### Create indexed multipart archive:    
 zpaqfranz a "z:\a_???.zpaq" c:\data\\ -index z:\a_000.zpaq
 
 ### Store the filelist VFILE:            
-zpaqfranz a z:\d.zpaq c:\nz\ -filelist
+zpaqfranz a z:\d.zpaq c:\nz\ -filelist  
 _The VirtualFile is a .txt with all the files added to version X. Can be used with x -filelist to quickly create a list, faster than command l (list) for very BIG archives_
