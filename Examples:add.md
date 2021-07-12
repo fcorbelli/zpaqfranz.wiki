@@ -2,8 +2,12 @@ Starting from build 52 (by default) zpaqfranz will store the CRC-32 and XXH3 cod
 This information, if present, can be shown with appropriate switches of the command l (list). See related examples
 
 
-### Add two folders to archive:          
+### Add two folders to archive, default compression:          
 zpaqfranz a z:\1.zpaq c:\data\* d:\pippo\*
+
+### Add one folder, NO compression (only deduplication):          
+zpaqfranz a z:\1.zpaq c:\nz\* -m0
+
 
 ### Add folder, storing full hash SHA1:  
 zpaqfranz a z:\2.zpaq c:\nz\ -checksum  
