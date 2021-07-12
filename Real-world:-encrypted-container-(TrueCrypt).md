@@ -21,4 +21,4 @@ _Every day, using 7z (/robocopy...) for example, I will use 30GB of space, becau
 
 _But with zpaqfranz ONLY the differences will be added, maintaining the "from always to always" image-level backup. How?_
 
-c:\cloud\zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\BKmusicall3p  -force -method 0 -checksum -pakka -test
+### c:\cloud\zpaqfranz a k:\test\cloud\provona.zpaq e:\parte\myvolume  -force -method 0 -checksum -pakka -test
