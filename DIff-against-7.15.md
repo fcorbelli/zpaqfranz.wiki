@@ -1,9 +1,6 @@
-zpaqfranz v51.31-experimental snapshot archiver, compiled Jun  4 2021
-Key differences from ZPAQ 7.15 and zpaqfranz
-@2021-06-17
+# Key differences from ZPAQ 7.15 and zpaqfranz
 
-
-First goal: doveryay, no proveryay (trust, but verify).
+## First goal: doveryay, no proveryay (trust, but verify).
 As a storage manager I need to be sure that my backups
 are perfect, so 'verify' is the objective of my zpaq fork.
 
