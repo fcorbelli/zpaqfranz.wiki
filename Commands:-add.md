@@ -142,3 +142,19 @@ Be brief
 
 ## **-filelist**  
 Add the list of file to be added in a VFILE
+
+## forcezfs
+Force to NOT ignore .zfs (typycally FreeBSD snapshots)
+
+## noqnap
+Force to NOT ignore "@Recently-Snapshot" and "@Recycle"
+
+## forcewindows
+Force to NOT ignore "System Volume Information" and "$RECYCLE.BIN"
+
+## nopath
+Do not store the full path when adding
+
+## nosort
+Do not sort files before adding
+
