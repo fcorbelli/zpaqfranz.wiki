@@ -50,11 +50,12 @@ zpaqfranz a z:\8.zpaq c:\data\\* -timestamp 2021-12-30_01:03:04
 _Please note: versions MUST be in monotonic increasing order. Use appropriate zfSnap or whatever_
 
 ### Create multipart archive:            
-zpaqfranz a "z:\9_????.zpaq" c:\data\
+zpaqfranz a "z:\9_????.zpaq" c:\data\\
 _In this example with 4 digits (because 4 question marks)_
 
 ### Create indexed multipart archive:    
-zpaqfranz a "z:\a_???.zpaq" c:\data\ -index z:\a_000.zpaq
+zpaqfranz a "z:\a_???.zpaq" c:\data\\ -index z:\a_000.zpaq
 
 ### Store the filelist VFILE:            
 zpaqfranz a z:\d.zpaq c:\nz\ -filelist
+_The VirtualFile is a .txt with all the files added to version X. Can be used with x -filelist to quickly create a list, faster than command l (list) for very BIG archives_
