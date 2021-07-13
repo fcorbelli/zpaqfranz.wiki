@@ -3,7 +3,7 @@
 As a storage manager I need to be sure that my backups
 are perfect, so 'verify' is the objective of my zpaq fork.
 
-2. > Second: do not break compatibility with 7.15. Although hard, it is important that the archive format does not change.
+2. > Second: do not break compatibility with 7.15. Although hard, it is important that the archive format does not change. [Reference decompressor](https://github.com/fcorbelli/unzpaq/tree/main)
 
 3. > Third: most useful output: 7.15 is often cryptic 
 but not very useful.
