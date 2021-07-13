@@ -1,4 +1,7 @@
 Append changes in files to archive, or create archive if it does not exist.  
+
+[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-add)
+
 Files is a list of file and directory names separated by spaces. 
 If a name is a directory, then it recursively includes all files and subdirectories within. 
 In Windows, files may contain wildcards * and ? in the last component of the path (after the last slash). * matches any string and ? matches any character. 
