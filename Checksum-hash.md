@@ -7,6 +7,7 @@ _Important note: when using the new zpaqfranz functions, capable of generating o
 
 ~speed reported is merely indicative, for my AMD 5950X, only a rough indication of relative performance.
 
+## Short version: I (currently) suggest -xxhash
 
 ### -sha1 
 [Wikipedia](https://en.wikipedia.org/wiki/SHA-1)  
