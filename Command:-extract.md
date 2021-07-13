@@ -5,9 +5,11 @@ As files are extracted, the fragment SHA-1 hashes are computed and compared with
 
 As files are extracted, the program reports ? if the file is skipped because it already exists, or = if decompression is skipped with -force because the contents were compared and found to be identical. The date and attributes are still extracted in this case.
 
-## Switches
+**_Warning: for multipart archive use doublequote, like "z:\a_?????"_**  
 
 
+
+# Switches
 
 ## -all [N]
 Extract all saved versions and not just the latest, including versions where the file is marked as deleted. Each version is shown in a separate numbered directory beginning with 0001/. Absolute paths are first converted to relative paths. In Windows, the : on the drive letter is removed. For example, foo and /foo are shown as 0001/foo. C:/foo and C:foo are shown as 0001/C/foo.
@@ -74,16 +76,15 @@ The repacked archive block dates range from the first to last update of the inpu
 With -all, the input archive is simply copied without modification except to decrypt and encrypt. Thus, the input may be any file, not just an archive. files and the options -to, -not, -only, -until, -noattributes, and -method are not valid with -repack -all.
 
 
-# -sN  -summary N   -summary
+## -sN  -summary N   -summary
 Brief output (deprecated in zpaqfranz)
 
-# -test
+## -test
 With extract, do not write to disk, but perform all other operations normally. extract will decompress, compute the SHA-1 hashes of the output, report if it differs from the stored value, but not compare, create or update any files. With -index, test for errors but do not create an index file.
 
-# -tN -threads N
+## -tN -threads N
 _Please note the SPACE -tN and -threads N_
 Extract at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaqfranz is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
-
 
 ## -checksum     
 Force a full hash-code verify (if added with -checksum)
