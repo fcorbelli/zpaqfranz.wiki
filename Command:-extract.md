@@ -22,6 +22,51 @@ With extract, overwrite existing output files. If the contents differ (tested by
 ## -key password
 This option is required for all commands operating on an encrypted archive. 
 
+# -to name...
+**_Maybe the MOST IMPORTANT switch for extract_**  
+With extract, rename internal files to external names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters.
+Extracting without -to will write in the same place of original files (beware full / partial paths).
+Example given:  
+```
+   zpaqfranz a z:\1.zpaq c:\nz\
+```
+If you  
+```
+   zpaqfranz x z:\1.zpaq 
+```
+the files will be written into c:\nz\ (because of full-path)
+
+If want to extract to, ex, y:\\restored\c\nz
+```
+   zpaqfranz x z:\1.zpaq -to y:\restored\
+```
+To restore into k:\\extracted\copy2\nz
+```
+   zpaqfranz x z:\1.zpaq  c:\nz\ -to k:\extracted\copy2\nz\
+```
+_Please note the matching \ at the end_  
+_Yes, this is a rather strange behavior of zpaqfranz, but once accustomed is very powerful_
+
+The -only and -not options apply prior to renaming.
+
+# -until date | [-]version
+Ignore any part of the archive updated after date or after version updates or -versions from the end if negative. Additionally, add will truncate the archive at this point before appending the next update. When a date is specified, the update will be timestamped with date rather than the current date.
+
+A date is specified as a 4 digit year (1900 to 2999), 2 digit month (01 to 12), 2 digit day (01 to 31), optional 2 digit hour (00 to 23, default 23), optional 2 digit minute (00 to 59, default 59), and optional 2 digit seconds (00 to 59, default 59). Dates and times are always universal time zone (UT), not local time. Numbers up to 9999999 are interpreted as version numbers rather than dates. Dates may contain spaces and punctuation characters for readability but are ignored. For example:
+
+    zpaq list backup -until 3
+shows the archive as it existed after the first 3 updates.
+
+    zpaq add backup files -until 2014/04/30 11:30
+truncates any data added after April 30, 2014 at 11:30:59 universal time, then appends the update as if this were the current time. (It does not matter if any files are dated in the future).
+
+    zpaq add backup files -until 0
+deletes backup.zpaq and creates a new archive.
+
+add -until is an error on multi-part archives or with an index. A multi-part archive can be rolled back by deleting the highest numbered parts.
+
+Truncating and appending an encrypted archive with add -until (even -until 0) does not change the salt or keystream. Thus, it is possible for an attacker with the old and new versions to obtain the XOR of the trailing plaintexts without a password.
+
 ## -not [file]...
 Do not extractfiles that match any file by name. file may contain wildcards * and ? that match any string or character respectively, including /. A match to a directory also matches all of its contents. In Windows, matches are not case sensitive, and \ matches /. In Unix/Linux, arguments with wildcards must be quoted to protect them from the shell.
 
@@ -51,48 +96,3 @@ With extract, do not write to disk, but perform all other operations normally. e
 # -tN -threads N
 _Please note the SPACE -tN and -threads N_
 Extract at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaqfranz is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
-
-# -to name...
-_Maybe the MOST IMPORTANT switch for extract_
-With extract, rename internal files to external names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters.
-Extracting without -to will write in the same place of original files (beware full / partial paths).
-Example given:  
-```
-   zpaqfranz a z:\1.zpaq c:\nz\
-```
-If you  
-```
-   zpaqfranz x z:\1.zpaq 
-```
-the files will be written into c:\nz\ (because of full-path)
-
-If want to extract to, ex, y:\\restored\c\nz
-```
-   zpaqfranz x z:\1.zpaq -to y:\restored\
-```
-To restore into k:\\extracted\copy2\nz
-```
-   zpaqfranz x z:\1.zpaq  c:\nz\ -to k:\extracted\copy2\nz\
-```
-_Please note the matching \ at the end_
-_Yes, this is a rather strange behavior of zpaqfranz, but once accustomed is very powerful_
-
-The -only and -not options apply prior to renaming.
-
-# -until date | [-]version
-Ignore any part of the archive updated after date or after version updates or -versions from the end if negative. Additionally, add will truncate the archive at this point before appending the next update. When a date is specified, the update will be timestamped with date rather than the current date.
-
-A date is specified as a 4 digit year (1900 to 2999), 2 digit month (01 to 12), 2 digit day (01 to 31), optional 2 digit hour (00 to 23, default 23), optional 2 digit minute (00 to 59, default 59), and optional 2 digit seconds (00 to 59, default 59). Dates and times are always universal time zone (UT), not local time. Numbers up to 9999999 are interpreted as version numbers rather than dates. Dates may contain spaces and punctuation characters for readability but are ignored. For example:
-
-    zpaq list backup -until 3
-shows the archive as it existed after the first 3 updates.
-
-    zpaq add backup files -until 2014/04/30 11:30
-truncates any data added after April 30, 2014 at 11:30:59 universal time, then appends the update as if this were the current time. (It does not matter if any files are dated in the future).
-
-    zpaq add backup files -until 0
-deletes backup.zpaq and creates a new archive.
-
-add -until is an error on multi-part archives or with an index. A multi-part archive can be rolled back by deleting the highest numbered parts.
-
-Truncating and appending an encrypted archive with add -until (even -until 0) does not change the salt or keystream. Thus, it is possible for an attacker with the old and new versions to obtain the XOR of the trailing plaintexts without a password.
