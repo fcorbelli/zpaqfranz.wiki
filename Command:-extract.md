@@ -5,7 +5,7 @@ As files are extracted, the fragment SHA-1 hashes are computed and compared with
 
 As files are extracted, the program reports ? if the file is skipped because it already exists, or = if decompression is skipped with -force because the contents were compared and found to be identical. The date and attributes are still extracted in this case.
 
-**_Warning: for multipart archive use doublequote, like "z:\a_?????"_**  
+**_Warning: for multipart archive use doublequote, like "z:\a_?????" _**  
 
 
 
@@ -17,8 +17,7 @@ The date shown on the root directory of each version is the date of the update. 
 When a file is deleted, it is shown with the dates and attributes blank with size 0.
 N selects the number of digits in the directory name. The default is 4.
 
-## -f
-## -force
+## -f -force
 With extract, overwrite existing output files. If the contents differ (tested by comparing SHA-1 hashes), then the file is decompressed and extracted. If the dates or attributes/permissions differ, then they are set to match those stored in the archive.
 
 ## -key password
