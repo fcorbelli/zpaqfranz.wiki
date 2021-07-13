@@ -7,3 +7,7 @@ V.comments verbose (if any):         l z:\1.zpaq -comment -all
 Only stored 'zpaq.cpp':              l z:\1.zpaq -find zpaq.cpp -pakka
 Find-and-replace (like awk or sed)   l r:\1.zpaq -find c:/biz/ -replace z:\mydir\
 List the 10 greatest file            l z:\1.zpaq -n 10
+
+
+zpaqfranz l z:\1.zpaq c:\nz
+
