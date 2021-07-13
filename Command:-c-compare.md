@@ -19,7 +19,10 @@ Concurrent threads will be created, each scan a slave dir (-t K to limit).
 _NOT good for single spinning drives, good for multiple slaves on different media._  
 
 ### -checksum  
-Do a hash 'hard' check, suggested -xxhash, fast and reliable.  
+Do 'hard' check (default SHA-1), comparing hash values instead of only filesize.
+
+### -xxhash   -sha256   -crc32   -crc32c -sha1
+Do 'hard' check, with different checksum algos.
 
 ### -maxsize X    
 Filter out on filesize
