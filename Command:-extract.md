@@ -42,36 +42,49 @@ The repacked archive block dates range from the first to last update of the inpu
 With -all, the input archive is simply copied without modification except to decrypt and encrypt. Thus, the input may be any file, not just an archive. files and the options -to, -not, -only, -until, -noattributes, and -method are not valid with -repack -all.
 
 
-# -sN
-# -summary N
-# -summary
+# -sN  -summary N   -summary
 Brief output (deprecated in zpaqfranz)
 
 # -test
 With extract, do not write to disk, but perform all other operations normally. extract will decompress, compute the SHA-1 hashes of the output, report if it differs from the stored value, but not compare, create or update any files. With -index, test for errors but do not create an index file.
 
-# -tN
-# -threads N
+# -tN -threads N
+_Please note the SPACE -tN and -threads N_
 Extract at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaqfranz is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
 
--to name...
-With add and list rename external files to respective internal names. With extract, rename internal files to external names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters. For example:
+# -to name...
+_Maybe the MOST IMPORTANT switch for extract_
+With extract, rename internal files to external names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters.
+Extracting without -to will write in the same place of original files (beware full / partial paths).
+Example:
+   zpaqfranz a z:\1.zpaq c:\nz\
+If you
+   zpaqfranz x z:\1.zpaq 
+the files will be writtein into c:\nz\ (because of full-path)
 
-    zpaq extract archive file dir -to newfile newdir
+If want to extract to, ex, y:\\restored\c\nz
+   zpaqfranz x z:\1.zpaq -to y:\restored\
+
+To restore into k:\\extracted\copy2\nz
+   zpaqfranz x z:\1.zpaq  c:\nz\ -to k:\extracted\copy2\nz\
+
+_Please note the matching \ at the end_
+
+
+
+
+
+For example:
+
+    zpaqfranz x archive file dir -to newfile newdir
 extracts file as newfile and dir as newdir.
 
-    zpaq extract archive -to tmp
+    zpaq x archive -to tmp
 will extract foo or /foo as tmp/foo and extract C:/foo or C:foo as tmp/C/foo.
-
-    zpaq add archive dir -to newdir
-will save dir/file as newdir/file, and so on.
-
-    zpaq list archive dir -to newdir
-will compare external dir with internal newdir.
 
 The -only and -not options apply prior to renaming.
 
--until date | [-]version
+# -until date | [-]version
 Ignore any part of the archive updated after date or after version updates or -versions from the end if negative. Additionally, add will truncate the archive at this point before appending the next update. When a date is specified, the update will be timestamped with date rather than the current date.
 
 A date is specified as a 4 digit year (1900 to 2999), 2 digit month (01 to 12), 2 digit day (01 to 31), optional 2 digit hour (00 to 23, default 23), optional 2 digit minute (00 to 59, default 59), and optional 2 digit seconds (00 to 59, default 59). Dates and times are always universal time zone (UT), not local time. Numbers up to 9999999 are interpreted as version numbers rather than dates. Dates may contain spaces and punctuation characters for readability but are ignored. For example:
