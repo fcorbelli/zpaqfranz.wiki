@@ -22,7 +22,8 @@ _NOT good for single spinning drives, good for multiple slaves on different medi
 Do 'hard' check (default SHA-1), comparing hash values instead of only filesize.
 
 ### -xxhash   -sha256   -crc32   -crc32c -sha1
-Do 'hard' check, with different checksum algos.
+Do 'hard' check, with different checksum algos.  
+[Different checksums](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo:-checksums)
 
 ### -maxsize X    
 Filter out on filesize
