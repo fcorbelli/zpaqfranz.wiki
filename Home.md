@@ -1,7 +1,7 @@
 ## zpaqfranz - versioned archiver, Swiss army knife for the serious backup and disaster recovery manager.
 
 ***
-The classic archivers, such as 7z, RAR etc, are obsolete when used in the context of repeated backups (daily etc) compared to the ZPAQ technology
+Classic archivers (tar, 7z, RAR etc) are obsolete, when used in the context of repeated backups (daily etc), compared to the ZPAQ technology.
 ***
 [zpaqfranz manages journaling archives that conform to The ZPAQ Open Standard Format for Highly Compressed Data.](https://github.com/fcorbelli/zpaqfranz/blob/main/zpaq203.pdf)  
 The format supports encrypted, deduplicated, and compressed single or multi-part archives with rollback capability.  
