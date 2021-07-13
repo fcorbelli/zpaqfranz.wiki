@@ -1,5 +1,5 @@
 Compare a 'master' directory (d0) against N 'slaves' (d1, d2, dN).   
-[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-compare)
+[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-compare)  
 In the world of professional archiving it is normal to have a source (master) directory copied, with different mechanisms, to multiple destination (slave) directories (as is known directory can have ubiquitous meaning for *nix systems). 
 Usually some of these folders will be (*nix) NFS or SMB mountpoints, where you copy with rsync, zfs-replica, robocopy (Windows) etc. 
 Or, in the case of zpaqfranz or 7z or rar, by extracting a full backup inside a temporary folder.  
