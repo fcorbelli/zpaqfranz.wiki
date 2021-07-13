@@ -130,3 +130,11 @@ deletes backup.zpaq and creates a new archive.
 add -until is an error on multi-part archives or with an index. A multi-part archive can be rolled back by deleting the highest numbered parts.
 
 Truncating and appending an encrypted archive with add -until (even -until 0) does not change the salt or keystream. Thus, it is possible for an attacker with the old and new versions to obtain the XOR of the trailing plaintexts without a password.
+
+
+PLUS: -checksum     Shows CRC-32/hash, if any
+PLUS: -summary      Compact file list
+PLUS: -comment foo  Extract version foo, if possible
+PLUS: -find pippo   Just like |grep -i pippo
+PLUS: -replace foo  Replace -find with -replace in the output
+
