@@ -1,11 +1,16 @@
-List the archive contents.
-With files, list only the specified files and directories and compare them with the same files on disk. For each file or directory, show the comparison result, last modified date, uncompressed size, Windows attributes or Unix/Linux permissions, and the saved name. If the internal and external versions of the file differ, then show both.
+Two operating mode  
+_Slightly different from ZPAQ: the -not = voodoo is no more present_  
 
+### only one parameter (.zpaq) => list the content  
+_zpaqfranz l z:\\1.zpaq_
+
+### optional folder(s) => compare .zpaq contents against files on disk
+_zpaqfranz l z:\\1.zpaq c:\\nz\\_  
+When used with optional folders, compare specified files and directories with the same files on disk (verify). For each file or directory, show the comparison result, last modified date, uncompressed size, Windows attributes or Unix/Linux permissions, and the saved name. If the internal and external versions of the file differ, then show both.  
 The comparison result is reported in the first column as = if the last-modified date, attributes (if saved), and size are identical, # if different, - if the external file does not exist, or + if the internal file does not exist. With -force, the contents are compared, but not the dates or attributes. Contents are compared by reading the files, computing SHA-1 hashes and comparing with the stored hashes. In either case, replacing list with add will show exactly what changes would be made to the archive.
 
-In Unix/Linux, permissions are listed as a file type d for directory or blank for a regular file, followed by a 4 digit octal number as per chmod(1). In Windows, attributes are listed from the set RHS DAdFTprCoIEivs where the character is present if the corresponding bit 0..17 is set as returned by GetFileAttributes(). The meanings are as follows: Read-only, Hidden, System, unused (blank), Directory, Archive, device, normal File, Temporary, sparse file, reparse point, Compressed, offline, not content Iindexed, Encrypted, integrity stream, virtual, no scrub data.
-
-archive may be "", which is equivalent to comparing with an empty archive.
+### Attribute  
+In Unix/Linux, permissions are listed as a file type d for directory or blank for a regular file, followed by a 4 digit octal number as per chmod(1). In Windows, attributes are as follows: Read-only, Hidden, System, unused (blank), Directory, Archive, device, normal File, Temporary, sparse file, reparse point, Compressed, offline, not content Iindexed, Encrypted, integrity stream, virtual, no scrub data.
 
 ## Switches
 
@@ -15,9 +20,6 @@ List all saved versions and not just the latest version, including versions wher
 The date shown on the root directory of each version is the date of the update. The root directory listing also shows the number of updates and deletions in that version and the compressed size.
 When a file is deleted, it is shown with the dates and attributes blank with size 0.
 N selects the number of digits in the directory name. The default is 4. 
-
-### -f -force
-With list files, compare files by computing SHA-1 fragment hashes and comparing with stored hashes. Ignore differences in dates and attributes.
 
 ### -n X    -limit X
 Sort by size desc, show first X results
@@ -40,7 +42,6 @@ More compact output for CRC-32/hash
 
 ### -key password
 This option is required for all commands operating on an encrypted archive.
-
 
 ### -not [file]...
 Do not list files that match any file by name. file may contain wildcards * and ? that match any string or character respectively, including /. A match to a directory also matches all of its contents. In Windows, matches are not case sensitive, and \ matches /. In Unix/Linux, arguments with wildcards must be quoted to protect them from the shell.
