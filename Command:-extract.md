@@ -49,7 +49,7 @@ _Yes, this is a rather strange behavior of zpaqfranz, but once accustomed is ver
 
 The -only and -not options apply prior to renaming.
 
-# -until date | [-]version
+## -until date | [-]version
 Ignore any part of the archive updated after date or after version updates or -versions from the end if negative. 
 A date is specified as a 4 digit year (1900 to 2999), 2 digit month (01 to 12), 2 digit day (01 to 31), optional 2 digit hour (00 to 23, default 23), optional 2 digit minute (00 to 59, default 59), and optional 2 digit seconds (00 to 59, default 59). Dates and times are always universal time zone (UT), not local time. Numbers up to 9999999 are interpreted as version numbers rather than dates. Dates may contain spaces and punctuation characters for readability but are ignored.  
 _Another fundamental switch_
@@ -83,3 +83,32 @@ With extract, do not write to disk, but perform all other operations normally. e
 # -tN -threads N
 _Please note the SPACE -tN and -threads N_
 Extract at most N blocks in parallel. The default is 0, which uses the number of processor cores, except not more than 2 when when zpaqfranz is compiled to 32-bit code. Selecting fewer threads will reduce memory usage but run slower. Selecting more threads than cores does not help.
+
+
+## -checksum     
+Force a full hash-code verify (if added with -checksum)
+
+## -kill
+Extract to dummy, 0-length files. Da a empty-full restore.  
+Typically to check UTF/path length
+
+## -utf
+Change everything non latin to latin (Linux/*Nix => NTFS compatibility)
+
+## -fix255
+Shrink max file name, avoid different case collision (Linux => NTFS)  
+__pippo.txt and PIPPO.txt are silently overwritten by 7.15__.
+
+## -fixeml
+Compress (heuristically) .eml filenames. 
+For example "Fwd Fwd Fwd Fwd pippo.eml" become "Fwd pippo.eml"
+
+## -flat         
+Emergency restore of everything into a single folder (Linux => NTFS), losing path infos. 
+Use when everything else fail (ex. extract Chinese-Linux created archive on FAT16 floppy disk)
+
+## -filelist
+Show (if any) a stored VFILE (virtual file) filelist.  
+Version 52+ allows, using the -filelist switch, to automatically add a text file that contains the list of files added in that certain version. During the extraction the file will be shown if present, as if it were an l (list). The reason is to have on the one hand the log of what has been done, and on the other hand a greater display speed with very large archives (hundreds of GB) with many versions (thousands)
+
+
