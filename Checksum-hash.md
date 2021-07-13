@@ -1,29 +1,34 @@
 zpaqfranz can choose (almost everywhere) different algorithms for hashing/checksumming.
 Each of them has differences in speed and reliability, with the possibility of using HW acceleration (if the CPU supports it).  
-Maximum speed reported is merely indicative, for a AMD 5950X, it provides a rough indication of relative performance.
+
+_Why so many choices? Because it essentially depends on the speed of reading from the media. With an NVMe capable of reading 2000MB/s using SHA256 will limit to a maximum of 300MB/s. But if you use a magnetic disk with a maximum speed of 200MB/s you will NOT reduce the time by using a faster (but less reliable) algorithm._  
+
+_Important note: when using the new zpaqfranz functions, capable of generating one thread per folder to be processed (-all), the overall speed can be much higher than the maximum sustainable from the media_
+
+~speed reported is merely indicative, for my AMD 5950X, only a rough indication of relative performance.
 
 
 ### -sha1 
 [Wikipedia](https://en.wikipedia.org/wiki/SHA-1)  
 This is the default (if you do not select anything else).  
-Fair speed (max ~500MB/s fast CPU), very reliable  
+Fair speed (~500MB/s), very reliable  
 Collisions have been found, albeit in very special and limited cases 
 
 ### -xxhash  
 [Home](https://github.com/Cyan4973/xxHash)  
 The XXH3-128 bit.  
-Very fast (max ~7000MB/s fast CPU), reliable
+Very fast (~7000MB/s fast CPU), reliable
 
 ### -crc32
 [Wikipedia](https://en.wikipedia.org/wiki/Cyclic_redundancy_check)  
 The ancient but ubiquitous CRC-32
-Very fast (max ~4000MB/s fast CPU), reliable for detecting corruption, non so much for collisions.
+Very fast (~4000MB/s), reliable for detecting corruption, non so much for collisions.
 
 ### -crc32c
 [Wikipedia](https://en.wikipedia.org/wiki/Cyclic_redundancy_check)  
 The "Castagnoli" version, with HW acceleration.
-Fastest (max ~8000MB/s fast CPU), reliable for corruption, not for collisions  
+Fastest (~8000MB/s), reliable for corruption, not for collisions  
 
 ### -sha256 
 [Wiki](https://en.wikipedia.org/wiki/SHA-2)  
-Rather slow (max 300MB/s fast CPU), but the most reliable. In Europe it constitutes legal proof 
+Rather slow (~300MB/s), but the most reliable. In Europe it constitutes legal proof 
