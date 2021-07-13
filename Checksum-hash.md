@@ -1,13 +1,14 @@
 zpaqfranz can choose (almost everywhere) different algorithms for hashing/checksumming.
 Each of them has differences in speed and reliability, with the possibility of using HW acceleration (if the CPU supports it).  
 
-_Why so many choices? Because it essentially depends on the speed of reading from the media. With an NVMe capable of reading 2000MB/s using SHA256 will limit to a maximum of 300MB/s. But if you use a magnetic disk with a maximum speed of 200MB/s you will NOT reduce the time by using a faster (but less reliable) algorithm._  
+_Why so many choices?_  
+_Because it essentially depends on the speed of reading from the media. With an NVMe capable of reading 2000MB/s using SHA256 will limit to a maximum of 300MB/s. But if you use a magnetic disk with a maximum speed of 200MB/s you will NOT reduce the time by using a faster (but less reliable) algorithm._  
 
 _Important note: when using the new zpaqfranz functions, capable of generating one thread per folder to be processed (-all), the overall speed can be much higher than the maximum sustainable from the media_
 
 ~speed reported is merely indicative, for my AMD 5950X, only a rough indication of relative performance.
 
-## Short version: I (currently) suggest -xxhash
+## Short version: I (currently mid 2021) suggest -xxhash
 
 ### -sha1 
 [Wikipedia](https://en.wikipedia.org/wiki/SHA-1)  
