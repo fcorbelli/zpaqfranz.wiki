@@ -5,7 +5,7 @@ As files are extracted, the fragment SHA-1 hashes are computed and compared with
 
 As files are extracted, the program reports ? if the file is skipped because it already exists, or = if decompression is skipped with -force because the contents were compared and found to be identical. The date and attributes are still extracted in this case.
 
-**_Warning: for multipart archive use doublequote, like "z:\thisismybackup-?????"**  
+**_Warning: for multipart archive use doublequote, like "z:\thisismybackup-?????"_**  
 
 
 
