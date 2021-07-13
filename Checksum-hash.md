@@ -27,7 +27,7 @@ Very fast (~4000MB/s), reliable for detecting corruption, non so much for collis
 
 ### -crc32c
 [Wikipedia](https://en.wikipedia.org/wiki/Cyclic_redundancy_check)  
-The "Castagnoli" version, with HW acceleration.
+The "Castagnoli" version, with HW acceleration.  
 Fastest (~8000MB/s), reliable for corruption, not for collisions  
 
 ### -sha256 
