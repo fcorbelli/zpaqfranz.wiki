@@ -9,6 +9,7 @@ _The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is
     -m4 = very good compression, huge RAM  
     -m5 = placebo-level, too slow and too much RAM for practical use
 
+[Original PDF from the author](https://github.com/fcorbelli/zpaqfranz/blob/main/zpaq203.pdf)
 
 
 **-mtype[Blocksize[.pre[.arg][comp[.arg]]...]]**  
