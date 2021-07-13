@@ -12,13 +12,13 @@ _Important note: when using the new zpaqfranz functions, capable of generating o
 ### -sha1 
 [Wikipedia](https://en.wikipedia.org/wiki/SHA-1)  
 This is the default (if you do not select anything else).  
-Fair speed (~500MB/s), very reliable  
-Collisions have been found, albeit in very special and limited cases 
+Fair speed (~500MB/s), very reliable.  
+Collisions have been found, albeit in very special and limited cases.
 
 ### -xxhash  
 [Home](https://github.com/Cyan4973/xxHash)  
 The XXH3-128 bit.  
-Very fast (~7000MB/s fast CPU), reliable
+Very fast (~7000MB/s), it is thought to be reliable.
 
 ### -crc32
 [Wikipedia](https://en.wikipedia.org/wiki/Cyclic_redundancy_check)  
