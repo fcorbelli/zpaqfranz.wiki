@@ -1,6 +1,8 @@
 Two operating mode  
 _Slightly different from ZPAQ: the -not = voodoo is no more present_  
 
+[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-list)
+
 ### only one parameter (.zpaq) => list the content  
 _zpaqfranz l z:\\1.zpaq_
 
