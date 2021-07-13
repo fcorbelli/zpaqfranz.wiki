@@ -18,11 +18,11 @@ Collisions have been found, albeit in very special and limited cases.
 ### -xxhash  
 [Home](https://github.com/Cyan4973/xxHash)  
 The XXH3-128 bit.  
-Very fast (~7000MB/s), it is thought to be reliable.
+Very fast (~7000MB/s), it is thought to be reliable. 
 
 ### -crc32
 [Wikipedia](https://en.wikipedia.org/wiki/Cyclic_redundancy_check)  
-The ancient but ubiquitous CRC-32
+The ancient but ubiquitous CRC-32.  
 Very fast (~4000MB/s), reliable for detecting corruption, non so much for collisions.
 
 ### -crc32c
@@ -32,4 +32,5 @@ Fastest (~8000MB/s), reliable for corruption, not for collisions
 
 ### -sha256 
 [Wiki](https://en.wikipedia.org/wiki/SHA-2)  
-Rather slow (~300MB/s), but the most reliable. In Europe it constitutes legal proof 
+CPU intensive (~300MB/s), but the most reliable.  
+In Europe it constitutes legal proof.
