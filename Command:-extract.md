@@ -56,31 +56,26 @@ Extract at most N blocks in parallel. The default is 0, which uses the number of
 _Maybe the MOST IMPORTANT switch for extract_
 With extract, rename internal files to external names. When files is empty, prefix the extracted files with the first name in names, inserting / if needed and removing : from drive letters.
 Extracting without -to will write in the same place of original files (beware full / partial paths).
-Example:
+Example given:  
+```
    zpaqfranz a z:\1.zpaq c:\nz\
-If you
+```
+If you  
+```
    zpaqfranz x z:\1.zpaq 
-the files will be writtein into c:\nz\ (because of full-path)
+```
+the files will be written into c:\nz\ (because of full-path)
 
 If want to extract to, ex, y:\\restored\c\nz
+```
    zpaqfranz x z:\1.zpaq -to y:\restored\
-
+```
 To restore into k:\\extracted\copy2\nz
+```
    zpaqfranz x z:\1.zpaq  c:\nz\ -to k:\extracted\copy2\nz\
-
+```
 _Please note the matching \ at the end_
-
-
-
-
-
-For example:
-
-    zpaqfranz x archive file dir -to newfile newdir
-extracts file as newfile and dir as newdir.
-
-    zpaq x archive -to tmp
-will extract foo or /foo as tmp/foo and extract C:/foo or C:foo as tmp/C/foo.
+_Yes, this is a rather strange behavior of zpaqfranz, but once accustomed is very powerful_
 
 The -only and -not options apply prior to renaming.
 
