@@ -2,7 +2,7 @@
 
 ZPAQ use the SHA-1 hash function for internal deduplication.  
 It is possible to have collisions, i.e. two different files with the same SHA-1 code.  
-They are very rare and (it is believed) they do not occur in any file, but only on those specially prepared.
+They are very rare and (it is believed) to do not occur in "real world" file, but only on those specially prepared.
 
 ZPAQ v7.15 simply does not (and cannot) detect this weird situations.
 
@@ -17,7 +17,7 @@ Extracting 0.844870 MB in 2 files -threads 32
 0.063 seconds (all OK)
 ```
 
-zpaqfranz can DETECT (DETECT, NOT FIX!)
+while zpaqfranz can DETECT (DETECT, NOT FIX!)
 
 ```
 C:\zpaqfranz>zpaqfranz t z:\3.zpaq
@@ -41,3 +41,7 @@ WITH ERRORS
 
 0.140 seconds (with errors)
 ```
+
+Is this perfect?  Is it impossible to have undetected collisions with zpaqfranz?  
+**Of course, not.**  
+This is an improvement but in general it is ALWAYS possible to have collisions. The point is how rare they are
