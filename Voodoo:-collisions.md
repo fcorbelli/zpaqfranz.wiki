@@ -44,4 +44,4 @@ WITH ERRORS
 
 Is this perfect?  Is it impossible to have undetected collisions with zpaqfranz?  
 **Of course, not.**  
-This is an improvement but in general it is ALWAYS possible to have collisions. The point is how rare they are
+This is an improvement but in general it is ALWAYS possible to have collisions.  The point is how rare, and maintaining backward compatibility (aka: use the same files in zpaq/zpaqfranz).
