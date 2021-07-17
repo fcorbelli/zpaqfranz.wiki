@@ -49,6 +49,7 @@ This is an improvement but in general it is ALWAYS possible to have collisions. 
 For performance reasons there is a specific switch (-verify) that activates the check during the add file phase (add). Otherwise collisions are NOT detected, until you do a t (test)  
 
 To recap: collisions can be detected  
-- doing a t (test) of the archive  
-- early, when adding, if -verify is specified in add()  
-- never, if -nochecksum is used in add()
+- **never**, if -nochecksum is used in add(). This is as zpaq works (fastest)
+- early, when adding, if -verify is specified in add()
+- later, doing a t (test) of the archive  
+  
