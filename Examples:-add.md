@@ -30,8 +30,12 @@ zpaqfranz a z:\test\backup\thecopy.zpaq e:\parte\container.truecrypt -force -met
 _When running with TrueCrypt/VeraCrypt volume you need to enforce the add(), disabling compression (useless with encrypted archive)_
 
 ### Add folder, storing full hash SHA1:  
-zpaqfranz a z:\2.zpaq c:\nz\ -checksum  
+zpaqfranz a z:\2.zpaq c:\nz\ -sha1
 _Deprecated: the SHA-1 code of each file will be stored (as in versions prior to 52), but with a significant slowdown._
+
+### Add folder, storing full hash SHA256, EARLY CHECK for SHA-1 collisions:  
+zpaqfranz a z:\2.zpaq c:\nz\ -sha256 -verify
+_-verify will BLOCK adding in case of SHA-1 collisions (slows ~+10%). Otherwise a control t (test) needed_
 
 ### Add folder, then verification:       
 zpaqfranz a z:\3.zpaq c:\nz\ -test
