@@ -10,6 +10,15 @@ _Important note: when using the new zpaqfranz functions, capable of generating o
 
 ## Short version: I (currently mid 2021) suggest -xxhash
 
+Rough estimate when a (adding files)
+```
+Nothing                 -verify
+Only CRC-32   +5%         +13% (-crc32)
++XXH3         +7%         +14% (-xxhash)
++SHA-1       +52%         +60% (-sha1)
++SHA256     +106%        +113% (-sha256)
+```
+
 ### -sha1 
 [Wikipedia](https://en.wikipedia.org/wiki/SHA-1)  
 This is the default (if you do not select anything else).  
