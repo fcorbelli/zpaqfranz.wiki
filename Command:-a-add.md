@@ -120,11 +120,24 @@ Do NOT force adding of .XLS (default: NO)
 ## **-715**  
 Runs just about like 7.15
 
-## **-crc32**  
-NOT retain CRC-32/XXH3   (default: YES)
+## **-nochecksum**
+Do NOT get checksum, like 7.15 (fastest)
 
-## **-checksum**  
-Double check SHA1 of each file (slower, 200% IO).
+
+## **-crc32**  
+Get CRC-32 for every file
+
+## **-xxhash**  
+Get CRC-32 AND XXH3 for every file (DEFAULT)
+
+## **-checksum**  -sha1  
+Get CRC-32 AND SHA-1 of each file (slow).
+
+## **-sha256**  
+Get CRC-32 AND SHA-256 of each file (slowest, most reliable).
+
+## **-verify**  
+Do an early check for SHA-1 collisions during add(), fail if detected (slows ~10%)  
 
 ## **-test**  
 Do a post-add test (doveryay, no proveryay).
