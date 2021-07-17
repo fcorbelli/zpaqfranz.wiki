@@ -45,8 +45,8 @@ zpaqfranz a z:\5.zpaq c:\audio -715
 _Disable zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), do not ignore .zfs and ADS etc_
 
 ### Add WITHOUT CRC-32/hash:  
-zpaqfranz a z:\e.zpaq c:\nz\ -crc32  
-_Enabled zpaqfranz extensions. Do not store CRC-32 and XXH3 (faster), ignore .zfs and ADS etc_
+zpaqfranz a z:\e.zpaq c:\nz\ -nochecksum 
+_Do not store CRC-32 and XXH3 (fastest run), ignore .zfs and ADS etc_
 
 ### Add and mark the versions with ASCII text:                
 zpaqfranz a z:\6.zpaq c:\data\\* -comment first_copy  
