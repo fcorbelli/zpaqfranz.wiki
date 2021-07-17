@@ -45,3 +45,10 @@ WITH ERRORS
 Is this perfect?  Is it impossible to have undetected collisions with zpaqfranz?  
 **Of course, not.**  
 This is an improvement but in general it is ALWAYS possible to have collisions.  The point is how rare, and maintaining backward compatibility (aka: use the same files in zpaq/zpaqfranz).
+
+For performance reasons there is a specific switch (-verify) that activates the check during the add file phase (add). Otherwise collisions are NOT detected, until you do a t (test)  
+
+To recap: collisions can be detected  
+- doing a t (test) of the archive  
+- early, when adding, if -verify is specified in add()  
+- never, if -nochecksum is used in add()
