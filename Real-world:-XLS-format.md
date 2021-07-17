@@ -1,0 +1,1 @@
+One of the fundamental reasons of zpaqfranz is to manage xls files
