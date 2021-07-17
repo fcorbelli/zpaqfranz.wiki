@@ -12,11 +12,11 @@ _Important note: when using the new zpaqfranz functions, capable of generating o
 
 Rough estimate when a (adding files)
 ```
-Nothing                 -verify
-Only CRC-32   +5%         +13% (-crc32)
-+XXH3         +7%         +14% (-xxhash)
-+SHA-1       +52%         +60% (-sha1)
-+SHA256     +106%        +113% (-sha256)
+Nothing          -verify
+-crc32     +5%    +13% 
+-xxhash    +7%    +14% 
+-sha1     +52%    +60% 
+-sha256  +106%   +113%
 ```
 
 ### -sha1 
