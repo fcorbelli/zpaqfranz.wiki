@@ -1,4 +1,4 @@
-One of the fundamental reasons of zpaqfranz is to manage xls files, it may seem trivial, but it is not.  
+One of the fundamental reasons of zpaqfranz is to manage xls files: it may seem trivial, but it is not.  
 Excel in all versions (at least until 2019) has a particular behavior: when you open an xls file and then close it (even without any changes) it changes some bytes inside (metadata) WITHOUT touching the file.  
 So if the file is modified (let's say) on 17-07-2021 @ 17:47, it will remain modified (in the filesystem) on 17-07-2021 @ 17.47, even if its binary content has changed
 ```
