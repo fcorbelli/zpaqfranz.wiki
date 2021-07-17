@@ -12,6 +12,8 @@ _Important note: when using the new zpaqfranz functions, capable of generating o
 
 Rough estimate when a (adding files)
 ```
+Please note: zpaqfranz 52 is ~3,6% faster against ZPAQ 7.15 (on AMD 5950X)
+
 Nothing          -verify
 -crc32     +5%    +13% 
 -xxhash    +7%    +14% 
