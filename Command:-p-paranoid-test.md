@@ -9,9 +9,24 @@ For each file will output the SHA-1 of the virtually extracted one.
 It is normally used in combination with add() -checksum, which stores the SHA-1 codes, to make a comparison.  
 It warns on Win32 systems (with RAM limits) and refuses to run on ESXi. 
 
+### -noeta 
+Not much to say
+
+### -verbose  
+Show positive match (in fact, everything). By default shows only error
+
+### -xxhash    -sha1     -sha256  
+Choose ONE hash to check the archive
+Essentially it is equivalent to extracting the contents of the archive in a temporary folder, and then checking that the hash codes (extracted) correspond to those present in the archive.  
+In this case you must create the archive with add()  -xxhash  -sha1   -sha256  
+_Note: CANNOT work if more then one hash is used to create the archive, or different hash is selected. For exampe a -sha256 and p -sha1 will not work (of course)_
+
 
 ### -verify 
-Next level of paranoia: check SHA-1 against a re-read from filesystem. 
-Essentially it is equivalent to extracting the contents of the archive in a temporary folder, and then checking that the SHA-1 codes correspond to those present in the initial folder and that, finally, they are the same ones stored in the archive (if you use -checksum during the add() to store SHA1).
+Next level of paranoia: check hashes against a re-read from filesystem. 
+In other words you will get this checks:  
+_Uncompressed == stored-in-the-archive_  
+_Read-again-from-filesystem == stored-in-the-archive_
 
-_Future: extension with XXH3_
+
+_And yes, another level is coming...:)_
