@@ -26,7 +26,7 @@ _Note: CANNOT work if more then one hash is used to create the archive, or diffe
 Next level of paranoia: check hashes against a re-read from filesystem. 
 In other words you will get this checks:  
 _Uncompressed == stored-in-the-archive_  
-_Read-again-from-filesystem == stored-in-the-archive_
+_Readed-again-from-filesystem == stored-in-the-archive_
 
 
 _And yes, another level is coming...:)_
