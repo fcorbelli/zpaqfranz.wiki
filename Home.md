@@ -1,4 +1,4 @@
-## zpaqfranz - versioned archiver, Swiss army knife for the serious backup and disaster recovery manager.
+## zpaqfranz - next generation versioned archiver, Swiss army knife for the serious backup and disaster recovery manager.
 
 ***
 Classic archivers (tar, 7z, RAR etc) are obsolete, when used in the context of repeated backups (daily etc), compared to the ZPAQ technology.
