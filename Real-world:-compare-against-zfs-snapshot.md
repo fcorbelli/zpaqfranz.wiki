@@ -42,7 +42,8 @@ There are also specific functions and switches (e.g. -utf, fix255) that extract 
 _After some times, using for example zfsSnap or whatever, you will get hundreds/thousands of snapshot, each one take space and takes time (slowing the system, much more with spinning drives), and they are very delicate, in the sense that it happens to have to delete them all for reasons of space, speed, and complexity_  
 With zpaqfranz you get a single file (when not using multipart archive) with a thousand of version that does not slow down you fileserver.  
 Every now and than (example: 1 or 2 years) you will rename the archive (say mybackup.zpaq to mybackup_2021.zpaq) and you do not need to do anything.  
-On the next round your script will start a brand new mybackup.zpaq, and you can put offline the mybackup_2021.zpaq (for consultation)
+On the next round your script will start a brand new mybackup.zpaq, and you can put offline the mybackup_2021.zpaq (for consultation).  
+There is a specific switch (-timestamp) to consolidate zfs snapshot into a zpaqfranz archive. Just before deleting the snapshots, put the data into the backup, timestamping with (for example) a zfsSnap naming. You will keep the snapshot data forever  
 
 ### 6 zfs does not like USB very much  
 _A typical disaster-recovery plan will require the use of USB devices, like hard disks or USB sticks. It's not something zfs particularly loves, almost always without encryption, and most importantly something you can read easily from other systems_  
