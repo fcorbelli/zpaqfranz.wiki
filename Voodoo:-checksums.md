@@ -19,6 +19,7 @@ Nothing          -verify
 -xxhash    +7%    +14% 
 -sha1     +52%    +60% 
 -sha256  +106%   +113%
+-blake3 ... depends on CPU maker!
 ```
 
 ### -sha1 
@@ -42,7 +43,13 @@ Very fast (~4000MB/s), reliable for detecting corruption, non so much for collis
 The "Castagnoli" version, with HW acceleration.  
 Fastest (~8000MB/s), reliable for corruption, not for collisions  
 
+### -blake3 
+[Wiki](https://en.wikipedia.org/wiki/BLAKE_(hash_function)#BLAKE3)  
+CPU intensive, but very reliable.  
+On Intel CPUs faster then SHA-256.  
+Please note: current implementation does NOT use SIMD or multithread. Maybe in the future...
+
 ### -sha256 
 [Wiki](https://en.wikipedia.org/wiki/SHA-2)  
 CPU intensive (~300MB/s), but the most reliable.  
-In Europe it constitutes legal proof.
+In Europe it constitutes legal proof.  
