@@ -136,6 +136,9 @@ Get CRC-32 AND SHA-1 of each file (slow).
 ## **-sha256**  
 Get CRC-32 AND SHA-256 of each file (slowest, most reliable).
 
+## **-blake3**  
+Get CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable).
+
 ## **-verify**  
 Do an early check for SHA-1 collisions during add(), fail if detected (slows ~10%)  
 
