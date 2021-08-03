@@ -58,5 +58,5 @@ In Europe it constitutes legal proof.
 ### -whirlpool
 [Wiki](https://en.wikipedia.org/wiki/Whirlpool_(hash_function))  
 Very CPU intensive (~180MB/s), but very, very, very reliable.  
-512-bit (64 byte) output
+512-bit (64 byte) output. NOT made by NSA (as sha256)
 
