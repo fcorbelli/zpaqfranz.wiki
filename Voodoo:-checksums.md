@@ -53,3 +53,10 @@ Please note: current implementation does NOT use SIMD or multithread. Maybe in t
 [Wiki](https://en.wikipedia.org/wiki/SHA-2)  
 CPU intensive (~300MB/s), but the most reliable.  
 In Europe it constitutes legal proof.  
+
+
+### -whirlpool
+[Wiki](https://en.wikipedia.org/wiki/Whirlpool_(hash_function))  
+Very CPU intensive (~180MB/s), but very, very, very reliable.  
+512-bit (64 byte) output
+
