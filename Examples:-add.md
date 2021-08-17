@@ -76,3 +76,6 @@ _The VirtualFile is a .txt with all the files added to version X. Can be used wi
 zpaqfranz a "" c:\nz\\*  
 _Note the empty filename "". Typycally for debug, benchmarking or developing_
 
+### Add data to archive z:\1.zpaq. If become bigger than 2000000000 move to y:\archive and start from scratch  
+zpaqfranz a z:\1.zpaq c:\nz\ -freeze y:\archived -maxsize 2000000000  
+_Note: the archive will be renamed if already exists, NO overwrite. So z:\1.zpaq => y:\archived\1.zpaq . On the next round z:\1.zpaq => y:\archived\1_0000001.zpaq_
