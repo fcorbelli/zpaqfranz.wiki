@@ -193,7 +193,7 @@ Do not store the full path when adding
 ## -nosort
 Do not sort files before adding
 
-## freeze outputfolder  -maxsize something
+## -freeze outputfolder  -maxsize something
 _The backup of virtual disks (es. vmdk) can become quite big in the mid-time (months), the classic way is to simply rename (/move) the .zpaq file "somewhere" (a NAS, typically) so that, at the next run, it will start over from scratch.  
 Usually the old archive is not immediately deleted (basically it includes the backups of yesterday, the previous day etc) but "parked" waiting for a cancellation, let's say after months or years.
 The new switch does this automatically and, with the n (purge) command, archive rotation is quite easy_
