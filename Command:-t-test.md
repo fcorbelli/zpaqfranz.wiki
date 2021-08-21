@@ -14,4 +14,6 @@ Cannot do this extended check with standard 7.15 archive
 ### -paranoid
 With the new -paranoid switch now it is possible to extract all files (to a temporary directory), check the hashes, then delete all matching files.
 All files will be extracted in "plain" (no subdirs)-collisions free name convention (=> can test *nix files on Windows box), then all files will be checked and, if OK, deleted 
--verbose shows differences (otherwise only summary will be printed)
+-verbose shows differences (otherwise only summary will be printed)  
+_In summary
+if the destination folder, after paranoid verification, is empty, it means that all files were identical. If there are any files left, they are different than expected_  
