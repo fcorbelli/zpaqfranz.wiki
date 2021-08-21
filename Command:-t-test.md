@@ -10,3 +10,8 @@ Check every versions
 ### -verify  
 Do a filesystem post-check: check that the STORED CRC will be the same of decompressed CRC, AND check against the original file readed again from filesystem, plus a double check for XXH3 (if any).
 Cannot do this extended check with standard 7.15 archive
+
+### -paranoid
+With the new -paranoid switch now it is possible to extract all files (to a temporary directory), check the hashes, then delete all matching files.
+All files will be extracted in "plain" (no subdirs)-collisions free name convention (=> can test *nix files on Windows box), then all files will be checked and, if OK, deleted 
+-verbose shows differences (otherwise only summary will be printed)
