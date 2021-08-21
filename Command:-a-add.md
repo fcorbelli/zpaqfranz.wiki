@@ -128,7 +128,10 @@ Do NOT get checksum, like 7.15 (fastest)
 Store CRC-32 for every file
 
 ## **-xxhash**  
-Store CRC-32 AND XXHASH64 for every file (DEFAULT)
+Store CRC-32 AND XXHASH64 for every file (DEFAULT)  
+
+## **-xxh3**  
+Store CRC-32 AND XXH3 (128 bit) for every file (very fast)  
 
 ## **-checksum**  -sha1  
 Store CRC-32 AND SHA-1 of each file (slow).
