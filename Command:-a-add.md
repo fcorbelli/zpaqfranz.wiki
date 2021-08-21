@@ -125,19 +125,28 @@ Do NOT get checksum, like 7.15 (fastest)
 
 
 ## **-crc32**  
-Get CRC-32 for every file
+Store CRC-32 for every file
 
 ## **-xxhash**  
-Get CRC-32 AND XXH3 for every file (DEFAULT)
+Store CRC-32 AND XXHASH64 for every file (DEFAULT)
 
 ## **-checksum**  -sha1  
-Get CRC-32 AND SHA-1 of each file (slow).
+Store CRC-32 AND SHA-1 of each file (slow).
 
 ## **-sha256**  
-Get CRC-32 AND SHA-256 of each file (slowest, most reliable).
+Store CRC-32 AND SHA-256 of each file (slowest, most reliable).
 
 ## **-blake3**  
-Get CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable).
+Store CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable).
+
+## **-blake3**  
+Store CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable).
+
+## **-md5**  
+Store CRC-32 AND MD5 of each file (widespread, backward compatibility).
+
+## **-sha3**  
+Store CRC-32 AND SHA-3 (256 bit) of each file (newer NIST standard), very, VERY reliable.
 
 ## **-verify**  
 Do an early check for SHA-1 collisions during add(), fail if detected (slows ~10%)  
