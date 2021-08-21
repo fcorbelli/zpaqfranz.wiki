@@ -140,10 +140,7 @@ Store CRC-32 AND SHA-1 of each file (slow).
 Store CRC-32 AND SHA-256 of each file (slowest, most reliable).
 
 ## **-blake3**  
-Store CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable).
-
-## **-blake3**  
-Store CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable).
+Store CRC-32 AND BLAKE3 of each file (faster of SHA-256 on Intel CPU, very reliable. HW accelerated on Win 64).
 
 ## **-md5**  
 Store CRC-32 AND MD5 of each file (widespread, backward compatibility).
