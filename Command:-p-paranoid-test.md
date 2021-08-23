@@ -15,13 +15,6 @@ Not much to say
 ### -verbose  
 Show positive match (in fact, everything). By default shows only error
 
-### -xxhash    -sha1     -sha256  
-Choose ONE hash to check the archive
-Essentially it is equivalent to extracting the contents of the archive in a temporary folder, and then checking that the hash codes (extracted) correspond to those present in the archive.  
-In this case you must create the archive with add()  -xxhash  -sha1   -sha256  
-_Note: CANNOT work if more then one hash is used to create the archive, or different hash is selected. For exampe a -sha256 and p -sha1 will not work (of course)_
-
-
 ### -verify 
 Next level of paranoia: check hashes against a re-read from filesystem. 
 In other words you will get this checks:  
