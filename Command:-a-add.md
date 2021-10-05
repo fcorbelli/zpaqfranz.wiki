@@ -9,7 +9,7 @@ In Unix/Linux, wildcards are expanded by the shell, which has the same effect.
 
 A change is an addition, update, or deletion of any file or directory in files or any of its subdirectories to any depth. A file or directory is considered changed if its size or last-modified date (with 1 second resolution), or Windows attributes or Unix/Linux permissions (if saved) differ between the internal and external versions. File contents are not compared. If the attributes but not the date has changed, then the attributes are updated in the archive with the assumption that the file contents have not changed.  
 
-**By default every .XLS file is forcibily added (check of datetime is not reliable for ancient XLS to detect changes). Can be disabled by -xls**
+**By default every .XLS (and .PPT) file is forcibily added (check of datetime is not reliable for ancient XLS/PPT to detect changes). Can be disabled by -xls**
 
 Files are added by splitting them into fragments along content-dependent boundaries, computing their SHA-1 hashes, and comparing with hashes already stored in the archive. If the hash matches, it is assumed that the fragments are identical and only a pointer to the previous compressed fragment is saved.  
 zpaqfranz, by default, double-check against SHA-1 collisions with CRC-32: in this case a blocking error (GURU) is throwed.  
@@ -18,10 +18,11 @@ Unmatched fragments are packed into blocks, compressed, and appended to the arch
 
 For each added or updated file or directory, the following information is saved in the archive: the compressed contents, fragment hashes, the file or directory name as it appears in files plus any trailing path, the last-modified date with 1 second resolution, and the Unix/Linux permissions or Windows attributes, **CRC-32 and XXH3 of entire file**.  
 Other metadata such as owner, group, ACLs, last access time, etc. are not saved. Symbolic links are not saved or followed. Hard links are followed as if they were ordinary files. Special file types such as devices, named pipes, and named sockets are not saved. The 64 bit Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715).  
-**By default files with .zfs into the path will be ignored; .xls files they are always appended to the file, ignoring short checks. Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier for you to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no duplication check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until**
+**By default files with .zfs into the path will be ignored; .xls/.ppt files they are always appended to the file, ignoring short checks. -forcezfs to ... force zfs. Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier for you to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no duplication check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until**
 
 
-If any file cannot be read (e.g. permission denied), then it is skipped and a warning is reported. However, other files are still added and the update is still valid.
+If any file cannot be read (e.g. permission denied), then it is skipped and a warning is reported. However, other files are still added and the update is still valid.  
+If a file is readable but its size is not the expected one (for example it is zero due to a lost connection, corrupted media, changed during the archiving etc) an error is triggered and the file is NOT added to the archive, unless the -force switch is used. In this case the file is added to the archive, the relative hash (if required) is set to the value !ERROR!. So the v (verify) command will fail (for those files). 
 
 If archive is "" (a quoted empty string), then zpaqfranz compresses files as if creating a new archive, but discards the output without writing to disk (benchmark or debug).
 
@@ -115,7 +116,7 @@ Must be monotonic increasing (v[i+1].date>v[i]+date)
 Find and replace strings into filenames from "pippo" to "pluto", useful to "sterilize" headers of filename, for easy checking, comparing and extracting in different OS (ex. Linux vs Windows etc)
 
 ## **-xls**  
-Do NOT force adding of .XLS (default: NO)
+Do NOT force adding of .XLS/.PPT (default: NO)
 
 ## **-715**  
 Runs just about like 7.15
@@ -179,7 +180,7 @@ Be brief
 Add the list of file to be added in a VFILE
 
 ## -forcezfs
-Force to NOT ignore .zfs (typycally FreeBSD snapshots)
+Force to NOT ignore .zfs (typically FreeBSD snapshots)
 
 ## -noqnap
 Force to NOT ignore "@Recently-Snapshot" and "@Recycle"
