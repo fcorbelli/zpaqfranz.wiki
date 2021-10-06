@@ -16,13 +16,19 @@ zpaqfranz, by default, double-check against SHA-1 collisions with CRC-32: in thi
 Unmatched fragments are packed into blocks, compressed, and appended to the archive.  
 **This is extremely important: only the final portion of the .zpaq archive is modified, all the initial part remains the same. This allows you to use mechanisms such as rsync --append to transfer only the modified portion of the data, instead of the entire file.**
 
-For each added or updated file or directory, the following information is saved in the archive: the compressed contents, fragment hashes, the file or directory name as it appears in files plus any trailing path, the last-modified date with 1 second resolution, and the Unix/Linux permissions or Windows attributes, **CRC-32 and XXH3 of entire file**.  
+For each added or updated file or directory, the following information is saved in the archive: the compressed contents, fragment SHA-1hashes, the file or directory name as it appears in files plus any trailing path, the last-modified date with 1 second resolution, the Unix/Linux permissions or Windows attributes, **CRC-32 and some hash (default xxhash64) of entire file**.  
 Other metadata such as owner, group, ACLs, last access time, etc. are not saved. Symbolic links are not saved or followed. Hard links are followed as if they were ordinary files. Special file types such as devices, named pipes, and named sockets are not saved. The 64 bit Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715).  
-**By default files with .zfs into the path will be ignored; .xls/.ppt files they are always appended to the file, ignoring short checks. -forcezfs to ... force zfs. Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier for you to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no duplication check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until**
-
+**By default files with .zfs into the path will be ignored; .xls/.ppt files they are always appended to the file, ignoring short checks. -forcezfs is needed to... enforce path including .zfs. Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier for you to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no duplication check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until**
 
 If any file cannot be read (e.g. permission denied), then it is skipped and a warning is reported. However, other files are still added and the update is still valid.  
-If a file is readable but its size is not the expected one (for example it is zero due to a lost connection, corrupted media, changed during the archiving etc) an error is triggered and the file is NOT added to the archive, unless the -force switch is used. In this case the file is added to the archive, the relative hash (if required) is set to the value !ERROR!. So the v (verify) command will fail (for those files). 
+If a file is readable but its size is not the expected one (for example changed during the archiving etc) a WARN is written in output (38385); the file IS added to the archive, and the global result will become ERROR.  
+If the file is readable, but the readed size is zero (ex. corrupted, lost connection...) a ERROR is written in output (38383); the file IS added to the archive, and the global result will become ERROR.  
+The hash of the file (stored by default by zpaqfranz) turns to !ERROR!, and the file will be NOT listed or extracted, unless -force.  
+It is possible to quickly find this kind of files with the i (info) command, or l (list).  
+```
+zpaqfranz i c:\nz\ugo3.zpaq
+```
+getting some "27754 *** 'strange'"  
 
 If archive is "" (a quoted empty string), then zpaqfranz compresses files as if creating a new archive, but discards the output without writing to disk (benchmark or debug).
 
