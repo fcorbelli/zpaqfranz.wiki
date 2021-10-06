@@ -1,0 +1,1 @@
+A special function to purge temporary rsync file
