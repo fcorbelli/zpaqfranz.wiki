@@ -235,5 +235,14 @@ The new switch does this automatically and, with the n (purge) command, archive 
 ## -copy somefolder
 Make a 2nd copy of the written data into another folder (ex. two copies on two different NAS)
 
-## -sfx
-Please refer to the SFX section for Windows
+## -sfx nameofsfx.exe
+On Windows 32/64 is is possible to make SFX archives
+```
+zpaqfranz a z:\1.zpaq *.cpp -sfx z:\2.exe
+```
+with some options that become part of the extraction SFX module
+- -sfxto foldr  Set -to into the SFX module
+- -sfxforce     Set -force into the SFX module
+- -sfxnot       Like -not for SFX
+- -sfxonly      Like -only for SFX
+- -sfxuntil     Like -until for SFX
