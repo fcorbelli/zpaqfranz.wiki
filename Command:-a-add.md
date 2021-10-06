@@ -9,41 +9,68 @@ In Unix/Linux, wildcards are expanded by the shell, which has the same effect.
 
 A change is an addition, update, or deletion of any file or directory in files or any of its subdirectories to any depth. A file or directory is considered changed if its size or last-modified date (with 1 second resolution), or Windows attributes or Unix/Linux permissions (if saved) differ between the internal and external versions. File contents are not compared. If the attributes but not the date has changed, then the attributes are updated in the archive with the assumption that the file contents have not changed.  
 
-**By default every .XLS (and .PPT) file is forcibily added (check of datetime is not reliable for ancient XLS/PPT to detect changes). Can be disabled by -xls**
-
 Files are added by splitting them into fragments along content-dependent boundaries, computing their SHA-1 hashes, and comparing with hashes already stored in the archive. If the hash matches, it is assumed that the fragments are identical and only a pointer to the previous compressed fragment is saved.  
-zpaqfranz, by default, double-check against SHA-1 collisions with CRC-32: in this case a blocking error (GURU) is throwed.  
+zpaqfranz, by default, double-check against SHA-1 collisions with CRC-32: in this case a blocking error (GURU) is throwed (with -verify).  
 Unmatched fragments are packed into blocks, compressed, and appended to the archive.  
-**This is extremely important: only the final portion of the .zpaq archive is modified, all the initial part remains the same. This allows you to use mechanisms such as rsync --append to transfer only the modified portion of the data, instead of the entire file.**
+**This is extremely important: only the final portion of the .zpaq archive is modified, all the initial part remains the same. This allows mechanisms such as rsync --append to transfer only the modified portion of the data, instead of the entire file.**
 
-For each added or updated file or directory, the following information is saved in the archive: the compressed contents, fragment SHA-1hashes, the file or directory name as it appears in files plus any trailing path, the last-modified date with 1 second resolution, the Unix/Linux permissions or Windows attributes, **CRC-32 and some hash (default xxhash64) of entire file**.  
-Other metadata such as owner, group, ACLs, last access time, etc. are not saved. Symbolic links are not saved or followed. Hard links are followed as if they were ordinary files. Special file types such as devices, named pipes, and named sockets are not saved. The 64 bit Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715).  
-**By default files with .zfs into the path will be ignored; .xls/.ppt files they are always appended to the file, ignoring short checks. -forcezfs is needed to... enforce path including .zfs. Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier for you to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no duplication check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until**
+For each added or updated file or directory, the following information is saved in the archive: 
+- the compressed contents;
+- fragment SHA-1 hashes;
+- the file or directory name as it appears in files plus any trailing path;
+- the last-modified date with 1 second resolution;
+- the Unix/Linux permissions or Windows attributes;
+- **CRC-32 and the selected hash (default xxhash64) of the entire file**.  
 
-If any file cannot be read (e.g. permission denied), then it is skipped and a warning is reported. However, other files are still added and the update is still valid.  
-If a file is readable but its size is not the expected one (for example changed during the archiving etc) a WARN is written in output (38385); the file IS added to the archive, and the global result will become ERROR.  
-If the file is readable, but the readed size is zero (ex. corrupted, lost connection...) a ERROR is written in output (38383); the file IS added to the archive, and the global result will become ERROR.  
-The hash of the file (stored by default by zpaqfranz) turns to !ERROR!, and the file will be NOT listed or extracted, unless -force.  
-It is possible to quickly find this kind of files with the i (info) command, or l (list).  
-```
-zpaqfranz i c:\nz\ugo3.zpaq
-```
-getting some "27754 *** 'strange'"  
+Default behavior:  
+- other metadata such as owner, group, ACLs, last access time, etc. are not saved; 
+- Symbolic links are not saved or followed; 
+- Hard links are followed as if they were ordinary files;  
+- Special file types such as devices, named pipes, and named sockets are not saved; 
+- The Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715);  
+- By default files with .zfs into the path will be ignored (unless -forcezfs);  
+- .xls/.ppt files are by default always "hard" appended to the file (unless -xls);   
 
-If archive is "" (a quoted empty string), then zpaqfranz compresses files as if creating a new archive, but discards the output without writing to disk (benchmark or debug).
-
+### Multipart  
 If archive is multi-part, the zpaqfranz will create a new part using the next available part number. For example:
-
+```
     zpaqfranz a "arc??" files   (creates arc01.zpaq)
     zpaqfranz a "arc??" files   (creates arc02.zpaq)
     zpaqfranz a "arc??" files   (creates arc03.zpaq)
-    zpaqfranz x "arc??"     (extracts all parts)
+    zpaqfranz x "arc??"         (extracts all parts)
+```
+## Note the ": do NOT forget the double quote!
 
-## Note the "
+### Comment
+Using the switch -comment sometext it is possible to mark the current version of the archive with "sometext". This will make it easier to search or extract. Warning: the text should not contain spaces or non-ASCII characters and, above all, be unique. There is no "duplication" check on version comments. If you add the same comment more than once, you will not be able to use it later to extract the data. This remains possible through the normal use of -until
+
+### "Strange" things  
+- If any file cannot be read (e.g. permission denied), then it is skipped and a warning is reported. However, other files are still added and the update is still valid.  
+- If a file is readable but its size is not the expected one (for example changed during the archiving etc) a WARN is written in output (38385); the file IS added to the archive, and the global result will become ERROR.  
+- If the file is readable, but the readed size is zero (ex. corrupted, lost connection...) a ERROR is written in output (38383); the file IS added to the archive, and the global result will become ERROR. The hash of the file (stored by default by zpaqfranz) turns to !ERROR!, and the file will be NOT listed or extracted, unless -force.  
+
+It is possible to quickly find this kind of weird files with the i (info) command, or l (list).  
+```
+zpaqfranz i c:\nz\ugo3.zpaq
+zpaqfranz l c:\nz\ugo3.zpaq
+zpaqfranz l c:\nz\ugo3.zpaq -force -summary -checksum
+```
+
+If archive is "" (a quoted empty string), then zpaqfranz compresses files as if creating a new archive, but discards the output without writing to disk (benchmark or debug).
+
 Updates are transacted. If zpaq is interrupted before completing the update, then the partially appended data is ignored and overwritten on the next update. This is accomplished by first appending a temporary update header, appending the compressed data and index, then updating the header as the last step.
 
+### Verbosity  
 As the archive is updated, the program will report the percent complete, estimated time remaining, and others info. This behavior can be changed by -noeta, -verbose, -pakka, -debug, -summary
 
+### Scripting
+It is possible to run some kind of scripts after the execution, with 3 different switches
+- exec_ok
+- exec_warn
+- exec_err
+```
+zpaqfranz a (...) -exec_err "d:\script\my very own script for errors.bat"
+```
 
 ## Specific switches
 
@@ -205,3 +232,8 @@ _The backup of virtual disks (es. vmdk) can become quite big in the mid-time (mo
 Usually the old archive is not immediately deleted (basically it includes the backups of yesterday, the previous day etc) but "parked" waiting for a cancellation, let's say after months or years.
 The new switch does this automatically and, with the n (purge) command, archive rotation is quite easy_
 
+## -copy somefolder
+Make a 2nd copy of the written data into another folder (ex. two copies on two different NAS)
+
+## -sfx
+Please refer to the SFX section for Windows
