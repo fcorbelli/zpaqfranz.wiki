@@ -148,7 +148,9 @@ Must be monotonic increasing (v[i+1].date>v[i]+date)
 
 ## -find pippo
 ## -replace pluto
-Find and replace strings into filenames from "pippo" to "pluto", useful to "sterilize" headers of filename, for easy checking, comparing and extracting in different OS (ex. Linux vs Windows etc)
+Find and replace strings into filenames from "pippo" to "pluto", useful to "sterilize" headers of filename, for easy checking, comparing and extracting in different OS (ex. Linux vs Windows etc)  
+_As a general rule for zpaqfranz, with multiple switches (in this specific case multiple -find/replace) only the first will be considered: -find pippo -find pluto -find paperino is equal to -find pippo_  
+
 
 ## **-xls**  
 Do NOT force adding of .XLS/.PPT (default: NO)
