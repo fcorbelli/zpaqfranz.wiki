@@ -24,12 +24,12 @@ For each added or updated file or directory, the following information is saved 
 
 Default behavior:  
 - other metadata such as owner, group, ACLs, last access time, etc. are not saved; 
-- Symbolic links are not saved or followed; 
-- Hard links are followed as if they were ordinary files;  
-- Special file types such as devices, named pipes, and named sockets are not saved; 
-- The Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715);  
-- By default files with .zfs into the path will be ignored (unless -forcezfs);  
-- .xls/.ppt files are by default always "hard" appended to the file (unless -xls);   
+- symbolic links are not saved or followed; 
+- hard links are followed as if they were ordinary files;  
+- special file types such as devices, named pipes, and named sockets are not saved; 
+- the Windows version will **NOT** save alternate data streams (ADS) if not forced to (-forcewindows or -715);  
+- by default files with .zfs into the path will be ignored (unless -forcezfs or -715);  
+- .xls/.ppt files are by default always "hard" appended to the file (unless -xls).   
 
 ### Multipart  
 If archive is multi-part, the zpaqfranz will create a new part using the next available part number. For example:
