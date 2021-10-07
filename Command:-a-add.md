@@ -49,6 +49,8 @@ Using the switch -comment sometext it is possible to mark the current version of
 - If a file is readable but its size is not the expected one (for example changed during the archiving etc) a WARN is written in output (38385); the file IS added to the archive, and the global result will become ERROR.  
 - If the file is readable, but the readed size is zero (ex. corrupted, lost connection...) a ERROR is written in output (38383); the file IS added to the archive, and the global result will become ERROR. The hash of the file (stored by default by zpaqfranz) turns to !ERROR!, and the file will be NOT listed or extracted, unless -force.  
 
+_The file list is generated during the initial scan, which (for large jobs) can take place even hours before the actual reading from the media. Obviously zfs snapshots are the suggested method to avoid any kind of such inconsistency which are essentially unavoidable. In some cases VSS can be used to mitigate the risk on Windows_
+
 It is possible to quickly find this kind of weird files with the i (info) command, or l (list).  
 ```
 zpaqfranz i c:\nz\ugo3.zpaq
