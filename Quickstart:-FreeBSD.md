@@ -7,8 +7,9 @@ So let's show, step by step, how to do on a fresh-installed FreeBSD 13 system (a
 * the compiler. Typically **gcc** (or clang), in fact g++.
 * "something" to download files from internet. Typically **wget**
 * **make** command (if you optionally want to use the Makefile) 
-* "something" to make sure that the (downloaded) Makefile is in "Unix" style. Typically **dos2unix**
+* "something" to make sure that the (downloaded) Makefile is in "Unix" style. Typically **dos2unix**  
 
+[Click here for video example on FreeBSD 13](https://github.com/fcorbelli/zpaqfranz/blob/9c7ea0dee9466b597dd9cab8ea7545bcbda5d188/video/quickstart_freebsd.mp4)
 
 Here the short list of commands to be given
 ```
