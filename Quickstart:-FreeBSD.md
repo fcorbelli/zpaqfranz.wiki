@@ -39,7 +39,7 @@ _Make sure that the Makefile do NOT carry CR/LF, but only LF, otherwise make wil
 ```make install clean```  
 _Compile zpaqfranz.cpp to zpaqfranz, and copy into /usr/local/bin_
 
-# A bit deeper: how to manually compile (without Makefile)  
+### A bit deeper: how to manually compile (without Makefile)  
 
 A lot of efforts (and tradeoffs) are used to make compiling as straightford as possible  
 
