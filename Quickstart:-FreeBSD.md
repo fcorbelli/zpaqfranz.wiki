@@ -1,18 +1,16 @@
 # Hints for inexperienced users: FreeBSD
+zpaqfranz is an opensource software: you have to download from "somewhere", compile, then install (=copy in /bin or /usr/bin, or /usr/local/bin or wherever).  
 
-This is NOT for advanced users, so go step by step.  
-zpaqfranz is an opensource software, so you have to download from "somewhere", then compile, then install.  
-On a fresh-installed FreeBSD 13 system (almost identical for other versions) you need some tools  
+So let's show, step by step, how to do on a fresh-installed FreeBSD 13 system (almost identical for other versions): you need some tools that can be already installed, or not. In the example I suppose none of them.    
+
+* working internet connection to download what is needed
+* the compiler. Typically **gcc** (or clang), in fact g++.
+* "something" to download files from internet. Typically **wget**
+* **make** command (if you optionally want to use the Makefile) 
+* "something" to make sure that the (downloaded) Makefile is in "Unix" style. Typically **dos2unix**
 
 
-* internet connection. A working connection to download 
-* the compiler. Typically **gcc** (or clang), in fact g++
-* something to download the source and the Makefile. Typically **wget**
-* something to make sure that Makefile is in "Unix" style. Typically **dos2unix**
-* **make** command. If you want to use the Makefile, usually already installed  
-You can have one (or all) of this tools already installed, in the example I suppose none
-
-Here the short list
+Here the short list of commands to be given
 ```
 pkg install -y gcc wget unix2dos
 mkdir /tmp/zp
@@ -23,50 +21,26 @@ dos2unix Makefile
 make install clean
 ```
 
-Explaination
+Explanation
 
-
-### pkg install -y gcc wget unix2dos  
-_Download and install gcc (the compiler), wget (the downloader), unix2dos (convert in Unix-style text file)_  
-### mkdir /tmp/zp
+```pkg install -y gcc wget unix2dos```  
+_Download and install **gcc** (the compiler), **wget** (the downloader), **unix2dos** (convert in Unix-style text file, in fact we need dos2unix). The -y switch is for "answer YES" by default_  
+```mkdir /tmp/zp```  
 _Create ("makedir") a temporary directory "zp" into "/tmp"_  
-### cd /tmp/zp
-_Enter in this directory (cd=change dir)  
-### wget https://raw.githubusercontent.com/fcorbelli/zpaqfranz/main/zpaqfranz.cpp  
-_Download the zpaqfranz.cpp source code from github_  
-### wget https://raw.githubusercontent.com/fcorbelli/zpaqfranz/main/Makefile  
-_Download the Makefile from github_
-### dos2unix Makefile  
-_Make sure that the Makefile do NOT carry CR/LF, but only LF, otherwise make will abort_  
-### make install clean
+```cd /tmp/zp```  
+_Enter in this directory (cd=change dir)_  
+```wget https://raw.githubusercontent.com/fcorbelli/zpaqfranz/main/zpaqfranz.cpp```  
+_Download the zpaqfranz.cpp source code from github. Of course you can download "by hand"_   
+```wget https://raw.githubusercontent.com/fcorbelli/zpaqfranz/main/Makefile```  
+_Download the Makefile from github (we are lazy, we'll use make)_  
+```dos2unix Makefile```  
+_Make sure that the Makefile do NOT carry CR/LF, but only LF, otherwise make will abort (the tool make is very, very picky)_  
+```make install clean```  
 _Compile zpaqfranz.cpp to zpaqfranz, and copy into /usr/local/bin_
 
 # A bit deeper: how to manually compile (without Makefile)  
 
 A lot of efforts (and tradeoffs) are used to make compiling as straightford as possible  
-
-The Makefile simply does something like
-### g++ -Dunix -O3 -march=native zpaqfranz.cpp -o zpaqfranz -pthread -static
-
-```
-CXX=g++
-CPPFLAGS+=-Dunix
-CXXFLAGS=-O3 -march=native
-PREFIX=/usr/local
-BINDIR=$(PREFIX)/bin
-
-all: zpaqfranz
-
-zpaqfranz: 
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) zpaqfranz.cpp -o $@ -pthread -static
-
-install: zpaqfranz
-	install -m 0755 -d $(DESTDIR)$(BINDIR)
-	install -m 0755 zpaqfranz $(DESTDIR)$(BINDIR)
-	
-clean:
-	rm -f zpaqfranz
-```
 
 The shortest list is
 ```
@@ -74,6 +48,25 @@ pkg install -y gcc wget
 mkdir /tmp/zp
 cd /tmp/zp
 wget https://raw.githubusercontent.com/fcorbelli/zpaqfranz/main/zpaqfranz.cpp
+```
+_Or get "somehow" the zpaqfranz.cpp_  
+```
 g++ -Dunix -O3 -march=native zpaqfranz.cpp -o zpaqfranz -pthread -static
 ```
-And you will get (into /tmp/zp/zpaqfranz) the executable
+Explanation
+### g++ 
+_We use gcc in C++ mode by default, you can get clang++_  
+### -Dunix 
+_Define a constant, we want a Unix zpaqfranz, not a Windows one_  
+### -O3 
+_Optimize the code = faster_
+### -march=native 
+_Make a program for myself_  
+### zpaqfranz.cpp 
+_Compile zpaqfranz.cpp_  
+### -o zpaqfranz 
+_Write (output) zpaqfranz (the executable)_  
+### -pthread 
+_Use the pthread library_  
+### -static
+_Make a "monolithic" executable, no need for external libraries_
