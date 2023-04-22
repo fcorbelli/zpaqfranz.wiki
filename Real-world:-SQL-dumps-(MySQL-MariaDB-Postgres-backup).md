@@ -150,3 +150,12 @@ zpaqfranz, using zpaq's de-duplication technology, takes forever-to-forever dump
 
 _Paradoxically, the more frequent the backups, the less space they will occupy, as they will vary less over time_
 
+# If you need -stdout, you can include -stdout too
+```
+mysqldump -uroot -ppippo --all-databases | c:\zpaqfranz\zpaqfranz a z:\ugo.zpaq copia.sql -stdin -stdout
+```
+
+_Compression ratio will become worse, but you can use something like this (to restore version 2)..._
+```
+zpaqfranz x z:\ugo.zpaq copia.sql -until 2 | mysql -uroot -ppippo (whatever...)
+```
