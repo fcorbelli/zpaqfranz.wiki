@@ -32,3 +32,5 @@ There is no duplication check on version comments.
 If you add the same comment more than once, 
 you will not be able to use it later to extract the data. 
 This remains possible through the normal use of -until
+
+6. > zpaqfranz support -stdin and -stdout on standard .zpaq archives
