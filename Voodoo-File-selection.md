@@ -173,4 +173,16 @@ I didn't make further attempts, otherwise sooner or later you get to "/," and th
 
 _In fact, it may happen that zpaqfranz refuses to execute some command, in complex situations, because it believes that the space is insufficient. zpaq, in this case, gives no warning: it executes and then silently fails midway._
 
-# **Short version**: if you are dealing with non-existent output paths, use -space to bypass any checks and voilà.
+## **Short version**: if you are dealing with non-existent output paths, use -space to bypass any checks and voilà.
+
+
+# Versions: until and ranges
+_It's not over... maybe you're starting to understand why writing wikis isn't exactly a short and fun job..._
+
+### to restore a single version the switch is -until. -range does a whole... range of other things.   
+-until means it restores a file (or all files) of version X (aka: all files not deleted from 1 to X)   
+-range extracts within a single folder many different subfolders, each with files in THAT version (like source versioning)   
+
+Translation: if in version 9 you have 100 files, and in version 10 you have 3 files, with -until 10 (I am simplifying, there are 1000 different cases, nothing is easy with zpaq) you will get a folder with 103 files
+
+With range 10:10 you will get a folder with 3 files
