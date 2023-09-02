@@ -1,0 +1,1 @@
+### [HIGHLY suggested read: how to select file in zpaq(franz)](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-File-selection)
