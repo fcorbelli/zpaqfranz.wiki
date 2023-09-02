@@ -25,3 +25,16 @@ Will create automagically create
 - a binary index prova_00000000_backup.index
 
 Now you can use the testbackup command to test
+
+### Is this a panacea?
+Of course NOT
+Personally, I don't like splitting backups into many different parts at all, the risk of one being lost, garbled or corrupted is high
+However, in certain cases, there is no alternative. I do not mention one of the most well-known Internet service providers, to avoid publicity (after all... they do not pay me :)
+
+### Better a or backup ?
+I use both of them
+I am thinking of an evolution of multipart with error correction (not detect, correction), but the level of priority is modest
+
+### Why the ancient MD5?
+Unless now zpaqfranz use XXH3 for this kind of detection (-checktxt)
+But, sometimes, you must choose the fastest among "usual" ones (spoiler: some cheap cloud vendors)
