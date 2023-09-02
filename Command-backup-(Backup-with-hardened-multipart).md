@@ -37,4 +37,5 @@ I am thinking of an evolution of multipart with error correction (not detect, co
 
 ### Why the ancient MD5?
 Unless now zpaqfranz use XXH3 for this kind of detection (-checktxt)
-But, sometimes, you must choose the fastest among "usual" ones (spoiler: some cheap cloud vendors)
+But, sometimes, you must choose the fastest among "usual" ones (spoiler: some cheap cloud vendors)  
+Use -backupxxh3 to use XXH3 instead
