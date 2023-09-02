@@ -1,6 +1,7 @@
-There are (about, no Motorola support) 3 "kind" of Macintosh
+There are (sorry no Motorola support) 4 "kind" of Macintosh
 - Older PowerPC
 - Intel based
+- AMD 64-based 'hackintosh' (yes, they exist)
 - Apple powered (M1/M2)
 
 It is MANDATORY to compile zpaqfranz "the right way"
