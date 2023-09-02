@@ -28,7 +28,7 @@ zpaqfranz x my-test-backup.zpaq '/Users/luke/some/path/file.png' -to /private/tm
 ```
 _Why? Because it is an attempt to extract a FILE (file.png) to a FOLDER (/private/tmp)_
 
-# Now... the "spiegone"...
+# Now... the "spiegone"... (working with versions)
 
 ### Let's take this FreeBSD one as a real-world example file, and extract on Windows (the worst case)
 
@@ -58,7 +58,7 @@ replicata_ll3p.zpaq:
 ```
 
 
-### We want to extract the second to last (the 24.064 bytes long) single file
+### We want to extract the second to last (the 24.064 bytes long) single file. This is a FILE to FILE   
 
 ```
 root@aserver:/zroot/interna # zpaqfranz x replicata_ll3p.zpaq "/tank/d/documenti/ANNA/APPUNTI/1227 caso particolare CONCORSO VITTIMA SE CI SONO DUE CONCAUSE.doc"  -to /tmp/ripristinato.doc
@@ -78,7 +78,7 @@ root@aserver:/zroot/interna # ls -l /tmp/ripristinato.doc
 -rw-rw-rw-  1 root  wheel  24064 May 17 10:57 /tmp/ripristinato.doc
 ```
 
-### Restore single file WITHOUT space-check (-space) (no 21571 and 21584 in output)
+### Restore single file WITHOUT space-check (-space) (usually on *nix systems)
 ```
 root@aserver:/zroot/interna # zpaqfranz x replicata_ll3p.zpaq "/tank/d/documenti/ANNA/APPUNTI/1227 caso particolare CONCORSO VITTIMA SE CI SONO DUE CONCAUSE.doc"  -to /tmp/ripristinato_nospace.doc -space
 zpaqfranz v58.7k-JIT-L,HW SHA1/2,(2023-07-24)
@@ -95,7 +95,7 @@ Extract 24.064 bytes (23.50 KB) in 1 files (0 folders) / 16 T
 _Now you want to know "where" to find the versions of a file
 Here the -only *something dirty trick_
 
-### We want to find (and get) different version of "something". Please note -only *something and -all
+### We want to find (and get) different version of "something". Please note -only *something and -all. In this example the "115 cpc.doc". We have one file with multiple versions... but WHAT versions?
 
 ```
 root@aserver:/zroot/interna # zpaqfranz l replicata_ll3p.zpaq -only "*/tank/d/documenti/ANNA/APPUNTI/115 cpc.doc" -all 
@@ -117,10 +117,9 @@ replicata_ll3p.zpaq:
 
 17.315 seconds (000:00:17) (all OK)
 ```
-## If you want the 2nd one you will do a x (blablabla) **-until 153**  
+## If you want the 2nd one you will do a x (blablabla) **-until 153** (now we know there are 4 versions for file "115 cpc.doc", version 1, 153, 521, 695)
 
-### Of course, in "real world", I would prefer something "shorter"
-
+### Of course, in "real world", I would prefer something "shorter" instead of the "full path". Look at the trick (the star) in *115 cpc.doc
 
 ```
 root@aserver:/zroot/interna # zpaqfranz l replicata_ll3p.zpaq -only "*115 cpc.doc" -all 
@@ -146,6 +145,10 @@ Sidenote: running a range 153 extraction will take everything inside the version
 root@aserver:/zroot/interna # zpaqfranz i replicata_ll3p.zpaq  |grep 00000153
 00000153 2022-11-25 14:01:00  +00000139 -00000072 ->            9.538.876
 ```
+
+or
+_root@aserver:/zroot/interna # zpaqfranz i replicata_ll3p.zpaq  -range 153:153_
+
 In this example there are 139 files (/folders) inside version 153; 72 previous files/folders no more present, ~9.5MB
 If you extract with -until 153 you will get (about) 50GB, every file until 153
 
