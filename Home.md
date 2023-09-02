@@ -12,6 +12,6 @@ Multiple data integrity verification systems allow great reliability.
 ***
 
 ### Look especially at the examples, they are often better than a thousand words
-
+### [HIGHLY suggested read: how to select file in zpaq(franz)](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-File-selection)
 _Please be patient: write a wiki is not a funny job_
 
