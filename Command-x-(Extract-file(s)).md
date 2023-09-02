@@ -1,5 +1,5 @@
 Extract files (including the contents of directories), or extract the whole archive contents if files is omitted. 
-[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-extract) [Diff against 7.15](https://github.com/fcorbelli/zpaqfranz/wiki/Diff-against-7.15:-extract)  
+[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-extract) [Diff against 7.15](https://github.com/fcorbelli/zpaqfranz/wiki/Diff-against-7.15-extract)  
 ### [HIGHLY suggested read: how to select file in zpaq(franz)](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-File-selection)
 
 The file names, last-modified date, and permissions or attributes are restored as saved in the archive. If there are multiple versions of a file stored, then only the latest version is extracted (by default). If a stored file has been marked as deleted, then it is not extracted. Existing files are skipped without being overwritten. (Use **-force** to overwrite).
