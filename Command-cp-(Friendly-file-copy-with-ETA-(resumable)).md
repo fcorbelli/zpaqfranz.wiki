@@ -9,6 +9,7 @@ The secondary, extremely important when using .zpaq files, is the ability to use
 Updating a zpaq file on a samba NAS is essentially straightforward   
 ### This makes a copy resumable, for example in case of interruptions on the connection, control-c or whatever
 
+[Some real-world usage](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world-2nd-copy)
 
 + -verify       Do an heavy (XXH3) check of copied data
 + -paranoid     Rename output file to do not overwrite
