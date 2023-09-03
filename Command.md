@@ -1,1 +1,1 @@
-1
+* ### [1on1 Delete-folder2's-files-with-same-name-hash-of-folder1](https://github.com/fcorbelli/zpaqfranz/wiki/Command-1on1-(Delete-folder2's-files-with-same-name-hash-of-folder1))
