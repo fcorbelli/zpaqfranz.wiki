@@ -1,3 +1,5 @@
 * ### [1on1 Delete-folder2's-files-with-same-name-hash-of-folder1](https://github.com/fcorbelli/zpaqfranz/wiki/Command-1on1-(Delete-folder2's-files-with-same-name-hash-of-folder1))
 * ### [a Add-or-append-files-to-archive](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
 * ### [autotest Autotest-for-hidden-errors-after-compiling-from-source](https://github.com/fcorbelli/zpaqfranz/wiki/Command-autotest--(Autotest-for-hidden-errors-after-compiling-from-source))
+* ### [b CPU-benchmark,-speed-index-in-(yes!)-franzomips](https://github.com/fcorbelli/zpaqfranz/wiki/Command-b-(CPU-benchmark,-speed-index-in-(yes!)-franzomips))
+* ### [backup Backup-with-hardened-multipart](https://github.com/fcorbelli/zpaqfranz/wiki/Command-backup-(Backup-with-hardened-multipart))
