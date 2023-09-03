@@ -1,8 +1,16 @@
-* ### [1on1 Delete-folder2's-files-with-same-name-hash-of-folder1](https://github.com/fcorbelli/zpaqfranz/wiki/Command-1on1-(Delete-folder2's-files-with-same-name-hash-of-folder1))
-* ### [a Add-or-append-files-to-archive](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
-* ### [autotest Autotest-for-hidden-errors-after-compiling-from-source](https://github.com/fcorbelli/zpaqfranz/wiki/Command-autotest--(Autotest-for-hidden-errors-after-compiling-from-source))
-* ### [b CPU-benchmark,-speed-index-in-(yes!)-franzomips](https://github.com/fcorbelli/zpaqfranz/wiki/Command-b-(CPU-benchmark,-speed-index-in-(yes!)-franzomips))
-* ### [backup Backup-with-hardened-multipart](https://github.com/fcorbelli/zpaqfranz/wiki/Command-backup-(Backup-with-hardened-multipart))
-* ### [c Compare-one-master-dir-against-one-or-more-slave-dir(s)](https://github.com/fcorbelli/zpaqfranz/wiki/Command-c-(Compare-one-master-dir-against-one-or-more-slave-dir(s)))
-* ### [consolidatebackup Consolidate-multipart-backup](https://github.com/fcorbelli/zpaqfranz/wiki/Command-consolidatebackup-(Consolidate-multipart-backup))
-* ### [cp Friendly-file-copy-with-ETA-(resumable)](https://github.com/fcorbelli/zpaqfranz/wiki/Command-cp-(Friendly-file-copy-with-ETA-(resumable)))
+### [1on1](https://github.com/fcorbelli/zpaqfranz/wiki/Command-1on1-(Delete-folder2's-files-with-same-name-hash-of-folder1))   
+_Delete-folder2's-files-with-same-name-hash-of-folder1_
+### [a](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
+_Add-or-append-files-to-archive_
+### [autotest](https://github.com/fcorbelli/zpaqfranz/wiki/Command-autotest--(Autotest-for-hidden-errors-after-compiling-from-source))
+_Autotest-for-hidden-errors-after-compiling-from-source_
+### [b](https://github.com/fcorbelli/zpaqfranz/wiki/Command-b-(CPU-benchmark,-speed-index-in-(yes!)-franzomips))
+_CPU-benchmark,-speed-index-in-(yes!)-franzomips_
+### [backup](https://github.com/fcorbelli/zpaqfranz/wiki/Command-backup-(Backup-with-hardened-multipart))
+_Backup-with-hardened-multipart_
+### [c](https://github.com/fcorbelli/zpaqfranz/wiki/Command-c-(Compare-one-master-dir-against-one-or-more-slave-dir(s)))
+_Compare-one-master-dir-against-one-or-more-slave-dir(s)_
+### [consolidatebackup](https://github.com/fcorbelli/zpaqfranz/wiki/Command-consolidatebackup-(Consolidate-multipart-backup))
+_Consolidate-multipart-backup_
+### [cp](https://github.com/fcorbelli/zpaqfranz/wiki/Command-cp-(Friendly-file-copy-with-ETA-(resumable)))
+_Friendly-file-copy-with-ETA-(resumable)_
