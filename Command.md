@@ -22,3 +22,9 @@ _A-better-dir-(yes,-Windows'-dir)_
 _Show-cumulative-folder(s)-size_
 ### [e](https://github.com/fcorbelli/zpaqfranz/wiki/Command-e-(Extract-file(s)-on-current-folder))
 _Extract-file(s)-on-current-folder_
+### [find](https://github.com/fcorbelli/zpaqfranz/wiki/Command-find-(Search-file(s)-with-wildcards))
+_Search-file(s)-with-wildcards_
+### [fzf](https://github.com/fcorbelli/zpaqfranz/wiki/Command-fzf-(List-archive-filenames-'plain%E2%80%90and%E2%80%90dirty'))
+_List-archive-filenames-'plain-and-dirty'_
+### [f](https://github.com/fcorbelli/zpaqfranz/wiki/Command-f-(Free-disk-space-fill-(=reliability-test)-or-wipe-(privacy)))
+_Free-disk-space-fill-(=reliability-test)-or-wipe-(privacy)_
