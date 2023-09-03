@@ -2,6 +2,6 @@
 ***
 ### Quickstarts [FreeBSD](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-FreeBSD) [Linux](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Linux) [Mac](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Mac) [Windows](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Windows)  [Hidden gems](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Hidden-gems)
 ***
-### Make it yourself [TL;DR Target example (click here if in hurry)](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Target-examples) [Compile-time switches](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-How-to-Build)
+### Make it yourself [TL;DR Target example (click here if in hurry)](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Target-examples) [Compile-time switches](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-How-to-Build) [Universal Makefile](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Makefile)
 ***
 ### [GUI extraction on Windows](https://github.com/fcorbelli/zpaqfranz/wiki/PAKKA-Windows-32-bit-extractor)
