@@ -3,3 +3,6 @@
 * ### [autotest Autotest-for-hidden-errors-after-compiling-from-source](https://github.com/fcorbelli/zpaqfranz/wiki/Command-autotest--(Autotest-for-hidden-errors-after-compiling-from-source))
 * ### [b CPU-benchmark,-speed-index-in-(yes!)-franzomips](https://github.com/fcorbelli/zpaqfranz/wiki/Command-b-(CPU-benchmark,-speed-index-in-(yes!)-franzomips))
 * ### [backup Backup-with-hardened-multipart](https://github.com/fcorbelli/zpaqfranz/wiki/Command-backup-(Backup-with-hardened-multipart))
+* ### [c Compare-one-master-dir-against-one-or-more-slave-dir(s)](https://github.com/fcorbelli/zpaqfranz/wiki/Command-c-(Compare-one-master-dir-against-one-or-more-slave-dir(s)))
+* ### [consolidatebackup Consolidate-multipart-backup](https://github.com/fcorbelli/zpaqfranz/wiki/Command-consolidatebackup-(Consolidate-multipart-backup))
+* ### [cp Friendly-file-copy-with-ETA-(resumable)](https://github.com/fcorbelli/zpaqfranz/wiki/Command-cp-(Friendly-file-copy-with-ETA-(resumable)))
