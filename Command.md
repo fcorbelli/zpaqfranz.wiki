@@ -14,3 +14,11 @@ _Compare-one-master-dir-against-one-or-more-slave-dir(s)_
 _Consolidate-multipart-backup_
 ### [cp](https://github.com/fcorbelli/zpaqfranz/wiki/Command-cp-(Friendly-file-copy-with-ETA-(resumable)))
 _Friendly-file-copy-with-ETA-(resumable)_
+### [d](https://github.com/fcorbelli/zpaqfranz/wiki/Command-d-(Deduplicate-files-inside-a-single-folder-WITHOUT-MERCY))
+_Deduplicate-files-inside-a-single-folder-WITHOUT-MERCY)_
+### [dir](https://github.com/fcorbelli/zpaqfranz/wiki/Command-dir-(A-better-dir-(yes,-Windows'-dir)))
+_A-better-dir-(yes,-Windows'-dir)_
+### [dirsize](https://github.com/fcorbelli/zpaqfranz/wiki/Command-dirsize-(Show-cumulative-folder(s)-size))
+_Show-cumulative-folder(s)-size_
+### [e](https://github.com/fcorbelli/zpaqfranz/wiki/Command-e-(Extract-file(s)-on-current-folder))
+_Extract-file(s)-on-current-folder_
