@@ -15,4 +15,4 @@ _(pre-requisite: working C++ compiler like g++ or clang, wget, NO MAKE NEEDED)_
 wget http://www.francocorbelli.it/zpaqfranz.cpp -O zpaqfranz.cpp
 ```
 
-then... build (aka: compile)
+[then... build (aka: compile)](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Target-examples)
