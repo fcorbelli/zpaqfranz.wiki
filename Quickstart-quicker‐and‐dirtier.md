@@ -7,7 +7,7 @@ wget https://github.com/fcorbelli/zpaqfranz/raw/main/NONWINDOWS/Makefile
 make install clean
 ```
 
-## Dirtiest (!), the "nightly build"
+# Dirtiest (!), the "nightly build"
 _(pre-requisite: working C++ compiler like g++ or clang, wget, NO MAKE NEEDED)_
 
 ### WARNING This version is the n-1, may (_will_) contain experimental code, compilation incompatibilities etc. Almost the bleeding edge
