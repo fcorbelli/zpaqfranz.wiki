@@ -1,3 +1,4 @@
+### [TOP suggested read: double quotes](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-double-quotes)
 ### [HIGHLY suggested read: how to select file(s) in zpaq(franz)](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-File-selection)
 ***
 ### Quickstarts [FreeBSD](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-FreeBSD) [Linux](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Linux) [Mac](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Mac) [Windows](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Windows)  [Hidden gems](https://github.com/fcorbelli/zpaqfranz/wiki/Quickstart-Hidden-gems)
