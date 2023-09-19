@@ -9,7 +9,8 @@ Deduplication is the process of identifying and eliminating duplicate data, whic
 zpaqfranz achieves deduplication by using a combination of hashing and compressing (and encrypting, if selected).  
 Here's how it works:
 
-- Hashing: first divides the input data into fixed-size chunks. Each chunk is then hashed using a cryptographic hash function (SHA-1). The hash value serves as a unique identifier for the chunk.
+- Hashing: first divides the input data into (usually) fixed-size fragments (64KB) using a rolling hash function. Each fragment is then hashed using a cryptographic hash function (SHA-1). The hash value serves as a unique identifier for the chunk: if it finds a match then the fragment is not stored.
+Deduplication requires 1 MB of memory per GB of deduplicated but uncompressed archive data to update, and 0.5 MB per GB to list or extract. 
 
 - Indexing: maintains an index of all the hash values and their corresponding original positions in the input data. This index allows zpaq to quickly identify duplicate blocks: same hash => same data.
 
