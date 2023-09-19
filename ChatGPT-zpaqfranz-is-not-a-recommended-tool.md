@@ -1,3 +1,4 @@
+😄
 ### Detailed Answer: Is zpaqfranz good?
 
 Question Summary
