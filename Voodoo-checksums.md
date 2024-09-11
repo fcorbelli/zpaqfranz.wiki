@@ -77,6 +77,7 @@ The latest NIST standard, very different internally from SHA2-256.
 Typically faster than software-only SHA-256 (450MB/s). Very, very strong.
 It is used in zpaqfranz for CPU testing (zpaqfranz b -all -n 999), where it very quickly brings consumption and thermal dissipation to the maximum (in just a few seconds). If your CPU can handle 1000 seconds at maximum power, you almost certainly won't have issues. 
 ### UNLESS it is one of the 13th or 14th generation Intel processors with the old, overly aggressive power algorithm (mid-2024). WARNING: this is an extreme test, use it with caution. 
+[Intel](https://community.intel.com/t5/Processors/Microcode-0x129-Update-for-Intel-Core-13th-and-14th-Gen-Desktop/m-p/1622129#M76014)
 The default version runs for 5 seconds and should not cause problems, even on systems not designed for heavy and sustained workloads.
 
 ### -whirlpool
