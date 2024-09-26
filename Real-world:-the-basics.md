@@ -31,6 +31,28 @@ zpaqfranz a d:\thebackup.zpaq "C:\Documents and Settings"
 - No spaces in path: No need for quotes.
 - Spaces in path: Always enclose the path in quotes.
 
-## BONUS: On *nix USE THE DOUBLE QUOTE!
+## BONUS: On *nix USE THE DOUBLE QUOTE!### 2) Adding Both Folders and Individual Files
 [Yes, really!](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-double-quotes)
 
+
+The list of items to be added can include **both folders and individual files**. You’re not limited to only backing up entire directories—you can also specify single files directly.
+
+```
+zpaqfranz a d:\thebackup.zpaq c:\zpaqfranz\zpaqfranz.cpp
+```
+
+### Flexibility
+
+- Single file or multiple files: Specify individual files directly.
+- Mixed list: Combine files and folders in the same command.
+
+
+### 3) Advanced Selection Options
+
+In fact, zpaqfranz offers numerous additional ways to select and deselect files based on various criteria, such as **file extension**, **size**, and more. However, we won’t delve into those complexities just yet.
+
+### Recommendations:
+- I encourage you to experiment with the tool on your own. You’ll find that, ultimately, it’s not as complicated as it may seem at first glance.
+- **Practice**: Try out different commands and options to get a feel for how zpaqfranz operates. This hands-on experience will help solidify your understanding.
+
+By taking the time to explore, you'll discover the full range of capabilities that zpaqfranz offers, making it a powerful tool for your backup needs.
