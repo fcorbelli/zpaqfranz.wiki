@@ -37,3 +37,37 @@ If today you delete `pippo.doc` from `C:\dati` and continue running backups, you
 - **Version 2** of `pippo.doc`
 
 Even though the file is deleted from your original folder, it remains intact in the `.zpaq` backup, along with all its previous versions.
+
+## Key Point
+
+Once data is added to a `.zpaq` archive, it is **never deleted**. It remains there **forever**. So, if at some point (let's say a year ago) there was a file called `pluto.doc` in your `C:\dati` folder, and it was included in a backup, you can still restore it even after a year—even if the entire `C:\dati` folder has been deleted.
+
+This is why **zpaqfranz** (and we should always acknowledge the original creator of zpaq, Dr. Matt Mahoney—the main credit is his) is **incomparably better** than conventional archivers when dealing with repeated backups.
+
+## Another Example: Database Backups
+
+A common scenario is backing up **databases**. Many websites use **RDBMS** programs (like MySQL, MariaDB, Postgres, etc.) to manage data. It’s standard practice to create **regular backups** of this data using various tools (which we won't cover here in detail). These are often called **dumps**, and they are created at regular intervals (daily, hourly, or every 15 minutes—depending on the situation). 
+
+This process allows data to be restored based on the frequency of these dumps.
+
+### Timestamping
+
+A common method is to add a **timestamp** to each dump, essentially creating separate backups marked by the time they were created. For instance, if you're backing up daily, you might have:
+
+- `themygooddump_2024_09_01.sql`
+- `themygooddump_2024_09_02.sql`
+- `themygooddump_2024_09_03.sql`
+
+If you want to restore the backup from **September 1, 2024**, you would keep that dump file, along with others for subsequent days. However, as you accumulate more dumps, you’ll eventually need to **prune** the older ones to free up space. For example, you might delete the dump from September 1, 2024, permanently losing that data from both the database and the backup.
+
+This practice of **deleting older data** to save space is quite common.
+
+## The Magic of zpaq
+
+With **zpaq**, this issue doesn't exist. **Data is never deleted**—it stays **forever**. This is the dream for anyone managing backups. 
+
+### How Does zpaq Achieve This?
+
+It’s a complex process, with many pages explaining the details, but for now, trust me (feel free to dive into the documentation later). The short version is that zpaq stores different versions of files using **minimal space**. Instead of saving the entire file multiple times for each version, it only stores the **differences** between the versions.
+
+In simple terms: if **version 1** of `pippo.doc` is nearly identical to **version 2**, zpaq will only store the small changes, so the space used is roughly equivalent to the size of a **single copy** of `pippo.doc`.
