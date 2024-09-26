@@ -10,6 +10,7 @@ Hot topics
 
 - [What is zpaqfranz](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-making-backups)
 - [If you're in a hurry](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-quickest-start) [If you're used to archivers](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
+- [Main annotations for archive creation](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-basics)
 
 
 
