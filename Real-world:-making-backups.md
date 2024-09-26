@@ -23,3 +23,17 @@ This process can continue with versions 3, 4, 5, and so on.
 Within a single `.zpaq` archive, you can maintain **multiple versions** of the same file. Each time you archive a file again, a new version is stored. You can then extract any specific version later. For example, you might want to restore **yesterday's version** of `pippo.doc` today.
 
 This versioning feature is typically **not supported** by conventional archivers, where only the **latest** version of a file is stored in the archive.
+
+
+## Repeated Backups
+
+In real-world scenarios, it's common to perform **repeated backups** at regular intervals. For example, let's say you have a folder `C:\dati`, and every night, you create a backup on another storage device, such as a USB hard drive, `D:\thebackup.zpaq`.
+
+For now, let's not worry about the "how" — we’ll cover that later. The key idea is that, by scheduling a **batch process** to run at 3:00 AM every night, you can back up all the data in your folder, ensuring it's stored safely.
+
+### Clear (?) example:
+If today you delete `pippo.doc` from `C:\dati` and continue running backups, you can still **restore** both:
+- **Version 1** of `pippo.doc`
+- **Version 2** of `pippo.doc`
+
+Even though the file is deleted from your original folder, it remains intact in the `.zpaq` backup, along with all its previous versions.
