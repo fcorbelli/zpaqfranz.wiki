@@ -13,4 +13,5 @@ Hot topics
 - [Main annotations for archive creation](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-basics) [Examples for more advanced users](https://github.com/fcorbelli/zpaqfranz/wiki/Examples-add)
 - [Control zpaqfranz: the switches](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-switches)
 - [Control zpaqfranz: the commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-commands)
+- [Understanding zpaqfranz: the help](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-help)
 
