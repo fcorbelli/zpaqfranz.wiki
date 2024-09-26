@@ -32,3 +32,5 @@ zpaqfranz a d:\thebackup.zpaq "C:\Documents and Settings"
 - Spaces in path: Always enclose the path in quotes.
 
 ## BONUS: On *nix USE THE DOUBLE QUOTE!
+[Yes, really!](https://github.com/fcorbelli/zpaqfranz/wiki/Voodoo-double-quotes)
+
