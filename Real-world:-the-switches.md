@@ -66,3 +66,23 @@ You might be wondering, "OK, I’ve discovered that switches exist. But how do I
 - **Experiment**: 
     - Don’t hesitate to experiment with different switches in a safe environment. This hands-on approach will help reinforce your understanding.
 
+### 7) Getting Started with zpaqfranz
+
+Alright, you've convinced me (more or less). So, how do I get started? 
+
+#### Step 1: Read the Documentation
+
+- The simplest approach is to dive into the documentation. It is an invaluable resource.
+
+#### Step 2: Use the Help Command
+
+- **Accessing Help**: 
+   - For specific commands, you can use zpaqfranz’s help feature. Simply type a command followed by `--help` or `-h`. This will display the most significant switches associated with that command.
+
+- **Examples Included**: 
+   - The help section often provides examples for nearly every possible scenario, giving you practical insights into how to utilize switches effectively.
+
+### Next Steps
+
+- We will explore this in more detail on the next page, where you'll learn how to effectively leverage the help feature and interpret the examples to enhance your command usage.
+
