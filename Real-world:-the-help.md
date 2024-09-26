@@ -31,3 +31,5 @@ There are many ways to invoke the help feature of zpaqfranz and view its example
      zpaqfranz h a
      ```
    - Look for a switch and example that meets your needs (spoiler: the switch is `-norecursion`).
+
+[More details](https://github.com/fcorbelli/zpaqfranz/wiki/HELP-integrated)
