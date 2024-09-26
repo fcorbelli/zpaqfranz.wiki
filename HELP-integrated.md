@@ -34,77 +34,91 @@ zpaqfranz --help
 ```
 
 ```
-              Swiss army knife for backup and disaster recovery
-     Like 7z or RAR on steroids,with deduplicated "snapshots" (versions)
-     Conceptually similar to Mac time machine, but much more efficiently
-     Keeps backup always-to-always, no need to ever prune (CryptoLocker)
-     Easily handles millions of files and TBs of data, non-latin support
-     Cloud backups with full encryption, minimal data transfer/bandwidth
-     Data integrity check CRC32+XXHASH|SHA-1|SHA-2|SHA-3|MD5|XXH3|BLAKE3
-     Thorough data verification, multithread support (real world 1GB+/s)
-     Particularly suitable for minimal space storage of virtual machines
-     Specific zfs handling functions,full multiplatform interoperability
-     Windows, FreeBSD, OpenBSD, Linux, MacOS, Solaris, OmniOS and others
-WWW: https://sourceforge.net/projects/zpaqfranz
-
-              Fiducia pecuniam amisi, diffidentia vero servavi
-
-     HW SHA1/2 acceleration will be autodetected;  manual -hw to enforce
-     for CPUs AMD Zen+ | Intel core gen (mobile) 10+th / (desktop) 11+th
-
-Extended help:   zpaqfranz h h                ALL IN:   zpaqfranz h full
+                                      FFFF
+ ZZZZZZ PPPPP.    AAAAA.    QQQQQQ FFFFF RRRRR AAAAA.   NNNNNN.  ZZZZZZ
+   ZZZZ PPP  PPP      AAA QQQ  QQQ FFF  RRRR       AAA NNN  NNN    ZZZZ
+  ZZZZ  PPP  PPP .AAAAAAA QQQ  QQQ FFF  RRR   .AAAAAAA NNN  NNN   ZZZZ
+ ZZZZ   PPP PPPP AAA  AAA QQQQ QQQ FFF  RRR   AAA  AAA NNN  NNN  ZZZZ
+ZZZZZZZ PPPPP.    AAAAAA     QQQQQ FFF  RRR    AAAAAA  NNN  NNN ZZZZZZZ
+        PPP                    QQQ
+(C) 2021-2024 by Franco Corbelli: provided as-is,no warranty whatsoever
+           WWW: https://sourceforge.net/projects/zpaqfranz
+          Swiss army knife for backup and disaster recovery
+  Like 7z or RAR on steroids,with deduplicated "snapshots" (versions)
+  Conceptually similar to Mac time machine, but much more efficiently
+  Keeps backup always-to-always,no need to prune (bye bye Ransomware)
+  Easily handles millions of files and TBs of data, non-latin support
+  Multithreaded HW accelerations, full encryption, multipart archives
+  Minimal data transfer => low bandwidth Virtual Machine Cloud backup
+  Data integrity check CRC32+XXHASH|SHA-1|SHA-2|SHA-3|MD5|XXH3|BLAKE3
+  Windows, FreeBSD, OpenBSD, Linux, MacOS, Solaris, OmniOS and others
+  Extended help:   zpaqfranz h h           ALL IN:   zpaqfranz h full
 ```
 
 ### ALL IN help:  zpaqfranz h full
 ### Extended:  zpaqfranz h h, then you can ask for a single help 
 ```
-zpaqfranz v58.2a-JIT-GUI-L,HW BLAKE3,SHA1/2,SFX64 v55.1,(2023-03-21)
-Get help for one command with zpaqfranz h something
-    zpaqfranz   h a   => ask help and examples for command 'a'
-    zpaqfranz -he a   => ask examples for command 'a'
- 
-1on1       Delete folder2's files with same name/hash of folder1
-a          Add or append files to archive
-autotest   Autotest for hidden errors after compiling from source
-b          CPU benchmark, speed index in (yes!) franzomips
-c          Compare one master dir against one or more slave dir(s)
-cp         Friendly file copy with ETA (resumable)
-d          Deduplicate files inside a single folder WITHOUT MERCY
-dir        A better dir (yes, Windows' dir)
-dirsize    Show cumulative folder(s) size
-e          Extract file(s) on current folder
-f          Free disk space fill (=reliability test) or wipe (privacy)
-find       Search file(s) with wildcards
-g          Windows C: archiver from a shell without admin rights
-gui        Windows text-based GUI (listing-extraction)
-i          File (archive) information
-isopen     Check if a file isopen (by other software)
-k          Kill (delete) everything not in archive (RISKY!)
-l          List file(s)
-m          Merge (consolidate) multipart archive into one
-n          Decimate (keeping the newer X) older files
-p          Paranoid test (slow, lot of RAM needed)
-password   Change/remove password of single archive (no multipart)
-pause      Halt script execution until time or keypress
-q          Windows archive of C: with VSS
-r          Robocopy one master to multiple slave folders
-rd         Remove hard-to-delete Windows' folder (ex. path too long)
-rsync      Delete rsync's dangling temporary files
-s          Get dir(s) size, return free disk space
-sfx        Create SFX module (with encryption support)
-sum        Calc hash/checksums, find duplicated files
-t          Test archive integrity
-trim       Trim .zpaq archive from incomplete transaction
-utf        Convert filenames to latin, fix too long filenames etc
-v          Verify archive (against filesystem)
-versum     Hashdeep-like double check of hashes
-w          Chunked extraction/test of very big files
-x          Extract file(s)
-z          Remove empty directories
-franz      Advanced switches
-main       Most used switches
-normal     Usual switches
-voodoo     Nerd's switches
+1on1      Delete folder2's files with same name/hash of folder1
+a         Add or append files to archive
+ads       ADS Alternate Data Stream manipulator
+autotest  Check for hidden errors after compiling from source
+b         CPU benchmark, speed index in (yes!) franzomips
+backup    Backup with hardened multipart
+c         Compare one master dir against one or more slaves dir(s)
+collision Inspect archive for SHA-1 collisions
+comparehexCompare hex substrings from two files
+consolidatebackupConsolidate multipart backup
+count     Count substrings in files
+cp        Friendly file copy with ETA (resumable)
+crop      Reduce .zpaq archive cropping (trimming) versions
+d         Deduplicate files inside a single folder WITHOUT MERCY
+dir       A better dir (yes, Windows' dir)
+dirsize   Show cumulative folder(s) size
+download  Download file from Internet
+dump      Technical info (not for huge archives!)
+e         Extract the file(s) in the current folder
+f         Free disk space fills (=reliability test) or wipe (privacy)
+find      Search file(s) with the wildcards
+fzf       List archive filenames 'plain-and-dirty'
+g         Windows C: archiver from a shell without admin rights
+gui       Windows text-based GUI (listing-extraction)
+hash      Calc hash
+i         File (archive) information
+isopen    Check if a file is open (by other software)
+k         Kill (delete) everything not in the archive (RISKY!)
+l         List file(s)
+last      Get the last multipart filename
+last2     Compare last2 rows
+m         Merge (consolidate) multipart archive into one
+n         Decimate (keeping the newer X) older files
+p         Paranoid test (slow, a lot of RAM needed)
+pakka     Auxiliary output for third-party extractor software
+password  Change/remove password of single archive (no multipart)
+pause     Halt script execution until timeout expires or keypress
+q         Windows archive of C: with VSS
+r         Robocopy one master to multiple slave folders
+rd        Remove hard-to-delete Windows' folder (ex. path too lengthy)
+redu      Inspect archive for SHA-1 collisions
+rsync     Delete rsync's dangling temporary files
+s         Get dir(s) size, return free disk space
+sfx       Create SFX module (with encryption support)
+sum       Calc hash/checksums, find duplicated files
+t         Test archive integrity/compare with filesystem
+testbackupMultipart hardening
+trim      Trim .zpaq archive from the incomplete transaction
+update    Update zpaqfranz from Internet
+upgrade   Update zpaqfranz from Internet
+utf       Convert filenames to Latin, fix too long filenames etc.
+v         Verify an archive (against filesystem)
+versum    Hashdeep-like double check of hashes
+w         Very big files chunked extraction/test
+work      Multiple commands
+x         Extract the file(s)
+z         Remove empty directories
+franz     Advanced switches
+main      Most used switches
+normal    Usual switches
+voodoo    Nerd's switches
 ```
 
 ### For example
