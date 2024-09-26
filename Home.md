@@ -6,3 +6,7 @@
 
 _Please be patient: write a wiki is not a funny job_
 
+Hot topics
+
+- [Introduzione](./Introduzione)
+
