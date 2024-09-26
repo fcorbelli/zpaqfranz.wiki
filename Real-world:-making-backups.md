@@ -71,3 +71,18 @@ With **zpaq**, this issue doesn't exist. **Data is never deleted**—it stays **
 It’s a complex process, with many pages explaining the details, but for now, trust me (feel free to dive into the documentation later). The short version is that zpaq stores different versions of files using **minimal space**. Instead of saving the entire file multiple times for each version, it only stores the **differences** between the versions.
 
 In simple terms: if **version 1** of `pippo.doc` is nearly identical to **version 2**, zpaq will only store the small changes, so the space used is roughly equivalent to the size of a **single copy** of `pippo.doc`.
+
+## Summary
+
+**zpaq** stores all data from a specified set of folders inside a **single archive**. Every time you run the same backup command (essentially triggering an update or "refresh"), the data is saved in the archive without modifying or deleting the older versions. 
+
+### Daily Backup Scenario
+
+In a typical scenario, where backups are updated daily, you will be able to restore the complete state of your data from **any given day**, even years in the past. Thanks to zpaq's efficient storage technology, space consumption is minimal, allowing you to keep **thousands of versions** without excessive disk usage.
+
+# Use Case: Daily Backups
+
+If you're looking to make **a single copy** of your data, for example to move it onto a USB drive, **zpaqfranz is not the best tool**. For that, you're better off using 7z, WinRAR, or similar archiving software. 
+
+However, if your goal is to create **daily (or even hourly) backups** of your files, ensuring they're protected from changes, deletions (even accidental), or ransomware, **zpaqfranz** is the ideal solution. It will easily handle repeated backups while preserving all past versions of your data.
+
