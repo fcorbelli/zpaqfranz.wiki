@@ -9,4 +9,6 @@ _Please be patient: write a wiki is not a funny job_
 Hot topics
 
 - [What is zpaqfranz](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-making-backups)
+- [If you're in a hurry](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-quickest-start)
+
 
