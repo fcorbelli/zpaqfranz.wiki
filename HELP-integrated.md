@@ -5,7 +5,7 @@ Running without parameters give a brief list of all commands and main switches.
 _Can be somewhat different from Windows/*Nix_
 
 ```
-zpaqfranz v58.2a-JIT-GUI-L,HW BLAKE3,SHA1/2,SFX64 v55.1,(2023-03-21)
+zpaqfranz v60.7f-JIT-GUI-L,HW BLAKE3,SHA1/2,SFX64 v55.1,(2024-09-08)
 Usage: zpaqfranz command archive.zpaq files|directories -switches
        double quote for multipart archive name => "test_???.zpaq"
 
@@ -19,7 +19,8 @@ sfx: Create Win SFX   | g: Win C: image       | gui: 'Almost' GUI
         -test: Run additional tests     -force: Always  overwrite
           -mN: 0..5= faster..better      -kill: Destructive    ON
 
-    More help: zpaqfranz h       Extended help: zpaqfranz h h
+More help: zpaqfranz h  Extended help: zpaqfranz h h HW SHA1/2 ON
+Get newer Win version (Internet)  :    zpaqfranz update -force
 ```
 ### Getting more
 ```
