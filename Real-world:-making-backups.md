@@ -2,7 +2,9 @@
 
 **zpaqfranz** is a hybrid data archiving tool. What does that mean? It compresses data, which can be used for backups and later restored if needed. While it does offer advanced backup features (mostly for advanced users), it’s more similar to a traditional archiver like WinZIP, RAR, or 7zip. 
 
-If you need a **"true" backup program**, you might want to look elsewhere. Now, let's briefly explore how zpaqfranz works and how it differs from other archivers, using **7zip** as a reference since it’s likely familiar to you.
+[If you need a **"true" backup program**, you might want to look elsewhere.](https://github.com/fcorbelli/zpaqfranz/wiki/Real-word:-what-IS-NOT-zpaqfranz)
+
+Now, let's briefly explore how zpaqfranz works and how it differs from other archivers, using **7zip** as a reference since it’s likely familiar to you.
 
 Essentially, zpaqfranz reads a set of files and folders, processes them, and writes them into an archive. This archive is a file with the `.zpaq` extension, containing all the selected files, just like how you would store documents in a `.7z` file with 7zip.
 
