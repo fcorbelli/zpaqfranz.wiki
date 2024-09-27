@@ -16,3 +16,16 @@ For now, let’s just talk about one (you can find the technical details in the 
 
 Do you remember when I mentioned that it can recognize duplicate information? Well, this happens thanks to **SHA-1** codes.
 
+This is a difficult topic, hang in there! A few more notes and then we’ll summarize.
+
+Why are there so many different types of hashes? Isn’t one enough? Why all these complications? The answer is that — in general — the "stronger" (let’s say "better") a hashing algorithm is, the slower it tends to be (OK, this isn’t technically always true, but for now, let’s say it is).
+
+So, a compromise is sought between computational speed, memory requirements, CPU usage (think about how important it is NOT to overheat a phone’s CPU, which would drastically reduce battery life), and so on.
+
+Just as there isn’t a "perfect" vehicle (if you want to move house, a Ferrari won’t do; you’d need a pickup truck. And, conversely, if you want to race on a track, you won’t be able to do it with a van), there isn’t a "perfect" hash either. Some are fast, some are secure, and some are very secure. 
+
+So, the goal is to use the right tool for the right situation. "Powerful" (but "heavy") when needed, "fast" and "lightweight" when that’s enough for a particular task.
+
+OK, that was tough, let’s stop here for now!
+
+
