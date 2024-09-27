@@ -9,3 +9,10 @@ The interesting part is that (in theory — and practically too, although I won�
 Let’s go back to our example. Suppose we have a photo of a cat with hash 27. Now suppose we have another photo (I don’t know of what) with hash 154. Well, I can conclude (with relative certainty) that the second photo is **different** from the first one. I can say this without even seeing it. It has a different hash, so it’s different.
 
 The reverse is also true: if two files have the same hash, they are identical. So, if I had two files, let’s say `pippo.doc` and `pluto.pdf`, both with the same hash — let’s say 99 — I would be certain that, in reality, they are **exactly the same file**. Interesting, right?
+
+There are various types of hashes, each with different names (actually, we should also differentiate between categories like checksums, cryptographic hashes, and so on. Forgive me if I don’t go into that here). These are important names that you will often see, and there are many of them.
+
+For now, let’s just talk about one (you can find the technical details in the various pages), which is **SHA-1**. We don’t need to say much about it, except that it is the fundamental component behind the `zpaq` technology.
+
+Do you remember when I mentioned that it can recognize duplicate information? Well, this happens thanks to **SHA-1** codes.
+
