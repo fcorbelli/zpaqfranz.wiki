@@ -21,3 +21,6 @@ _More functions_
 - [Control zpaqfranz: the commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-commands)
 - [Control zpaqfranz: the switches](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-switches)
 - [Common commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-common-commands)
+
+_A bit deeper_
+- [Hashes, something you should know](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-hashes)
