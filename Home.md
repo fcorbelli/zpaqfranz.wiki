@@ -7,14 +7,16 @@
 _Please be patient: write a wiki is not a funny job_
 
 Hot topics
-
+_General_
 - [What is zpaqfranz](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-making-backups)
 - [What zpaqfranz is NOT](https://github.com/fcorbelli/zpaqfranz/wiki/Real-word:-what-zpaqfranz-IS-NOT)
+
+_Archiving data_
 - [If you're in a hurry](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-quickest-start) [If you're used to archivers](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
 - [Main annotations for archive creation](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-basics) [Examples for more advanced users](https://github.com/fcorbelli/zpaqfranz/wiki/Examples-add)
+
+_More functions_
 - [Understanding zpaqfranz: the help](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-help)
 - [Control zpaqfranz: the commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-commands)
 - [Control zpaqfranz: the switches](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-switches)
 - [Common commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-common-commands)
-
-
