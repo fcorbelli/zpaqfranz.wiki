@@ -10,9 +10,18 @@ This switch attempts to transform zpaqfranz into zpaq. That is, it disables adva
 
 This switch has multiple uses. With the 'a' (add) command, it performs a double write-only pass and is used with WORM anti-ransomware systems. Essentially, it performs an initial compression of the archives without storing them. Once all necessary information has been determined, it proceeds to create the archive WITHOUT making any kind of backward SEEK. In certain systems (like Unix), this allows the creation of files that cannot be attacked by ransomware, as the system prevents any modification to a file, except for appending data at the end. It is a rather delicate system, as you can imagine. In such cases, ask for explicit help for more details. In other contexts, this switch has a different meaning, particularly with the 'cp' and 'r' (robocopy) commands. In this case, it allows a copy process to be interrupted halfway and resumed from the point where it left off, instead of starting over. It is, of course, used for copying .zpaq files. Let’s take a concrete example. I write a certain number of files created with zpaqfranz on Windows, inside the folder d:\backup. Now I want to make an additional copy, for example on a NAS. I use, for instance, the robocopy command. However, this will always start from the beginning, meaning it will transfer the entire .zpaq file to the NAS. The 'r' command with the -append switch, on the other hand, will only send the data added since the last copy, making it significantly faster.
 
-	g_programflags.add(&flagappend,			"-append",				"Append-only (antiransomware, slow)",				"a;");
-	g_programflags.add(&flagbackupxxh3,		"-backupxxh3",			"Use XXH3 in backup instead of MD5",				"");
-	g_programflags.add(&flagbig,			"-big",					"Big",												"all;");
+- backupxxh3  
+
+By default, the backup command creates control files containing MD5 codes (for systems where more advanced hashers are not available, such as Hetzner storage boxes). This switch enables the XXH3 hash, which is much faster and, on modern systems with SSDs, can achieve really high performance. The related command is testbackup, which automatically detects whether MD5 or XXH3 codes are being used.
+
+- big
+
+The -big switch writes the final result (typically OK, ERROR, or WARNING) in a larger format. This allows you to quickly spot what happened, for example, within log files. In other words, during the execution of a set of more or less lengthy procedures, the result files can become quite long (tens of KB), and identifying the actual status—such as after receiving them via email—can be complicated.	
+
+- checksum
+
+- checktxt
+
 	g_programflags.add(&flagchecksum,		"-checksum",			"Do checksums",										"");
 	g_programflags.add(&flagchecktxt,		"-checktxt",			"Checktxt (MD5)",									"");
 #ifdef _WIN32
