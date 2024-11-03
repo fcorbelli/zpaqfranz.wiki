@@ -17,7 +17,7 @@ The ones for Windows are named `win64`, `win32`, and `win64hw`, of course
 
 It’s fairly easy to deduce that these are the various files, along with their MD5, SHA1, and SHA256 hashes.
 
-### Digital sign
+### Digital signature
 
 There’s also a file with a `.p7m` extension, which I’d like to discuss further. 
 
@@ -35,7 +35,7 @@ Therefore, to save costs (**if anyone offers to pay for the certificate, I’ll 
 
 The signature can be verified in several ways. 
 
-### With openssl
+### Check with openssl
 
 The first and simplest is to use `zpaqfranz update -paranoid`. 
 
@@ -47,7 +47,7 @@ If you have OpenSSL installed, you can verify the signature, for example, like t
 openssl smime -verify -in "C:\Users\user\AppData\Local\Temp\_zpaqfranz\wherever\zpaqfranz_verfile.sha256.p7m" -inform DER -noverify
 ```
 
-### Online
+### Online check
 
 If you don’t have OpenSSL, zpaqfranz will attempt to open the default browser to the official page of Italian Notaries. 
 The file path (of the .p7m file) will be copied to the Windows clipboard (making it easier to proceed). 
@@ -73,3 +73,9 @@ If they don’t, something has gone wrong.
 
 For a more thorough verification, use OpenSSL or an Italian signature verification website for `.p7m` files.
 
+### Finally, what about *nix?
+
+For *nix systems, `zpaqfranz` does NOT download executables, but only the text file with the version of the program. 
+This is essentially used to quickly determine if there is a more recent version of `zpaqfranz` available. 
+It will be up to you to do this, either by downloading the source code and compiling it manually, or by using an existing package channel, and so on. 
+The use of executable files for *nix is generally discouraged, except (once again) in cases where they come from reliable sources.
