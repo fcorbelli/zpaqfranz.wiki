@@ -25,5 +25,5 @@ _More functions_
 _A bit deeper_
 - [Hashes, something you should know](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-hashes)
 
-_Updatin zpaqfranz_
+_Updating zpaqfranz_
 - [Windows update](https://github.com/fcorbelli/zpaqfranz/wiki/Windows-update)
