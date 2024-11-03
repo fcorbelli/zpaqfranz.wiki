@@ -27,3 +27,4 @@ _A bit deeper_
 
 _Updating zpaqfranz_
 - [Windows update](https://github.com/fcorbelli/zpaqfranz/wiki/Windows-update)
+- [Latest](https://github.com/fcorbelli/zpaqfranz/wiki/The-latest-version)
