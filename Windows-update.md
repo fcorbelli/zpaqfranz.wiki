@@ -32,11 +32,16 @@ openssl smime -verify -in "C:\Users\user\AppData\Local\Temp\_zpaqfranz\wherever\
 
 If you don’t have OpenSSL, zpaqfranz will attempt to open the default browser to the official page of Italian Notaries. The file path will be copied to the Windows clipboard (making it easier to proceed). At that point, you can simply paste (Control-V) the full path on the site.
 
-
 ![notai](https://github.com/user-attachments/assets/9e1d9cd2-1fdd-4b24-a254-1678ab41989f)
 
 You should get something like that
 
-
 ![good](https://github.com/user-attachments/assets/382dd081-3c5a-4d7a-b4c3-92dbbe6ec457)
+
+In the latest versions, `zpaqfranz` checks that the hash within the digitally signed file matches the expected hash. Essentially, this ensures that no one has "tampered" with the executable by, for instance, hacking my website. While it is technically possible to replace the digital signature file with a rogue one, the verification of the Electronic Signature will not display my code, which is `CRBFNC72T25H294X`. That is, of course, unless someone also modifies the wiki, as it’s currently open for editing.
+
+# Short version
+If you suspect that the `zpaqfranz` executable has somehow been replaced with malicious code, download the `.p7m` file directly from my website and verify it. Check that the hash code within the `.p7m` file matches the SHA-256 hash of the executable file. If they match, it means that I personally prepared the file. If they don’t, something has gone wrong.
+
+![sha](https://github.com/user-attachments/assets/9f47ffa9-8315-4637-83e5-fd48a4eb050c)
 
