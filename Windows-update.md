@@ -24,4 +24,12 @@ Therefore, I implemented a verification feature using Italian digital signatures
 
 These signatures have full legal value in Italy (meaning you could, for example, file a civil lawsuit and sign the power of attorney with this type of electronic signature).
 
+Unfortunately, nothing is straightforward, and extracting data from a `.p7m` file is far from trivial (I can do it with Delphi, but it's extremely challenging in C++). In short, additional software is required, which is very common among professionals in Italy but much less so internationally. Therefore, to save costs (if anyone offers to pay for the certificate, I’ll commit to using Windows digital signatures), I digitally signed the SHA-256 hash of the executable. The signature can be verified in several ways. The first and simplest is to use `zpaqfranz update -paranoid`. This will download the digitally signed file to a local folder inside TEMP. If you have OpenSSL installed, you can verify the signature, for example, like this:
+
+```
+openssl smime -verify -in "C:\Users\user\AppData\Local\Temp\_zpaqfranz\wherever\zpaqfranz_verfile.sha256.p7m" -inform DER -noverify
+```
+
+If you don’t have OpenSSL, zpaqfranz will attempt to open the default browser to the official page of Italian Notaries. The file path will be copied to the Windows clipboard (making it easier to proceed). At that point, you can simply paste (Control-V) the full path on the site.
+
 
