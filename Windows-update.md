@@ -33,3 +33,4 @@ openssl smime -verify -in "C:\Users\user\AppData\Local\Temp\_zpaqfranz\wherever\
 If you don’t have OpenSSL, zpaqfranz will attempt to open the default browser to the official page of Italian Notaries. The file path will be copied to the Windows clipboard (making it easier to proceed). At that point, you can simply paste (Control-V) the full path on the site.
 
 
+![notai](https://github.com/user-attachments/assets/9e1d9cd2-1fdd-4b24-a254-1678ab41989f)
