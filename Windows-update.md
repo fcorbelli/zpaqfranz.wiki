@@ -9,3 +9,19 @@ As I am the developer, I believe it can be considered a reliable source 😄
 
 Alternatively, by using the command `zpaqfranz update` (or similarly `zpaqfranz upgrade`), the latest version I have released is checked online and compared with the current running version. In practice, within this link [https://www.francocorbelli.it/zpaqfranz/](https://www.francocorbelli.it/zpaqfranz/), there are various folders containing different compiled files. The ones for Windows are named `win64`, `win32`, and `win64hw`.
 
+
+![esempio](https://github.com/user-attachments/assets/98f11687-9944-48c6-aa86-668d9e645a4d)
+
+It’s fairly easy to deduce that these are the various files, along with their MD5, SHA1, and SHA256 hashes.
+
+There’s also a file with a `.p7m` extension, which I’d like to discuss further. 
+
+As is well known, digital signing of executable files requires certificates (such as those stored on USB tokens) that come at a considerable cost, often around $500 per year or more. 
+
+This is clearly an unsustainable amount for an open-source project. 
+
+Therefore, I implemented a verification feature using Italian digital signatures (yes, I’m Italian for those who may not know). 
+
+These signatures have full legal value in Italy (meaning you could, for example, file a civil lawsuit and sign the power of attorney with this type of electronic signature).
+
+
