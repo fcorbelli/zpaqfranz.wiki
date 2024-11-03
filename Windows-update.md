@@ -42,6 +42,7 @@ In the latest versions, `zpaqfranz` checks that the hash within the digitally si
 
 # Short version
 If you suspect that the `zpaqfranz` executable has somehow been replaced with malicious code, download the `.p7m` file directly from my website and verify it. Check that the hash code within the `.p7m` file matches the SHA-256 hash of the executable file. If they match, it means that I personally prepared the file. If they don’t, something has gone wrong.
+You do not need something strange, even notepad++ is enough
 
 ![sha](https://github.com/user-attachments/assets/9f47ffa9-8315-4637-83e5-fd48a4eb050c)
 
