@@ -34,3 +34,9 @@ If you don’t have OpenSSL, zpaqfranz will attempt to open the default browser 
 
 
 ![notai](https://github.com/user-attachments/assets/9e1d9cd2-1fdd-4b24-a254-1678ab41989f)
+
+You should get something like that
+
+
+![good](https://github.com/user-attachments/assets/382dd081-3c5a-4d7a-b4c3-92dbbe6ec457)
+
