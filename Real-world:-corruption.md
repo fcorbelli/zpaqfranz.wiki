@@ -84,3 +84,11 @@ Therefore, if you try to extract the contents of a zpaq archive on a different s
 In general, "strange" file names (a common example is email filenames in .eml format extracted from Thunderbird and copied from the email subject) or very long file names can cause problems. This is not my fault, but it’s something to be aware of.  
 
 Of course, there is an option to simulate an extraction (on zpaqfranz) to test for the existence of potential issues like this.
+
+### "Real" Archive Corruption  
+
+This is, paradoxically, a very rare case—one where, for example, due to a hardware issue, a part of the archive is improperly modified externally. The likelihood of being able to "fix" this type of damage is extremely low. The zpaq format does not have information for corrections or redundancy. The damage could result in a total loss (meaning you can’t extract anything), or a more modest issue (you may only be unable to extract a few files). There’s no simple way to determine the extent of the damage.  
+
+In practice, this type of corruption is less likely to occur during storage and more likely during transmission. For instance, you may prepare a local file and then send it to a remote server, perhaps using rsync. In this case, the risk of true corruption does exist.  
+
+zpaqfranz mitigates this problem with various precautions and switches (and the backup command). Essentially, it calculates integrity codes in separate files, which can then be compared to quickly confirm that two different copies of the same archive (perhaps one on an HDD and another on a NAS, or a USB drive, etc.) are truly identical.
