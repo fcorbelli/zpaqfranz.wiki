@@ -57,3 +57,7 @@ Inconsistent archives may still allow partial data extraction, but the results a
 zpaq offers numerous parameters and a wide range of compression and deduplication algorithms. It’s not guaranteed that every combination of these will produce an extractable file. The default settings are safe, meaning that if the process completes successfully, you can be reasonably confident that the archive is extractable.  
 
 However, certain combinations, especially modifications to the `-fragment` parameter for fine-tuning compression, can make extraction difficult and, in some cases, impossible, potentially resulting in data loss in the worst-case scenario.
+
+It is therefore incorrect to define the archive as "corrupted," but I won’t go into the details.  
+
+### Short version: Pay special attention if you modify the default preset parameters. It’s assumed that you know exactly what you're doing. If you're unsure, leave the defaults as they are, as they work well in nearly all circumstances.
