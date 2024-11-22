@@ -28,3 +28,18 @@ zpaqfranz, following zpaq’s style, did not initially place much emphasis on th
 The issue becomes potentially even worse in the case of multipart archives, where transactions are written to separate files (e.g., `file0001.zpaq`, `file0002.zpaq`, and so on). In this scenario, an incomplete transaction at, for example, point 27 will result in all subsequent versions (27, 28, 29 ... 100) appearing to be intact but actually being corrupted. Only the data up to version 26 (in our example) will be extractable.  
 
 It is, therefore, up to the operator to pay close attention to this type of error and handle it with particular care.
+
+The new versions of zpaqfranz include a special switch (`-trim`) that activates a range of mitigations for this issue, both for monolithic and multipart archives. At present, it does NOT work for encrypted files or chunked files (those created with the `-chunk` switch, dividing data into fixed-size pieces).  
+
+For monolithic files, after issuing a prominent warning, it attempts to directly cut away the corrupted portion. This can be done (and has been possible for some time) with the `trim` command in zpaqfranz. Essentially, in our example, the file is truncated to version 26, with the rest being deleted. This approach works as long as the interrupted transaction is the last one. If it’s not, the file is in very poor condition.  
+
+For multipart files, zpaqfranz (using the `-trim` switch) refuses to operate if the interrupted transaction is not the very last one. In such cases, it renames the corrupted file (e.g., `file0027.zpaq` to `file0027.spaz`) and proceeds with the process.  
+
+When dealing with multipart files containing incomplete transactions (possibly multiple), it is possible to attempt a reconstruction—within limits—using the `trim` command. This command renames the corrupted parts and replaces them with empty files (i.e., files with zero length). This may allow, if you’re lucky, the extraction of the archive’s contents (albeit accompanied by a barrage of warning messages).  
+
+At that point, you can recreate a "clean" archive from the extracted data. In short, it’s the last resort before losing everything.
+
+OK, here’s a more concise summary:  
+
+# If you see a message saying "incomplete transaction," DO NOT ignore it. 
+Your archive is corrupted, and you need to address it. If you're unsure how to proceed, ask me for help, and I'll guide you.
