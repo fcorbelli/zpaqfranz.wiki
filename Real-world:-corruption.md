@@ -92,3 +92,11 @@ This is, paradoxically, a very rare case—one where, for example, due to a hard
 In practice, this type of corruption is less likely to occur during storage and more likely during transmission. For instance, you may prepare a local file and then send it to a remote server, perhaps using rsync. In this case, the risk of true corruption does exist.  
 
 zpaqfranz mitigates this problem with various precautions and switches (and the backup command). Essentially, it calculates integrity codes in separate files, which can then be compared to quickly confirm that two different copies of the same archive (perhaps one on an HDD and another on a NAS, or a USB drive, etc.) are truly identical.
+
+### Recommendations  
+
+Be careful NOT to ignore any unusual messages. Avoid using "strange" combinations of switches unless you know exactly what they do. For truly important data, consider making more than one copy (e.g., two copies) to safeguard against such problems. Personally, I make up to seven copies.  
+
+zpaqfranz offers a variety of mechanisms for testing the integrity of your archives. From quick checks to more paranoid-level inspections++. Of course, the time required varies. In some cases, a quick check is sufficient, while in others, you can schedule in-depth overnight verifications.  
+
+Another tip: be cautious with scheduled procedures using .batch files. They are often "stupid," meaning that in the event of a problem, they continue without notifying the user. Periodically verify manually that everything is in order.
