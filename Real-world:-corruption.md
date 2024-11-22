@@ -100,3 +100,6 @@ Be careful NOT to ignore any unusual messages. Avoid using "strange" combination
 zpaqfranz offers a variety of mechanisms for testing the integrity of your archives. From quick checks to more paranoid-level inspections++. Of course, the time required varies. In some cases, a quick check is sufficient, while in others, you can schedule in-depth overnight verifications.  
 
 Another tip: be cautious with scheduled procedures using .batch files. They are often "stupid," meaning that in the event of a problem, they continue without notifying the user. Periodically verify manually that everything is in order.
+
+### Encrypted, chunked
+_ongoing_
