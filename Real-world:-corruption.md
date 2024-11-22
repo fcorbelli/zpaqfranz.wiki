@@ -13,6 +13,17 @@ Let’s go through the various possibilities step by step.
 
 During archive updates, zpaq begins by writing a specific portion (the so-called **jidacheader**) initially filled with placeholder data. It then adds the compressed files one by one, in strictly sequential order. At the end, it rewinds to the temporary **jidacheader** and writes the final version.
 
+### Inability to Extract Files Due to Filesystem Limitations  
+
+This is another case that, in reality, is not related to corruption but rather to improper usage. zpaqfranz is extremely cross-platform. Archives created on systems like Macintosh can be easily extracted on Windows machines and vice versa. However, Windows and non-Windows systems have different filesystem limits.  
+
+For example, the most well-known limitation on Windows is the 255-character maximum file name length (this opens up a complex discussion, which we won’t delve into here). Additionally, Windows is case-insensitive. *PIPPO* and *pippo* can coexist on Linux, but not on Windows. There are also reserved file names (e.g., *lpt1*) and other system-specific restrictions.  
+
+Therefore, if you try to extract the contents of a zpaq archive on a different system, you may encounter issues. zpaqfranz includes several internal mitigation mechanisms, as well as specific switches to force data extraction.  
+
+In general, "strange" file names (a common example is email filenames in .eml format extracted from Thunderbird and copied from the email subject) or very long file names can cause problems. This is not my fault, but it’s something to be aware of.  
+
+Of course, there is an option to simulate an extraction (on zpaqfranz) to test for the existence of potential issues like this.
 Practically all zpaq functions (such as adding files, listing files, and so on) rely on the `read_archive` function, which reads the archive by identifying these specific data blocks (marking the boundaries of transactions). When it encounters a block written with placeholder data, it concludes that the transaction was not completed correctly and therefore considers the archive corrupted.
 
 This type of problem is serious and usually occurs because zpaq was interrupted mid-operation for some reason. Common causes include running out of disk space, an unexpected power outage, or a kill command that abruptly terminates the process. Whatever the case, it’s not something that zpaq can generally control. It happens, and there’s nothing that can be done about it.
