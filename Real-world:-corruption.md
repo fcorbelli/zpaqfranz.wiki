@@ -43,3 +43,17 @@ OK, here’s a more concise summary:
 
 # If you see a message saying "incomplete transaction," DO NOT ignore it. 
 Your archive is corrupted, and you need to address it. If you're unsure how to proceed, ask me for help, and I'll guide you.
+
+### Inconsistent Archives
+
+An archive is considered inconsistent when its internal structure or content does not match what is expected. This can happen for various reasons, such as:  
+
+- Incomplete transactions (as discussed earlier).  
+- Modifications or corruption of the archive file due to hardware failures, software bugs, or improper handling.  
+- Combining incompatible or mismatched portions of multipart archives.  
+
+Inconsistent archives may still allow partial data extraction, but the results are unreliable and often lead to further issues. It’s crucial to identify and resolve inconsistencies promptly to avoid permanent data loss. If you encounter an inconsistency message, don't hesitate to ask for assistance—I can help you troubleshoot and attempt a recovery.
+
+zpaq offers numerous parameters and a wide range of compression and deduplication algorithms. It’s not guaranteed that every combination of these will produce an extractable file. The default settings are safe, meaning that if the process completes successfully, you can be reasonably confident that the archive is extractable.  
+
+However, certain combinations, especially modifications to the `-fragment` parameter for fine-tuning compression, can make extraction difficult and, in some cases, impossible, potentially resulting in data loss in the worst-case scenario.
