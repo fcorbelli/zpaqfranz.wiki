@@ -72,3 +72,15 @@ However, certain combinations, especially modifications to the `-fragment` param
 It is therefore incorrect to define the archive as "corrupted," but I won’t go into the details.  
 
 ### Short version: Pay special attention if you modify the default preset parameters. It’s assumed that you know exactly what you're doing. If you're unsure, leave the defaults as they are, as they work well in nearly all circumstances.
+
+### Inability to Extract Files Due to Filesystem Limitations  
+
+This is another case that, in reality, is not related to corruption but rather to improper usage. zpaqfranz is extremely cross-platform. Archives created on systems like Macintosh can be easily extracted on Windows machines and vice versa. However, Windows and non-Windows systems have different filesystem limits.  
+
+For example, the most well-known limitation on Windows is the 255-character maximum file name length (this opens up a complex discussion, which we won’t delve into here). Additionally, Windows is case-insensitive. *PIPPO* and *pippo* can coexist on Linux, but not on Windows. There are also reserved file names (e.g., *lpt1*) and other system-specific restrictions.  
+
+Therefore, if you try to extract the contents of a zpaq archive on a different system, you may encounter issues. zpaqfranz includes several internal mitigation mechanisms, as well as specific switches to force data extraction.  
+
+In general, "strange" file names (a common example is email filenames in .eml format extracted from Thunderbird and copied from the email subject) or very long file names can cause problems. This is not my fault, but it’s something to be aware of.  
+
+Of course, there is an option to simulate an extraction (on zpaqfranz) to test for the existence of potential issues like this.
