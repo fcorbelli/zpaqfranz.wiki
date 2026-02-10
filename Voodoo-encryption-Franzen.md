@@ -26,7 +26,7 @@ By building on top of Libsodium, **Franzen** inherits this battle-tested securit
 
 ---
 
-## Cryptographic Primitives
+# Cryptographic Primitives
 The security of the Franzen format relies on the **ChaCha20-Poly1305** construction for data encryption and **Argon2id** for key derivation.
 
 ### Why ChaCha20-Poly1305?
@@ -52,7 +52,7 @@ This means that even if you encrypt the exact same file twice with the same pass
 
 ---
 
-## Architecture: Parallelism & Rsync-Friendliness
+# Architecture: Parallelism & Rsync-Friendliness
 
 ### Independent Block Processing
 Standard AES-CBC requires the output of Block $N-1$ to encrypt Block $N$. This forces encryption to run on a single thread.
@@ -103,3 +103,41 @@ Contains the mutable state of the file.
 * **File Data Size:** The total logical size of the plaintext.
 * **Segment Tracking:** (V3 feature) Keeps track of how many append operations occurred to reconstruct the file map correctly.
 * **Footer Auth:** Own Nonce and Poly1305 tag to prevent metadata tampering.
+
+
+# Operational Resilience & Use Cases
+
+### Ransomware Resilience via Append-Only Architecture
+A key architectural feature of Franzen is its **non-destructive append mechanism**. Unlike many file formats that rewrite headers or modify existing data structures when adding new content, Franzen strictly **appends** new data to the end of the file.
+
+* **The Mechanism:** New transactions (segments) are added after the existing footer. The previous valid data is never overwritten.
+* **The Benefit:** In a catastrophic ransomware scenario, if malware attempts to append encrypted garbage to the file or if a transfer is interrupted, the **previous valid portion of the file remains mathematically intact**. The original header and earlier segments are not touched.
+* **Recovery:** This structure allows for the recovery of the "good" portion of the file by simply rolling back to the previous valid footer, limiting data loss only to the most recent, compromised transaction.
+
+### Double Encryption & GDPR Compliance
+Franzen is designed to be compatible with both unencrypted ZPAQ archives and ZPAQ archives already encrypted with AES. This capability introduces a powerful "Layered Security" model ideal for Cloud Backup Providers and GDPR compliance.
+
+
+
+**The "Zero-Knowledge" Provider Model:**
+1.  **Inner Layer (Client-Side):** The client encrypts the ZPAQ archive using ZPAQ's native AES-256. The client **keeps this password private** and never shares it.
+2.  **Outer Layer (Franzen):** The client (or the backup software) wraps this AES-encrypted file in a Franzen container using a *second*, distinct password.
+3.  **The Result:** The client shares the Franzen password with the Cloud/Backup Provider, but *not* the internal ZPAQ password.
+
+**Why is this useful?**
+* **End-to-End Privacy:** The provider holds the file and can perform maintenance, but cannot see the actual file contents (files, filenames, etc.) because they lack the inner AES password.
+* **High-Speed Integrity Checks:** The provider can use the Franzen password to perform **rapid, multi-threaded integrity checks** on the server side (using NVMe SSDs). This verifies that the file is bit-perfect and hasn't suffered bit-rot or corruption, without ever exposing user data.
+* **Defense in Depth:** Even if a vulnerability were found in AES (unlikely) or ZPAQ's implementation, the outer ChaCha20-Poly1305 layer protects the data. Conversely, if the Franzen layer is compromised, the inner AES layer remains.
+
+### Integrity Verification vs. Decryption
+Franzen serves a dual purpose:
+1.  **Obfuscation:** Standard encryption to hide data.
+2.  **Rapid Integrity Control:** By using the Poly1305 MAC (Message Authentication Code), the system can verify terabytes of data much faster than standard hashing methods, utilizing all available CPU cores.
+
+### Current Development Behavior (Redundancy)
+*Note for current versions:* To ensure maximum reliability during the maturation of the Franzen format, the system currently enforces a redundancy policy.
+* When encrypting `backup.zpaq`, the system generates `backup.zpaq.franzen` but **keeps** the original `backup.zpaq`.
+* **Space Usage:** This temporarily doubles the storage requirement (100% redundancy).
+* **Verification:** This allows administrators to decrypt the `.franzen` file back to a temporary location and perform a bit-for-bit comparison against the original `.zpaq` source to guarantee absolute correctness.
+* *Future Roadmap:* This redundancy will become optional once the format is deemed fully mature, allowing the deletion of the source file after successful encryption.
+
