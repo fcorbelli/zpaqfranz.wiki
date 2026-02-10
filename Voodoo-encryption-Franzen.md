@@ -1,5 +1,5 @@
 # Franzen Encryption System
-_Yes, the Franz-en-coder_
+_Yes, the Franz-en-coder 😄 _
 
 # Summary
 **Franzen** is a high-performance, block-based C++ encryption class designed for modern storage requirements.
@@ -16,7 +16,7 @@ Powered by **libsodium**, it prioritizes:
 **Libsodium** is a modern, easy-to-use software library for encryption, decryption, signatures, and password hashing. 
 It is a portable, cross-compilable, installable, packageable fork of NaCl (Networking and Cryptography library), with a compatible API and an extended API to improve usability even further.
 
-### Why Libsodium?
+### Libsodium
 * **Industry Standard:** It is currently the de-facto standard for modern cryptography in software development, widely adopted across the industry (from Google to Facebook, Discord, and many open-source projects).
 * **Security First:** Unlike older libraries (like OpenSSL) that include legacy and insecure algorithms, Libsodium *only* provides modern, secure-by-default primitives (Curve25519, ChaCha20, Poly1305, Argon2, BLAKE2). It is designed to be hard to misuse.
 * **Side-Channel Resistance:** Its implementations are designed to be resistant to side-channel attacks (timing attacks), meaning the time it takes to perform an operation does not leak information about the secret keys.
@@ -29,11 +29,11 @@ By building on top of Libsodium, **Franzen** inherits this battle-tested securit
 # Cryptographic Primitives
 The security of the Franzen format relies on the **ChaCha20-Poly1305** construction for data encryption and **Argon2id** for key derivation.
 
-### Why ChaCha20-Poly1305?
+### ChaCha20-Poly1305
 * **ChaCha20 (Encryption):** A stream cipher developed by Daniel J. Bernstein. It is computationally faster than AES on platforms without specialized hardware acceleration (AES-NI) and remains competitive on those that do. Crucially, it is immune to cache-timing attacks that can plague AES implementations in software.
 * **Poly1305 (Authentication):** A Message Authentication Code (MAC). It generates a tag for every encrypted block. If a single bit of the ciphertext is altered (due to disk rot or malicious tampering), the tag verification fails, and the library refuses to decrypt the data. This provides the "AEAD" (Authenticated Encryption with Associated Data) property.
 
-### Why Argon2id?
+### Argon2id
 For deriving the encryption key from the user's password, Franzen uses **Argon2id** (winner of the Password Hashing Competition).
 * **Memory-Hard:** Unlike SHA-256 or PBKDF2, Argon2id requires significant RAM to compute. This makes it prohibitively expensive to build ASIC or FPGA hardware for brute-force attacks.
 * **Hybrid Defense:** The "id" variant resists both side-channel attacks (time-memory trade-offs) and GPU cracking farms.
@@ -140,4 +140,33 @@ Franzen serves a dual purpose:
 * **Space Usage:** This temporarily doubles the storage requirement (100% redundancy).
 * **Verification:** This allows administrators to decrypt the `.franzen` file back to a temporary location and perform a bit-for-bit comparison against the original `.zpaq` source to guarantee absolute correctness.
 * *Future Roadmap:* This redundancy will become optional once the format is deemed fully mature, allowing the deletion of the source file after successful encryption.
+
+# Dependencies & Runtime Configuration
+
+The Franzen encryption class relies heavily on **libsodium** for all cryptographic primitives. 
+
+To ensure maximum portability and ease of use, `zpaqfranz` implements several strategies to handle this dependency depending on the operating system and environment.
+
+### Windows Environments
+On Windows, `zpaqfranz` handles the `libsodium.dll` requirement through three distinct mechanisms, ensuring functionality even in constrained environments.
+
+1.  **Standard Execution (Pre-existing):**
+    If a valid `libsodium.dll` is already present in the executable's directory or the system path, `zpaqfranz` will detect and load it immediately.
+
+2.  **Automatic Retrieval (Online):**
+    If the DLL is missing, the standard `zpaqfranz.exe` will attempt to download the correct version directly from the author's trusted (at least I think so 😄) repository.
+    * **Security:** The downloaded file is hashed and verified against an internal whitelist before execution to prevent tampering.
+    * **Requirement:** This method requires an active Internet connection.
+
+3.  **Air-Gapped / Offline Systems (`zpaqfranz-full.exe`):**
+    For high-security environments without Internet access (air-gapped servers) or for users who prefer a self-contained binary, there is the **`zpaqfranz-full.exe`** variant.
+    * **Mechanism:** This version contains the `libsodium.dll` (+ others) binary embedded statically within the executable itself as a resource.
+    * **Behavior:** Upon execution, if the library is missing, the executable "extracts" the DLL to the current folder automatically, guaranteeing functionality without external network requests.
+
+### Linux, macOS, and BSD and others
+On Unix-like systems, `zpaqfranz` adopts the standard philosophy of dynamic linking, respecting the operating system's package management.
+
+* **Dynamic Loading:** The application makes a "best-effort" attempt to dynamically load the shared library (e.g., `libsodium.so`, `libsodium.dylib`).
+* **User Responsibility:** It is expected that the administrator has installed the library via the system's package manager (e.g., `apt install libsodium23`, `brew install libsodium`, `pacman -S libsodium`).
+* **Configuration:** The library must be in the standard library path (`LD_LIBRARY_PATH` or similar) for `zpaqfranz` to locate and utilize it.
 
