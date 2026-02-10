@@ -170,3 +170,28 @@ On Unix-like systems, `zpaqfranz` adopts the standard philosophy of dynamic link
 * **User Responsibility:** It is expected that the administrator has installed the library via the system's package manager (e.g., `apt install libsodium23`, `brew install libsodium`, `pacman -S libsodium`).
 * **Configuration:** The library must be in the standard library path (`LD_LIBRARY_PATH` or similar) for `zpaqfranz` to locate and utilize it.
 
+# Performance Benchmarks & Overhead
+
+Quantifying the exact performance penalty of the Franzen layer is complex due to the current **redundancy policy** (writing both `.zpaq` and `.zpaq.franzen` simultaneously effectively doubles the I/O load) and the variability of hardware (CPU instructions, NVMe/SSD throughput, OS caching etc).
+
+However, to provide a realistic expectation of throughput, we performed benchmarks on a **high-end development workstation** equipped with fast NVMe storage.
+
+### Test Scenario
+* **Source:** Windows System Drive (C:) via Volume Shadow Copy (VSS) on NVMe
+* **Source State:** The drive itself is encrypted, adding read overhead.
+* **Operation:** Archiving and compression/encryption of the snapshot on another NVMe
+
+### Benchmark Results
+
+| Encryption Mode | Throughput | Impact vs Baseline |
+| :--- | :--- | :--- |
+| **None** (Plain zpaq) | 308.62 MB/s | Baseline (100%) |
+| **Franzen Only** | **317.24 MB/s** | ~103% (Negligible/Variance)* |
+| **AES-256 Only** | 296.69 MB/s | ~96% |
+| **AES + Franzen** | **240.22 MB/s** | ~78% |
+
+*\*Note: The slight speed increase in Franzen mode over the baseline is likely due to OS caching variances or I/O scheduling differences during the test run, rather than the encryption algorithm "accelerating" the drive. It indicates that the overhead of ChaCha20-Poly1305 on modern CPUs is effectively masked by disk I/O latency.*
+
+### Analysis
+1.  **Single Layer Efficiency:** Activating *either* AES-256 (native zpaq) or Franzen (external) results in **minimal performance loss**. Modern CPUs handle ChaCha20 and AES instructions so efficiently that the bottleneck remains the storage medium or the compression algorithm itself.
+2.  **Double Layer Cost:** When enabling **Double Encryption** (AES + Franzen) for the "Zero-Knowledge" provider scenario, the throughput drops to approximately **240 MB/s**. While this represents a ~22% slowdown compared to the baseline, it remains highly performant for a backup operation that is simultaneously performing deduplication, compression, and two layers of authenticated encryption.
