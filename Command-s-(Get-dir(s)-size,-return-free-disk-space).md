@@ -1,9 +1,9 @@
 _How big is it? How much space is left? The quick-and-dirty check of rsynced folders._
 
-## Sintesi rapida
+## Quick summary
 `s` (size) gives the cumulative size of N directories, and the free space (an estimate on *nix). Everything containing .zfs and :$DATA (Windows ADS) is ignored by default.
 
-## Uso poweruser
+## Power user usage
 - `-ssd` multithreaded (warning for single spinning drives)
 - `-minsize X` show a warning if the free space is < X
 - `-715` work as 7.15 (with .zfs and ADS); `-forcezfs` include .zfs
@@ -14,7 +14,7 @@ _How big is it? How much space is left? The quick-and-dirty check of rsynced fol
 ## Lo spiegone
 Dispatched to `dircompare(true,false)`: it is the same engine of [c](Command-c-(Compare-one-master-dir-against-one-or-more-slave-dir(s))), in "size only" mode.
 
-## Esempi dal mondo reale
+## Real-world examples
 Cumulative size (no .zfs/ADS), then multithreaded
 ```
 zpaqfranz s r:\vbox s:\uno

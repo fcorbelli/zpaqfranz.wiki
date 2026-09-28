@@ -1,9 +1,9 @@
 _Paranoid, but on an SSD: every stored hash rebuilt and checked._
 
-## Sintesi rapida
+## Quick summary
 `pp` is a paranoid test of an SSD-based archive: it rebuilds and verifies all stored hashes (if present). Avoid it on large archives stored on HDDs.
 
-## Uso poweruser
+## Power user usage
 - `-noeta` brief, no ETA; `-verbose` show unsuccessful checks
 - `-verify` re-read the files from disk and compare hashes (with `-find`/`-replace`)
 - `-paranoid` bijective check archive <-> filesystem (missing on either side, size mismatches)
@@ -15,7 +15,7 @@ _Paranoid, but on an SSD: every stored hash rebuilt and checked._
 ## Lo spiegone
 Dispatched as command `P` to `paranoidseq()` (only in `#ifndef ANCIENT`). Compare with [p](Command-p-(Paranoid-test-(slow,-lot-of-RAM-needed))).
 
-## Esempi dal mondo reale
+## Real-world examples
 As much RAM as available; limited to 5 GB
 ```
 zpaqfranz pp z:\1.zpaq

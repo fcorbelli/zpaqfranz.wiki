@@ -1,9 +1,9 @@
 _Is there a newer zpaqfranz? On Win64 it can even replace itself, signature checked._
 
-## Sintesi rapida
+## Quick summary
 `update` (alias `upgrade`) checks/downloads zpaqfranz from http://www.francocorbelli.it/zpaqfranz. On Win64 it can update the program; elsewhere it only checks. Not in the builds made with `-DOPEN`.
 
-## Uso poweruser
+## Power user usage
 Win64 only:
 - `-force` wet run (do the update; default: dry run)
 - `-force -kill` replace the current zpaqfranz from the Internet
@@ -15,7 +15,7 @@ Win64 only:
 ## Lo spiegone
 Dispatched as command `U` to `update()` (inside `#ifdef ZPAQFULL`). See also [Windows update](Windows-update).
 
-## Esempi dal mondo reale
+## Real-world examples
 Check for updates
 ```
 zpaqfranz update

@@ -1,9 +1,9 @@
 _All the databases, one command, one encrypted archive. System databases excluded, of course._
 
-## Sintesi rapida
+## Quick summary
 `mysqldump` dumps all the MySQL/MariaDB databases into a .zpaq. It requires `mysql` (or `mariadb`) and `mysqldump` (or `mariadb-dump`).
 
-## Uso poweruser
+## Power user usage
 - `-bin path` where the executables are (default: automatic search)
 - `-space` (Windows only) download mysql.exe and mysqldump.exe from the Internet
 - `-u user`, `-p password`, `-h host`, `-P port` (default 3306)
@@ -17,7 +17,7 @@ _All the databases, one command, one encrypted archive. System databases exclude
 ## Lo spiegone
 Dispatched as command `M` to `mysql()` (inside `#ifdef ZPAQFULL`). See also [Real world SQL dumps](Real-world-SQL-dumps-(MySQL-MariaDB-Postgres-backup)).
 
-## Esempi dal mondo reale
+## Real-world examples
 All databases (Windows), encrypted
 ```
 zpaqfranz mysqldump z:\1.zpaq -u root -p pluto -h 127.0.0.1 -P 3306 -key pippo -m2

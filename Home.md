@@ -9,21 +9,21 @@ _Please be patient: write a wiki is not a funny job_
 ### Hot topics  
 
 _General_
-- [What is zpaqfranz](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-making-backups)
-- [What zpaqfranz is NOT](https://github.com/fcorbelli/zpaqfranz/wiki/Real-word:-what-zpaqfranz-IS-NOT)
+- [What is zpaqfranz](Real-world-making-backups)
+- [What zpaqfranz is NOT](Real-world-what-zpaqfranz-IS-NOT)
 
 _Archiving data_
-- [If you're in a hurry](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-quickest-start) [If you're used to archivers](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
-- [Main annotations for archive creation](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-basics) [Examples for more advanced users](https://github.com/fcorbelli/zpaqfranz/wiki/Examples-add)
+- [If you're in a hurry](Real-world-quickest-start) [If you're used to archivers](https://github.com/fcorbelli/zpaqfranz/wiki/Command-a-add-(Add-or-append-files-to-archive))
+- [Main annotations for archive creation](Real-world-the-basics) [Examples for more advanced users](https://github.com/fcorbelli/zpaqfranz/wiki/Examples-add)
 
 _More functions_
-- [Understanding zpaqfranz: the help](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-help)
-- [Control zpaqfranz: the commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-commands)
-- [Control zpaqfranz: the switches](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-the-switches)
-- [Common commands](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-common-commands)
+- [Understanding zpaqfranz: the help](Real-world-the-help)
+- [Control zpaqfranz: the commands](Real-world-the-commands)
+- [Control zpaqfranz: the switches](Real-world-the-switches)
+- [Common commands](Real-world-common-commands)
 
 _A bit deeper_
-- [Hashes, something you should know](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-hashes)
+- [Hashes, something you should know](Real-world-hashes)
 
 _All the commands_
 - [Command index](Command)

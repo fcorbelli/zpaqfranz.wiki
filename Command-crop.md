@@ -1,9 +1,9 @@
 _The last versions are wrong (ransomware? a wrong script?). Cut them off. Carefully._
 
-## Sintesi rapida
+## Quick summary
 `crop` permanently deletes the most recent versions of an archive, keeping only those up to `-until`. Dry run by default.
 
-## Uso poweruser
+## Power user usage
 - `-kill` perform the actual crop (default: dry run)
 - `-to tiny.zpaq` reduce into another file (safer)
 - `-until X` discard every version > X
@@ -13,7 +13,7 @@ _The last versions are wrong (ransomware? a wrong script?). Cut them off. Carefu
 ## Lo spiegone
 Dispatched as command `+` to `crop()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Dry run, just infos
 ```
 zpaqfranz crop z:\1.zpaq

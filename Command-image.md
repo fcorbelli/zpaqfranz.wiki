@@ -1,9 +1,9 @@
 _RISKY: it can overwrite drives. Read the whole page before pressing Enter._
 
-## Sintesi rapida
+## Quick summary
 **Windows only.** `image` restores/exports the drive images made by `a ... -image`.
 
-## Uso poweruser
+## Power user usage
 - `-image` enable the physical write (otherwise output to a file)
 - `-ntfs` handle NTFS / thin (sparse, optimized) images
 - `-raw` raw sector-by-sector mode (bypasses the filesystem)
@@ -13,7 +13,7 @@ _RISKY: it can overwrite drives. Read the whole page before pressing Enter._
 ## Lo spiegone
 Dispatched as command `E` to `restoreimage()` (only in `#ifdef _WIN32`).
 
-## Esempi dal mondo reale
+## Real-world examples
 Restore NTFS from f: to the physical i:
 ```
 zpaqfranz image i1.zpaq f: -to i: -image -ntfs

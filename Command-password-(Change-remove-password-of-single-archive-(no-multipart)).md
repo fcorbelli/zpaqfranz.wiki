@@ -1,9 +1,9 @@
 _Change the lock without moving the house. Single archive only, no multipart._
 
-## Sintesi rapida
+## Quick summary
 `password` changes, adds or removes the password of a single (not multipart) archive, writing a new archive.
 
-## Uso poweruser
+## Power user usage
 - `-key X` the current password
 - `-key2 X` the new password
 - `-force` overwrite the output if it exists
@@ -14,7 +14,7 @@ _Change the lock without moving the house. Single archive only, no multipart._
 ## Lo spiegone
 Dispatched as command `6` to `setpassword()`. The new archive is written in a new file (the source is only read). An output name without a folder is created in the current folder (65.5: before the writability test was done in the root of the filesystem).
 
-## Esempi dal mondo reale
+## Real-world examples
 Change password from X to Y
 ```
 zpaqfranz password z:\x.zpaq z:\y.zpaq -key X -key2 Y

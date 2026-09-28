@@ -1,10 +1,10 @@
 _Hashes of everything, duplicates, and a GLOBAL hash to compare whole folders in one look._
 
-## Sintesi rapida
+## Quick summary
 `sum` calculates the hash/checksum of files and folders, finds duplicates, and gives a cumulative GLOBAL SHA256 (two folders with the same GLOBAL SHA256 are equal).
 Default `-sha1` | faster `-blake3` | fastest `-xxh3` | safer `-sha256`. For an md5sum/sha1sum-like output use [hash](Command-hash).
 
-## Uso poweruser
+## Power user usage
 - `-ssd` N threads (SSD/NVMe, not spinning drives); `-mm` memory mapped files
 - `-kill` show the files to be deleted to manually deduplicate; `-kill -force` deduplicate without asking anything!
 - `-home` 1-level checksum; `-summary` only GLOBAL
@@ -19,7 +19,7 @@ Default `-sha1` | faster `-blake3` | fastest `-xxh3` | safer `-sha256`. For an m
 ## Lo spiegone
 Dispatched as command `1` to `summa()`. `sha1` is retained as an alias for historical reasons (7.15 uses SHA-1 only). Any hash switch of zpaqfranz can be used (`-crc32c`, `-md5`, `-xxh3`, `-blake3`, `-sha256`, `-sha3`...).
 
-## Esempi dal mondo reale
+## Real-world examples
 SHA-1 of all files (and duplicates), then multithread with summary only
 ```
 zpaqfranz sum z:\knb

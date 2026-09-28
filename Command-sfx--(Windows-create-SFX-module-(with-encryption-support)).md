@@ -1,9 +1,9 @@
 _A .exe that extracts itself. Encrypted, if you want._
 
-## Sintesi rapida
+## Quick summary
 `sfx` writes an SFX module (a Windows .exe that extracts the archive), with encryption support.
 
-## Uso poweruser
+## Power user usage
 - (no switch) write the SFX along the .zpaq
 - `-sfx X.exe` convert a .zpaq (max 2GB) to a Windows .exe
 - `-to X` extract the .zpaq from a .exe into X
@@ -13,7 +13,7 @@ _A .exe that extracts itself. Encrypted, if you want._
 ## Lo spiegone
 Dispatched as command `y` to `sfx()` (inside `#ifdef ZPAQFULL`).
 
-## Esempi dal mondo reale
+## Real-world examples
 Create z:\1.exe
 ```
 zpaqfranz sfx z:\1.zpaq

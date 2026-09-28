@@ -1,9 +1,9 @@
 _curl, wget... or zpaqfranz. On a bare Windows server, the last one is already there._
 
-## Sintesi rapida
+## Quick summary
 **Windows 64 bit only.** `download` gets a file from the Internet, optionally checking its hash.
 
-## Uso poweruser
+## Power user usage
 - `-force` overwrite the output file
 - `-space` do not check the output path
 - `-checktxt z` test the hash in z (length 32=MD5, 40=SHA-1, 64=SHA-256)
@@ -12,7 +12,7 @@ _curl, wget... or zpaqfranz. On a bare Windows server, the last one is already t
 ## Lo spiegone
 Dispatched as command `W` to `download()` (inside `#ifdef ZPAQFULL` and `#ifdef _WIN64`).
 
-## Esempi dal mondo reale
+## Real-world examples
 Download
 ```
 zpaqfranz download https://www.1.it/2.cpp ./2.cpp

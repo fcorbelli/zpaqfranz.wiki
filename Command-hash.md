@@ -1,9 +1,9 @@
 _md5sum, sha1sum, sha256sum, b3sum... one program, the same output style._
 
-## Sintesi rapida
+## Quick summary
 `hash` calculates the hash of files/folders with an md5sum/sha1sum-like output. Default: SHA-1 (reliable, but not very fast). For duplicates and GLOBAL hashes see [sum](Command-sum-(Calc-hash-checksums,-find-duplicated-files)).
 
-## Uso poweruser
+## Power user usage
 - `-ssd` N threads (SSD/NVMe, not spinning drives); `-mm` memory mapped files
 - `-forcezfs` include .zfs (default: skip); `-715` work as 7.15
 - `-verbose` more infos; `-stdout`, `-pakka` do not mess the output; `-noeta` no ETA
@@ -14,7 +14,7 @@ _md5sum, sha1sum, sha256sum, b3sum... one program, the same output style._
 ## Lo spiegone
 Dispatched as command `9` to `hasha()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 SHA-1 of all files, then multithread
 ```
 zpaqfranz hash z:\knb

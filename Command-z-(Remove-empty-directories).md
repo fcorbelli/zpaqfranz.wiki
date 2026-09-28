@@ -1,9 +1,9 @@
 _Folders with nothing inside (well, maybe a Thumbs.db). Gone._
 
-## Sintesi rapida
+## Quick summary
 `z` removes empty directories (and zero length ones) in d0...dK folders. Conservative (ex. hidden Thumbs.db). Dry run by default.
 
-## Uso poweruser
+## Power user usage
 - `-kill` do a wet run (default: dry run)
 - `-verbose` show infos
 - `-longpath` (Windows) names longer than 255
@@ -11,7 +11,7 @@ _Folders with nothing inside (well, maybe a Thumbs.db). Gone._
 ## Lo spiegone
 Dispatched to `zero()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Delete empty dirs in d0, d1 (dry run, then WET run)
 ```
 zpaqfranz z c:\d0 k:\d1

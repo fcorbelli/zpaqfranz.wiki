@@ -1,15 +1,15 @@
 _Will it compress? Ask before wasting an hour._
 
-## Sintesi rapida
+## Quick summary
 `redu` is a technical (quick) exam of files: an estimate of compressibility (0 = none, 255 = high).
 
-## Uso poweruser
+## Power user usage
 - No specific switches in the integrated help.
 
 ## Lo spiegone
 Dispatched as command `R` to `redu()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 ```
 zpaqfranz redu z:\*.exe
 ```

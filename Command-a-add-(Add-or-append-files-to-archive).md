@@ -1,6 +1,6 @@
 Append changes in files to archive, or create archive if it does not exist.  
 
-[Examples](https://github.com/fcorbelli/zpaqfranz/wiki/Examples:-add) [Diff against 7.15](https://github.com/fcorbelli/zpaqfranz/wiki/Diff-against-7.15:-add)
+[Examples](Examples-add) [Diff against 7.15](Diff-against-7.15-add)
 
 Files is a list of file and directory names separated by spaces. 
 If a name is a directory, then it recursively includes all files and subdirectories within. 

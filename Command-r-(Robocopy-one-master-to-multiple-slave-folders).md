@@ -1,9 +1,9 @@
 _robocopy /mir, or rsync -a --delete, but to many destinations at once. Dry run by default, because we like you._
 
-## Sintesi rapida
+## Quick summary
 `r` mirrors a master folder to one or more slave (destination) folders. It enforces XLS, and ignores .zfs and ADS by default. Dry run unless `-kill`.
 
-## Uso poweruser
+## Power user usage
 - `-kill` wet run (default: dry run)
 - `-space` do not exit if not enough space is reported
 - `-ssd` one thread for each folder
@@ -23,7 +23,7 @@ _robocopy /mir, or rsync -a --delete, but to many destinations at once. Dry run 
 ## Lo spiegone
 Dispatched to `robocopy()`. The help marks `-append` as risky, to be used with zpaq archives (files that only grow at the end).
 
-## Esempi dal mondo reale
+## Real-world examples
 Mirror d0 into d1, d2, d3 (dry run, then wet run)
 ```
 zpaqfranz r c:\d0 k:\d1 j:\d2 p:\d3

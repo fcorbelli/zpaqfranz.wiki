@@ -1,9 +1,9 @@
 _The "useful" data of C:, from a VSS snapshot. NOT a bare-metal backup, do not dream._
 
-## Sintesi rapida
+## Quick summary
 **Windows only, REQUIRES ADMIN RIGHTS.** `q` archives the useful data of the C: drive (no Windows system files and swapfile) from a Volume Shadow Copy. `cc` is an alias.
 
-## Uso poweruser
+## Power user usage
 - `-forcewindows` INCLUDE the Windows system folder (normally excluded)
 - `-frugal` exclude Windows, Program Files, and Temp folders
 - `-all` archive everything (except swapfile)
@@ -15,7 +15,7 @@ _The "useful" data of C:, from a VSS snapshot. NOT a bare-metal backup, do not d
 ## Lo spiegone
 `q` and `cc` set `flagvss`; the command is dispatched to `windowsc()` (only in `#ifdef _WIN32`). Note that the `-not` example of the integrated help uses the snapshot folder as prefix (`c:/franzsnap/dropbox`), not `c:/dropbox`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Default (no Windows, no recycle bin)
 ```
 zpaqfranz q z:\1.zpaq

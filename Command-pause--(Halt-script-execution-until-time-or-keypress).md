@@ -1,9 +1,9 @@
 _The good old DOS `pause`, with a timeout. Everywhere._
 
-## Sintesi rapida
+## Quick summary
 `pause` waits for a key from stdin (like `pause` on DOS), optionally for X seconds only.
 
-## Uso poweruser
+## Power user usage
 - `-n X` wait X seconds, then proceed
 - `-pakka` write less
 - `-silent` write way less
@@ -13,7 +13,7 @@ _The good old DOS `pause`, with a timeout. Everywhere._
 ## Lo spiegone
 Dispatched as command `0` to `pause()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Wait for any key
 ```
 zpaqfranz pause

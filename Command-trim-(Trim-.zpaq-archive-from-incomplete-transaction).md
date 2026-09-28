@@ -1,9 +1,9 @@
 _An interrupted add leaves a tail of garbage. trim cuts it. Dry run first, of course._
 
-## Sintesi rapida
+## Quick summary
 `trim` removes the incomplete transaction(s) at the end of a .zpaq file. Dry run by default.
 
-## Uso poweruser
+## Power user usage
 - `-kill` do a 'wet' (effective) in-place run
 - `-to tiny.zpaq` trim into another file (safer)
 - `-verify` check the copy before trimming
@@ -11,7 +11,7 @@ _An interrupted add leaves a tail of garbage. trim cuts it. Dry run first, of co
 ## Lo spiegone
 Dispatched as command `4` to `trim()`. Note: `a` normally does an "autotrim" of an incomplete transaction by itself (disabled with `-notrim`); `a -append` on BSD/macOS instead refuses an archive with a tail: trim it first.
 
-## Esempi dal mondo reale
+## Real-world examples
 Trim a file (dry run), then IN PLACE (wet run)
 ```
 zpaqfranz trim z:\1.zpaq

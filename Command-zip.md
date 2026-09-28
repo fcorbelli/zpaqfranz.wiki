@@ -1,9 +1,9 @@
 _Filenames that Windows cannot even create (`:` `?` `CON` trailing dots...)? Put them in a zip, carry it, unpack it back on *nix._
 
-## Sintesi rapida
+## Quick summary
 `zip` extracts into ONE single ZIP64 file (STORED, or `-deflate`). It is the `x` command: same filters, same `-until`, same `-range`, only the output is a .zip. Symlinks, *nix permissions and mtime are kept.
 
-## Uso poweruser
+## Power user usage
 - `-to X.zip` the file to be created; without `-to` the .zip is born beside the archive (same name, .zip) and must NOT exist yet (or `-force`)
 - `-all` every version, mount-style: one `VER00000000`, `VER00000001`... folder per version, each the FULL tree (a zip does not deduplicate: the size is printed first)
 - `-range X:Y` with `-all`, only the version folders from X to Y
@@ -12,9 +12,9 @@ _Filenames that Windows cannot even create (`:` `?` `CON` trailing dots...)? Put
 - `-space` do not check the free space
 
 ## Lo spiegone
-`zip` is command `x` with `flagzip` set: the checks of `x` about the filesystem (sanitizing, >255, collisions) are skipped, because inside a zip every *nix name is legal. The command is in every build, but the integrated help lists it only in the Windows full builds.
+`zip` is command `x` with `flagzip` set: the checks of `x` about the filesystem (sanitizing, >255, collisions) are skipped, because inside a zip every *nix name is legal. The command is in every build; since 65.5g the integrated help lists it everywhere too (up to 65.5f only in the Windows full builds).
 
-## Esempi dal mondo reale
+## Real-world examples
 Everything into z:\nas.zip, then overwriting it
 ```
 zpaqfranz zip z:\nas.zpaq

@@ -1,9 +1,9 @@
 _A backup you never tested is a hope, not a backup._
 
-## Sintesi rapida
+## Quick summary
 `testbackup` checks a multipart-managed [backup](Command-backup-(Backup-with-hardened-multipart)).
 
-## Uso poweruser
+## Power user usage
 - `-to path` path to the .zpaq chunks (if different)
 - `-verify` read from the filesystem and recompute hashes
 - `-ssd` multithread (SSDs, not spinning drives)
@@ -17,7 +17,7 @@ _A backup you never tested is a hope, not a backup._
 ## Lo spiegone
 Dispatched as command `_` to `testbackup()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Quick check of a local backup
 ```
 zpaqfranz testbackup foo.zpaq

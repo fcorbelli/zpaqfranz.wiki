@@ -1,10 +1,10 @@
 _Not everybody loves the command line. For them (and for the lazy days) there is catpaq: "Catpaq - ZPAQ Archive Explorer". And yes, it is named after cats._
 
-## Sintesi rapida
+## Quick summary
 catpaq is a graphical front-end for zpaqfranz: open a .zpaq, browse the versions and the files, extract, test, add. It is written in Free Pascal with Lazarus (`catpaq.lpr`, `catpaq.lpi`, the `ufrm*.pas`/`.lfm` forms).  
 The project was once called "Spakka" (a word game on the Italian "spacca"); it was renamed catpaq in version 13, because in English slang "Spakka" is considered offensive.
 
-## Uso poweruser
+## Power user usage
 - catpaq does not compress by itself: it runs **zpaqfranz.exe, in the same folder as catpaq**. If it is missing, catpaq says so (and can download it); a security check compares its hash before using it.
 - The listing comes from `zpaqfranz pakka archive -catpaqmode` (see [pakka](Command-pakka)); extraction, test and hashing use `x ... -catpaqmode`, `t ... -catpaqmode`, `hash ... -catpaqmode -terse`.
 - The output of zpaqfranz is captured through a temporary file: slow, but it works with very large archives. (An older DLL-based method was removed, because it did not work well with very large archives.)
@@ -28,7 +28,7 @@ catpaq.exe z:\1.zpaq.franzen -franzen mypassword
 - Builds: `catpaq.exe` (64 bit) and `catpaq32.exe` (32 bit).
 - Links used by the program: http://www.francocorbelli.it/catpaq/ and https://github.com/fcorbelli/catpaq/wiki
 
-## Esempi dal mondo reale
+## Real-world examples
 Open an encrypted archive directly from a shortcut or a script
 ```
 catpaq.exe z:\backup.zpaq -key mygoodpassword

@@ -1,9 +1,9 @@
 _The archive says one thing, the disk another. Who is right? v tells you._
 
-## Sintesi rapida
+## Quick summary
 `v` (verify) checks all the files, by hashes, against the filesystem.
 
-## Uso poweruser
+## Power user usage
 - `-ssd` multithread (SSD/NVMe, not spinning drives); `-tX` limit to X threads
 - `-until Y` check the version Y
 - `-find` / `-replace` path-rework (find and replace)
@@ -13,7 +13,7 @@ _The archive says one thing, the disk another. Who is right? v tells you._
 ## Lo spiegone
 Dispatched to `verify(true)`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Last version, then line by line errors
 ```
 zpaqfranz v z:\1.zpaq

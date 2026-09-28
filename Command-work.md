@@ -1,15 +1,15 @@
 _The Swiss army knife for scripts: big letters, dates, padding, free space checks..._
 
-## Sintesi rapida
+## Quick summary
 `work` executes many small verb-noun commands, mostly for scripting.
 
-## Uso poweruser
+## Power user usage
 Nouns: `big` / `devart` (large ASCII text; `devart-red`, `-green`, `-yellow`, `-cyan`), `pad` (left-pad a number with zeros), `filepathnotrailing`, `date`, `printbar`, `turbo` / `noturbo` (CPU power), `monitoroff` / `monitoron`, `shutdown`, `resetacl` and `frugal` (Windows), `last X`, `lastfile X`, `getsize X`, `checkspace`, `compare2`, `fc`; in the full builds also `encode`, `decode`, `test`, `fulltest`, `autotest`, `ispasswordok` (FRANZEN) and `vss` (franzVSS manager).
 
 ## Lo spiegone
 Dispatched as command `]` to `work()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Big text; padding
 ```
 zpaqfranz work big "count the ok"

@@ -124,6 +124,6 @@ It improves -m4 a bit, it does not try to reach -m5. Extraction costs about as m
 - The PCOMP is frozen: `autotest` checks its SHA-1, and a build where it changed refuses to write -m8 blocks.
 - Syntax: `-m8` = zstd level 3, 16 MB blocks; `-m8hN` level 1..22; `-m8aN` fast level -N; `-m86...` 64 MB blocks. The window is the whole block, the PCOMP needs a block-sized buffer + 2 MB.
 - Not in builds without `ZPAQZSTD` (`-DESX`, `-DANCIENT` without `-DNAS`): there -m8 falls back to the slow CM branch, like -m5.
-- Cons: `zpaqfranz.cpp` grew from 148,378 lines (65.4m) to 188,109 (65.5f), about 47,600 of them are zstd; when zpaq 7.15 runs the ZPAQL decoder it is usable but not fast.
+- Cons: `zpaqfranz.cpp` grew from 148,378 lines (65.4m) to 188,125 (65.5g), about 47,600 of them are zstd; when zpaq 7.15 runs the ZPAQL decoder it is usable but not fast.
 
 ### VERY short version: leave the default on :)

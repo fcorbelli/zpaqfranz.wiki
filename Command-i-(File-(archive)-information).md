@@ -1,9 +1,9 @@
 _How many versions are in there? When? How big? Ask i._
 
-## Sintesi rapida
+## Quick summary
 `i` (info) directly shows the versions in the archive, with size and comments.
 
-## Uso poweruser
+## Power user usage
 - `-comment` shows the comments (if any)
 - `-stat` counts 'weird' files and shows the uncompressed size (slow)
 - `-range` selects the versions (ex. `-range 153`, `-range ::5` = last 5)
@@ -11,7 +11,7 @@ _How many versions are in there? When? How big? Ask i._
 ## Lo spiegone
 Dispatched to `info()`. With `-stat` it is also a quick way to find the files that were added with a WARN/ERROR (size different from the expected one, zero bytes read), see [a](Command-a-add-(Add-or-append-files-to-archive)).
 
-## Esempi dal mondo reale
+## Real-world examples
 Show versions info
 ```
 zpaqfranz i z:\1.zpaq

@@ -1,9 +1,9 @@
 _A 2 TB archive, 64 GB of RAM, a spinning drive. w cuts the problem in slices._
 
-## Sintesi rapida
+## Quick summary
 `w` does a chunked extraction/test: in chunks, on disk or on a 'ramdisk' (RAM). The output `-to` folder MUST BE EMPTY.
 
-## Uso poweruser
+## Power user usage
 - `-maxsize X` max size of a chunk
 - `-ramdisk` use RAM batches; oversized files are split into sequential RAM windows
 - `-frugal` use as little RAM as possible (default: 75% of free RAM)
@@ -18,7 +18,7 @@ _A 2 TB archive, 64 GB of RAM, a spinning drive. w cuts the problem in slices._
 ## Lo spiegone
 Dispatched to `extractw()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Extract to a spinning drive
 ```
 zpaqfranz w z:\1.zpaq -to p:\muz7\ -ramdisk -longpath

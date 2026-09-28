@@ -1,9 +1,9 @@
 _The archive under the microscope._
 
-## Sintesi rapida
+## Quick summary
 `dump` displays technical information about an archive, including its compatibility level: `60+` = zpaqfranz from v60 (~jul 2024), `<60` = zpaqfranz up to v59.x, `715` = standard zpaq 7.15 (or zpaqfranz -715).
 
-## Uso poweruser
+## Power user usage
 - `-summary` brief
 - `-verbose` useful infos
 - `-all` a bit deeper
@@ -12,7 +12,7 @@ _The archive under the microscope._
 ## Lo spiegone
 Dispatched as command `D` to `dump()`.
 
-## Esempi dal mondo reale
+## Real-world examples
 Default, more, brief, everything
 ```
 zpaqfranz dump z:\kajo.zpaq

@@ -1,9 +1,9 @@
 _Restored on another OS, another filesystem, another continent. Is it really the same? versum double-checks._
 
-## Sintesi rapida
+## Quick summary
 `versum` is a hashdeep-like double check, for 'remote' (heterogeneous) restores, ex. Unix => Windows. It checks a hash list (made by [sum](Command-sum-(Calc-hash-checksums,-find-duplicated-files)) `-out`, or by hashdeep) against the files.
 
-## Uso poweruser
+## Power user usage
 - `-ssd` multithread (SSDs, not spinning drives)
 - `-find` / `-replace` change the source (original) folder to the destination (extracted) one
 - `-to file.zpaq` test against the hashes stored in a .zpaq (MUST be the same algorithm: do not compare sha3 with xxhash64)
@@ -14,7 +14,7 @@ _Restored on another OS, another filesystem, another continent. Is it really the
 ## Lo spiegone
 Dispatched as command `|` to `versum()`. 65.5 fixed the `txt=` value printed in the ERROR lines when some files are missing (it was the hash of another file).
 
-## Esempi dal mondo reale
+## Real-world examples
 The whole ZFS => Windows flow, from the integrated help
 ```
 zfs snapshot tank/d@fc

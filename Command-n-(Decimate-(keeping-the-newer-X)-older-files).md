@@ -1,9 +1,9 @@
 _Too many dumps in the folder? Keep the newest N, say goodbye to the others._
 
-## Sintesi rapida
+## Quick summary
 `n` (decimatioN) keeps `-n X` files in a folder (NO recursive scan) and deletes all the others. At least one `*` must be used to filter. Dry run by default.
 
-## Uso poweruser
+## Power user usage
 - `-kill` do a wet run (default: dry run)
 - `-exec p.bat` instead of deleting, launch p.bat with the file as parameter
 - `/od` order by date (default), `/on` order by name
@@ -14,7 +14,7 @@ _Too many dumps in the folder? Keep the newest N, say goodbye to the others._
 ## Lo spiegone
 Dispatched to `decimation()` (inside `#ifdef ZPAQFULL`). It goes well with `a -freeze ... -maxsize ...`, which parks the archives that became too big into a folder.
 
-## Esempi dal mondo reale
+## Real-world examples
 Keep the 10 newest .txt files in z:\1\
 ```
 zpaqfranz n z:\1\*.txt -n 10 -kill

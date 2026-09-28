@@ -13,7 +13,7 @@ In practice, within this link [https://www.francocorbelli.it/zpaqfranz/](https:/
 The ones for Windows are named `win64`, `win32`, and `win64hw`, of course
 
 
-![esempio](https://github.com/user-attachments/assets/98f11687-9944-48c6-aa86-668d9e645a4d)
+![example](https://github.com/user-attachments/assets/98f11687-9944-48c6-aa86-668d9e645a4d)
 
 It’s fairly easy to deduce that these are the various files, along with their MD5, SHA1, and SHA256 hashes.
 

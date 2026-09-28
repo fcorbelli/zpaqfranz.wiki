@@ -1,9 +1,9 @@
 _A second lock on the door: ChaCha20-Poly1305 on the whole file._
 
-## Sintesi rapida
+## Quick summary
 `franzen` encrypts/decrypts files with ChaCha20-Poly1305. It auto-detects the operation: it encrypts non-franzen files and decrypts franzen files. The output name is generated if `-to` is not given.
 
-## Uso poweruser
+## Power user usage
 - `-franzen PWD` the password (env var `FRANZFRANZEN` as fallback)
 - `-to FILE` explicit output filename
 - `-ssd` multi-threaded; `-t N` N threads (requires `-ssd`)
@@ -13,7 +13,7 @@ _A second lock on the door: ChaCha20-Poly1305 on the whole file._
 ## Lo spiegone
 Dispatched as command `#` to `franzencommand()` (inside `#ifdef ZPAQFULL`, `#ifndef NOFRANZEN`). A .franzen file can also be made while adding (`a ... -franzen X`). Background: [Voodoo encryption Franzen](Voodoo-encryption-Franzen).
 
-## Esempi dal mondo reale
+## Real-world examples
 Encrypt, then decrypt (auto-detect)
 ```
 zpaqfranz franzen archive.zpaq -franzen mypassword
