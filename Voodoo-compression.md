@@ -8,6 +8,12 @@ _The developer of ZPAQ (Dr. Matt Mahoney http://mattmahoney.net/dc/zpaq.html) is
     -m3 = good compression, but much RAM needed  
     -m4 = very good compression, huge RAM  
     -m5 = placebo-level, too slow and too much RAM for practical use
+    -m6 = (65.5) the "m4.5": -m4 plus three sparse contexts, -1..-5% of -m4 for ~+25% of time
+    -m7 = no dedicated method: today it goes through the same code as -m5
+    -m8 = (65.5, experimental) zstd 1.5.7, extractable by ANY zpaq (7.15 too)
+
+Short forms: `-mx...` is the same as `-method x...` (for example `-mx6.0ci1,1,1,1,2am` = `-method x6.0ci1,1,1,1,2am`).  
+The old -m6 (LZ4) and -m7 (LZAV) of 65.3-65.5c are gone since 65.5d.
 
 [Original PDF from the author](https://github.com/fcorbelli/zpaqfranz/blob/main/zpaq206.pdf)
 
@@ -88,5 +94,36 @@ Specifies an ICM-ISSE chain of length order taking as contexts the hashes of the
 
 **a[mul[.bmem][.hmem]]]**  
 Specifies a MATCH. A MATCH searches for a past matching context and predicts whatever bit came next. The search is done by updating a context hash H with byte c by H := H x mul + c (mod 2^(blocksize + 18 - hmem)). A MATCH uses 2^(blocksize - bmem) MiB history buffer and a 2^(blocksize - hmem) MiB hash table. The default is a24.0.0. If blocksize is 6, then H is 24 bits. mul = 24 shifts 4 bits left, making the context hash effectively order 6.
+
+## Lo spiegone: -m6 and -m8 (65.5)
+
+### -m6, the "m4.5"
+`-m6` is level 4 with one difference in the CM branch (the one chosen by the analysis of the block for "normal" binary data):
+```
+m4   x6,<e8>ci1,1,1,1,2a[w]m
+m6   x6,<e8>ci1,1,1,1,2ac0,2,0,255c0,3,0,0,255c0,4,0,0,0,255[w]m
+```
+The three extra components are ICMs on the byte 2, 3, 4 positions back (the byte right before is masked out) plus the position mod 2, 3, 4: aligned "sparse" contexts, good for 16/32 bit integers, tables, structures, x86 code.
+Everything else is exactly -m4: the pre-check of compressibility, store/LZ77/BWT/CM choice, E8E9, the word model on text, 64 MB blocks. Standard zpaq components only: any zpaq extracts it.
+
+Why so cheap: -m5 has the same sparse contexts, but each one is followed by an order-1 ISSE (32-64 MB tables, a cache miss for every bit). Without the ISSE they are 0.5-1 MB tables that stay in cache.
+
+Measured on a Ryzen 7950X3D:
+
+| | VM 11.7 GB | vs -m4 | time | 116,703 files | vs -m4 | time |
+|---|---:|---:|---:|---:|---:|---:|
+| -m4 | 4,888,062 KB | | 409 s | 885,432 KB | | 244 s |
+| -m6 | 4,827,398 KB | -1.2% | 509 s | 847,422 KB | -4.3% | 302 s |
+| -m5 | 4,744,893 KB | -2.9% | 1921 s | 790,770 KB | -10.7% | 810 s |
+
+It improves -m4 a bit, it does not try to reach -m5. Extraction costs about as much as compression (it is a CM).
+
+### -m8, zstd
+- zstd 1.5.7 (official amalgamation) built inside zpaqfranz.
+- Each block is stored with a PCOMP: a ZPAQL program that decodes a zstd frame. zpaq 7.15 (or any zpaq) runs it and gets the data back; zpaqfranz recognizes that exact PCOMP and uses native zstd instead.
+- The PCOMP is frozen: `autotest` checks its SHA-1, and a build where it changed refuses to write -m8 blocks.
+- Syntax: `-m8` = zstd level 3, 16 MB blocks; `-m8hN` level 1..22; `-m8aN` fast level -N; `-m86...` 64 MB blocks. The window is the whole block, the PCOMP needs a block-sized buffer + 2 MB.
+- Not in builds without `ZPAQZSTD` (`-DESX`, `-DANCIENT` without `-DNAS`): there -m8 falls back to the slow CM branch, like -m5.
+- Cons: `zpaqfranz.cpp` grew from 148,378 lines (65.4m) to 188,109 (65.5f), about 47,600 of them are zstd; when zpaq 7.15 runs the ZPAQL decoder it is usable but not fast.
 
 ### VERY short version: leave the default on :)

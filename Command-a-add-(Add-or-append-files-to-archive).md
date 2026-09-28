@@ -78,6 +78,49 @@ _As a general rule for zpaqfranz, only the first of multiple switches is conside
 
 ## Specific switches
 
+### -m0 ... -m8 (compression method)
+`-m1` is the default. Short summary (details in [Voodoo compression](Voodoo-compression)):
+- `-m0` store (deduplication only), `-m1`..`-m5` faster..better
+- `-m6` (65.5) the "m4.5": -m4 plus three sparse contexts, a bit smaller (binaries), ~+25% time
+- `-m8` (65.5, experimental) zstd: any zpaq (7.15 too) extracts it. `-m8h19` = zstd level 19, `-m8a5` = fast level -5, `-m86` = 64 MB blocks
+- `-mx...` / `-ms...` are short forms of `-method x...` / `-method s...`
+```
+zpaqfranz a z:\c.zpaq c:\nz\ -m5
+zpaqfranz a z:\backup.zpaq c:\data -m8
+zpaqfranz a z:\backup.zpaq c:\data -m8 -turbo
+```
+
+### -append
+Append-only mode ("anti-ransomware"): two passes, the output is written only forward (never a seek back to fix the header).
+- The first pass writes nothing, it only computes the sizes; the second one writes header and data.
+- The two passes must add the same number of files, folders and bytes, otherwise nothing is kept and the exit code is 2. It is a check by quantity: a file replaced, in between, by one of the SAME size is not seen.
+- `-stdin` is refused (it cannot be read twice).
+- On FreeBSD, OpenBSD and macOS the archive is opened in append mode, so a file with `chflags sappend` can be updated (the normal `a` cannot).
+```
+zpaqfranz a z:\backup.zpaq c:\data -append
+```
+
+### -append -stdout
+The archive on the command line is only READ, the new data go to stdout: a complete archive if it does not exist, otherwise ONLY the new version, a delta to be glued after it (same `-key` and salt).  
+Only archive bytes go to stdout: **check the exit code**, a stream with an exit code other than 0 is not valid.  
+Not allowed with multipart archives, `-chunk`, `-index`, `-franzen`, `-fasttxt`.
+```
+zpaqfranz a /backup/data.zpaq /data -append -stdout >/tmp/delta.zpaq
+cat /backup/data.zpaq /tmp/delta.zpaq >/backup/new.zpaq
+```
+On Windows:
+```
+zpaqfranz a z:\data.zpaq c:\data -append -stdout >z:\delta.zpaq
+copy /b z:\data.zpaq+z:\delta.zpaq z:\new.zpaq
+```
+
+### -turbo [N]
+EXPERIMENTAL faster add: files >= 4 MB are cut into fragments and hashed by several threads. The archive is the same, to the byte, of a plain `a`. Not in the ANCIENT builds (ESX, NAS): there a plain add is done.
+```
+zpaqfranz a z:\1.zpaq c:\vm\ -turbo
+zpaqfranz a z:\1.zpaq c:\vm\ -turbo 8
+```
+
 ### -test
 Run a thorough check of all added files, re-reading them from the filesystem. This gives ample guarantees, but slows down the procedure, especially if you are operating on a network
 

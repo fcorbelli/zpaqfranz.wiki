@@ -246,3 +246,26 @@ _Now you can safely delete the temporary folder_
 
 ## Is this autotest 100% reliable? Of course NO. There are way too functions, inside zpaqfranz, for extensive testing. but it is a good method for a preliminary evaluation
 
+
+## The QUICK suite: autotest -all -quick (65.5)
+_The full script needs a lot of free space (the program checks for 18 GB) and, on a small NAS, hours. For slow machines there is a four-step version._
+
+```
+zpaqfranz autotest -all -quick -to /tmp/qt
+sh /tmp/qt/quicktest.sh
+```
+On Windows:
+```
+zpaqfranz autotest -all -quick -to z:\pippo
+z:\pippo\quicktest.bat
+```
+
+| step | what |
+|---|---|
+| 1 | extract the built-in `sha256.zpaq` (and `sum -rename` of the 256 files) |
+| 2 | `a quick_m1.zpaq ... -m1` |
+| 3 | `a quick_m8.zpaq ... -m8` |
+| 4 | `t` of both archives |
+
+The script ends with `autotest -all -quick -checktxt`: every step writes its number into `quickops.txt`, and the final check wants exactly 1, 2, 3, 4 (in order) and the expected outputs, and nothing else. A missing step, an extra number, or an `outNN.txt` of the full suite in the folder: failure.  
+`-quick` keeps its general meaning outside `autotest -all`.

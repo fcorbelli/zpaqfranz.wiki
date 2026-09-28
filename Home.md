@@ -25,6 +25,16 @@ _More functions_
 _A bit deeper_
 - [Hashes, something you should know](https://github.com/fcorbelli/zpaqfranz/wiki/Real-world:-hashes)
 
+_All the commands_
+- [Command index](Command)
+- [catpaq, the GUI](catpaq)
+
+_New in 65.5_
+- [-m8 (zstd) and -m6 (the "m4.5")](Voodoo-compression)
+- [a -append rewritten, a -append -stdout](Command-a-add-(Add-or-append-files-to-archive))
+- [autotest -all -quick](Command-autotest--(Autotest-for-hidden-errors-after-compiling-from-source))
+- [mount](Command-mount), [zip](Command-zip), [the Makefile (ENABLE_ZPAQMOUNT)](Quickstart-Makefile)
+
 _Updating zpaqfranz_
 - [Windows update](https://github.com/fcorbelli/zpaqfranz/wiki/Windows-update)
 - [Latest](https://github.com/fcorbelli/zpaqfranz/wiki/The-latest-version)

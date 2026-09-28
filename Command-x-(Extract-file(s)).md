@@ -115,3 +115,16 @@ Show (if any) a stored VFILE (virtual file) filelist.
 Version 52+ allows, using the -filelist switch, to automatically add a text file that contains the list of files added in that certain version. During the extraction the file will be shown if present, as if it were an l (list). The reason is to have on the one hand the log of what has been done, and on the other hand a greater display speed with very large archives (hundreds of GB) with many versions (thousands)
 
 
+
+## Checks added in 65.5
+_Things that before went wrong in silence (exit code 0) and now stop with exit code 2._
+- **-to with wildcards, or more files than -to**: `x a.zpaq "t1/*" -to dest` or `x a.zpaq f1 f2 -to dest` is refused. Use one -to per file, or -only with -to:
+```
+zpaqfranz x z:\1.zpaq -only "*.bin" -to z:\dest
+zpaqfranz x z:\1.zpaq f1 f2 -to z:\d1 z:\d2
+```
+- **Name collisions after renaming** (-find/-replace, several -to): a file that would become a folder name is not extracted (red error); two files that would get the same name: the first one is extracted, the other one is not (warning line). Exit code 2.
+- **Symlinks inside -to** (*nix): a folder under -to that is a symlink is not followed (the file is not extracted, exit code 2). The -to folder itself can be a symlink.
+- **Files not in the archive**: `x z:\1.zpaq missing-file` now gives exit code 1 (warning) instead of 0.
+- **-stdout of a file not stored in order** (ex. deduplicated against older data): extracted anyway through a sequential engine, with a warning on stderr (before: 0 bytes, exit code 2).
+- **-to a folder that does not exist yet**: the free space is measured on the nearest existing parent folder (before: "not enough free space").
