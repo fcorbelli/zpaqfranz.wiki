@@ -4,21 +4,106 @@ _Yes, the **Franz**-en-coder 😄_
 
 ---
 
+## In short
+
+Franzen is the encryption layer of zpaqfranz.  
+Add `-franzen` and a password to the usual commands, and the archive exists only in encrypted form, as `name.zpaq.franzen`.
+
+```
+zpaqfranz a backup.zpaq c:\data -franzen MyLongPassword
+zpaqfranz t backup.zpaq -franzen MyLongPassword
+zpaqfranz x backup.zpaq -franzen MyLongPassword -to c:\restore
+```
+
+_(`backup.zpaq` and `backup.zpaq.franzen` are both accepted as the name of the archive.)_
+
+- **Modern, authenticated encryption**: ChaCha20-Poly1305 for the data, Argon2id for the password.
+- **Every 64 KB block is sealed on its own**: a wrong password or a changed byte is detected, never decrypted into silent garbage (the known limits are in the [Threat Model](#threat-model)).
+- **Append-only**: new versions are added at the end, the start of the file never changes, so `rsync --append` sends only what is new.
+- **Nothing to install**: since 65.18 the cryptography is built into zpaqfranz (franzsodium). libsodium is no longer needed.
+
+### Speed
+
+With today's zpaqfranz, Franzen is **faster than zpaq's classic AES-256** (`-key`), above all when writing an archive. From the fastest to the slowest:
+
+1. **Franzen alone** (`-franzen`)
+2. **AES alone** (`-key`)
+3. **AES + Franzen** together (`-key ... -franzen ...`): two layers of encryption cost more than one.
+
+The reason: zpaq's AES-256 is portable C code that does not use the AES instructions of modern CPUs. ChaCha20-Poly1305 was designed to be fast in software, and zpaqfranz's engine uses the vector units of the CPU (SSE2 on every x86-64, AVX2 when the CPU has it). One core encrypts and authenticates about 1.2 GB/s on a Ryzen 9 7950X3D, far more than the rate at which a compressed archive is written.
+
+One cost is there on purpose: turning the password into a key (Argon2id) takes about half a second and 256 MB of RAM. That is what makes password guessing expensive. It happens once per run.
+
+### How safe is it?
+
+Honestly, it is hard to say. The history of cryptography is full of schemes that looked sound and turned out to be flawed years later.
+
+I think Franzen is robust, and I believe it is well implemented, and therefore reliable. But I cannot guarantee anything, just as there is no guarantee for zpaqfranz in general. Try it, and use it if you like it.
+
+What this opinion rests on:
+
+- **Nothing home-made in the cryptography.** Franzen uses standard, widely studied building blocks: ChaCha20-Poly1305 (RFC 8439, the same construction used by TLS 1.3 and WireGuard) and Argon2id (RFC 9106, winner of the Password Hashing Competition). What is zpaqfranz's own is the way they are put together: the file format.
+- **Checked against the references.** The built-in engine passes the official test vectors of the RFCs, and it was compared with libsodium byte by byte: 200,000 random encryptions and decryptions and 10,001 key derivations gave exactly the same results, on Windows, Linux and BSD, 32 and 64 bit.
+- **The same bytes everywhere.** In a deterministic test mode (fixed salt and nonces: for tests only, never for real data), archives written on very different systems (ESXi with a 2006 compiler, FreeBSD, NAS on x86 and ARM) are identical to the byte, and Windows reads them.
+- **Self-test.** `zpaqfranz franzen autotest` runs the internal tests of the Franzen code; `zpaqfranz autotest -all -to <empty folder> -franzen pippo` runs the bigger suite with Franzen.
+
+What it has **not** had: an independent audit. Neither the Franzen format nor franzsodium has been reviewed by an outside cryptographer. Its known limits are listed in the [Threat Model](#threat-model).
+
+**What Franzen is for.** Its goal is one: nobody without the password reads the data. It is not meant to be armored against every kind of cryptographic attack on the file itself, such as forging or rearranging its pieces. The format could be refined further (binding each block to its position, authenticating every byte of the header, a nonce of its own for the password check), but none of that would protect the data any better, and protecting the data is what I care about.
+
+### The engine: franzsodium (built in) and libsodium (optional)
+
+Up to 65.17 Franzen needed **libsodium**, an external library (a DLL on Windows, a package on Linux, BSD and macOS). Since 65.18 Franzen uses **franzsodium**, built into zpaqfranz:
+
+- the nine functions Franzen needs, with the same interface as libsodium: ChaCha20-Poly1305 (IETF), Argon2id, random bytes, wiping of memory;
+- taken from **Monocypher 4.0.2** (its license is in the source), plus ChaCha20 with SSE2 and AVX2 (AVX2 chosen at run time, if the CPU has it) and Poly1305 with 64-bit arithmetic where the compiler allows it; plain portable C everywhere else (ARM, 32 bit, old compilers);
+- random bytes come from the operating system: RtlGenRandom on Windows, arc4random on macOS and the BSDs, getrandom (or `/dev/urandom`) on Linux;
+- nothing to install, nothing to download, no DLL next to the executable. This also brings Franzen to builds that never had it: 32-bit Windows, NAS and ESXi.
+
+**The file format is the same.** A file written with franzsodium and one written with libsodium are the same format: each engine reads the files of the other (tested in both directions).
+
+**Which engine is at work:** the "Creating/Appending Franzen" banner is **cyan** with franzsodium and **magenta** with libsodium; with `-verbose` a line says it, for example `Franzen with franzsodium (ChaCha20 AVX2+SSE2, Poly1305 64 bit), not libsodium`.
+
+Raw speed of the engines, one core, measured with the test bench on the same PC (Ryzen 9 7950X3D; Fedora in a virtual machine):
+
+| Encryption + authentication, one core | Windows | Linux (Fedora) |
+|:--------------------------------------|--------:|---------------:|
+| franzsodium, AVX2 | 1,241 MB/s | 1,188 MB/s |
+| franzsodium, SSE2 only | ~900 MB/s | ~860 MB/s |
+| libsodium | 1,039 MB/s (1.0.18, the DLL zpaqfranz used) | 1,546 MB/s (1.0.22) |
+
+A recent libsodium is still faster on the bare cipher (its Poly1305 is vectorized). In an archive run the difference does not show: both are far faster than compression and disk. Key derivation (Argon2id, 256 MB) takes about 0.44 s with franzsodium against 0.28 s with libsodium 1.0.18, once per run.
+
+#### libsodium, optional: `-libsodium`
+
+- `-libsodium` makes Franzen use libsodium, loaded at run time, as zpaqfranz did up to 65.17. **It is left for debugging and comparison, and over time it will probably be removed.**
+- **If you do not put `-libsodium` on the command line, it has no effect at all**: libsodium is not looked for, not loaded, not downloaded.
+- `-sodiumcheck` (debug only): every call is made by both engines and the results are compared byte by byte; a difference is an ERROR (exit code 2). What is written is what libsodium gave.
+- `-franzsodium` asks for the built-in engine (it wins over `-libsodium`). It is the default anyway.
+- Where `-libsodium` can find the library:
+  - **Windows 64 bit**: `libsodium.dll` in the folder of `zpaqfranz.exe`, taken only if its SHA-256 is the expected one; otherwise extracted from `zpaqfranz-full.exe` (it has the DLL inside), otherwise downloaded and checked against the same hash.
+  - **Linux, BSD**: the system library (`apt install libsodium23`, `pacman -S libsodium`, `pkg install libsodium`...), found by `dlopen`. A static binary cannot load it.
+  - **macOS**: `libsodium.dylib` (`brew install libsodium`; the Homebrew and MacPorts folders are searched).
+  - **32-bit Windows, NAS, ESXi**: these builds have no libsodium support. There `-libsodium` and `-sodiumcheck` stop at once with an error (exit code 2), and nothing is done.
+- For who compiles: libsodium support is under `#define ZPAQLIBSODIUM`; comment it out to build without it.
+
+The "open" build of zpaqfranz has no Franzen at all: `-franzen` stops with an error, and nothing is written.
+
+---
+
 ## What Problem Does Franzen Solve?
 
 When you encrypt a backup archive for cloud storage, you typically face three painful trade-offs:
 
-1. **Speed vs. Security** — Traditional stream ciphers (like zpaq's built-in AES-CBC) force encryption into a single thread, capping throughput well below what modern NVMe drives can deliver.
-2. **Integrity vs. Cost** — Verifying a multi-terabyte encrypted file usually means decrypting it entirely. That takes hours, burns CPU cycles, and requires disk space for the decrypted output.
-3. **Encryption vs. rsync** — Most encrypted formats rewrite the file header on every update, forcing tools like `rsync` to retransmit the entire file even if only a few megabytes were added.
+1. **Speed vs. Security**: the encryption must not slow down a backup that writes hundreds of megabytes per second.
+2. **Integrity vs. Cost**: zpaq's built-in AES-256 (CTR mode) hides the data, but it has no authentication of its own: it cannot tell a changed archive from a good one. To check an archive you test it (`t`): decrypt and decompress everything. That takes time and CPU.
+3. **Encryption vs. rsync**: most encrypted formats rewrite the file header on every update, forcing tools like `rsync` to retransmit the entire file even if only a few megabytes were added.
 
-**Franzen** solves all three. It wraps any file — typically a `.zpaq` archive — in a layer of modern, block-based authenticated encryption that is:
+**Franzen** addresses all three. It wraps any file (typically a `.zpaq` archive) in a layer of modern, block-based authenticated encryption that is:
 
-- **Parallel** — every 64 KB block is cryptographically independent, so encryption and decryption scale linearly across all available CPU cores.
-- **Rsync-friendly** — the file header is immutable; new data is strictly appended; `rsync --append` transfers only the delta.
-- **Verifiable without decryption** — each block carries its own authentication tag, enabling multi-threaded integrity checks at NVMe speed without ever exposing plaintext.
-
-Franzen is built on top of **[libsodium](https://doc.libsodium.org/)**, the industry-standard cryptography library, using **ChaCha20-Poly1305** for data encryption and **Argon2id** for password-based key derivation.
+- **Parallel**: every 64 KB block is cryptographically independent, so blocks can be encrypted, decrypted and checked by many threads at once.
+- **Rsync-friendly**: the file header is immutable; new data is strictly appended; `rsync --append` transfers only the delta.
+- **Verifiable without decompressing**: each block carries its own authentication tag, so the whole file can be checked with nothing written to disk.
 
 ---
 
@@ -26,9 +111,7 @@ Franzen is built on top of **[libsodium](https://doc.libsodium.org/)**, the indu
 
 ### Independent Block Processing
 
-Standard AES-CBC chains blocks together: the output of Block _N−1_ is required to encrypt Block _N_. This creates a hard sequential dependency — encryption can only run on a single thread.
-
-Franzen breaks this chain entirely. Every 64 KB data block is encrypted with its own random nonce and carries its own Poly1305 authentication tag. The blocks are mathematically independent:
+Every 64 KB data block is encrypted on its own, with its own random nonce, and carries its own Poly1305 authentication tag. No block depends on another:
 
 ```
 Block 0:  [Nonce₀ (12 B)] [Ciphertext₀ (64 KB + 16 B tag)]
@@ -37,518 +120,222 @@ Block 1:  [Nonce₁ (12 B)] [Ciphertext₁ (64 KB + 16 B tag)]
 Block N:  [Nonceₙ (12 B)] [Ciphertextₙ (≤ 64 KB + 16 B tag)]   ← last block, variable size
 ```
 
-**Consequences:**
-
-- **Multi-threading** — The `encode_parallela` function spawns _N_ worker threads. Thread 1 encrypts blocks 0–100 while Thread 2 encrypts blocks 101–200 simultaneously. On modern hardware, this saturates NVMe bandwidth.
-- **Random-access decryption** — You can decrypt the last block of a 100 GB file without reading the preceding 99 GB.
-- **Granular integrity** — A corrupted block is detected and reported individually; the remaining file is unaffected.
+- **Multi-threading**: the standalone `franzen` command, with `-ssd -tN`, splits the blocks among N threads. When an archive is read (`t`, `x`...), every thread of zpaqfranz decrypts the blocks it reads. When an archive is written (`a`), the blocks are encrypted in the order the archive is written, one stream: about 1.2 GB/s on one core.
+- **Random-access decryption**: you can decrypt the last block of a 100 GB file without reading the preceding 99 GB.
+- **Granular integrity**: a damaged block is detected and reported on its own; the other blocks still decrypt.
+- **What a tag does not cover: the position.** The tag of a block covers its content, not its place in the file. Whole blocks swapped, repeated or moved are not noticed by Franzen itself (see the [Threat Model](#threat-model)).
 
 ### Append-Only / Rsync-Friendly Design
 
-Backup workflows often append incremental data to an existing archive. Tools like `rsync` rely on the beginning of a file remaining stable — if the header changes, `rsync` retransmits everything.
+Backup workflows often append incremental data to an existing archive. Tools like `rsync` rely on the beginning of a file remaining stable: if the header changes, `rsync` retransmits everything.
 
 Franzen uses an **immutable header** strategy:
 
-1. **Header** — Written once at creation. Contains the Argon2id salt and cost parameters. It is _never_ modified afterwards.
-2. **Footer** — Mutable metadata (current file size, segment tracking, authentication tag) is stored at the _end_ of the file.
-3. **Append behavior** — When new data is added:
-   - The old footer is simply abandoned in place (it becomes inert padding).
-   - New encrypted blocks are written after the old footer.
-   - A new footer is written at the new end-of-file.
-   - On the next read, Franzen builds a "Segment Cache" that maps these non-contiguous regions into a single logical byte stream.
+1. **Header**: written once at creation. Contains the Argon2id salt and cost parameters. It is _never_ modified afterwards.
+2. **Footer**: the mutable metadata (logical size, segment tracking, authentication tag) is stored at the _end_ of the file.
+3. **Append behavior**: when new data is added, the old footer is left in place as inert padding, new encrypted blocks are written after it, and a new footer is written at the new end of the file.
 
 **Result:** `rsync --append` sees that the header and all existing blocks are unchanged, and transfers only the newly appended bytes. For a 100 GB archive that grew by 500 MB, only ~500 MB is transferred.
 
+**An update that does not finish** (the process killed, the power gone, the disk full) leaves blocks after the last good footer and no footer at the end. Such a file is still read up to its last complete update, with a warning; the next `a` cuts the unfinished rest away and continues from there.
+
 ### Segment Cache
 
-Because multiple append operations leave orphaned footers scattered through the file, Franzen reconstructs the logical layout at open time:
+Because multiple updates leave orphaned footers scattered through the file, Franzen reconstructs the logical layout at open time:
 
 ```
-Physical file layout after 3 appends:
-
 [HEADER (144 B)]
-[Segment 1 blocks ... ]  [Footer₁ (92 B)]      ← orphaned
-[Segment 2 blocks ... ]  [Footer₂ (92 B)]      ← orphaned
-[Segment 3 blocks ... ]  [Footer₃ (92 B)]      ← active (end-of-file)
+[Segment 1 blocks ... ]  [Footer₁ (84 B)]      ← orphaned
+[Segment 2 blocks ... ]  [Footer₂ (84 B)]      ← orphaned
+[Segment 3 blocks ... ]  [Footer₃ (84 B)]      ← active (end of file)
 ```
 
-The active footer (always the last one) stores the total logical size and a pointer to the start of the most recent segment. During `open()`, Franzen walks backwards through the footers to build a vector of `(logical_offset, physical_offset, block_count)` tuples. All subsequent `read_at_to()` calls use this cache for O(1) segment lookup.
+The active footer stores the total logical size and the physical offset where the most recent segment starts. Franzen walks backwards through the footers and builds a small table, one entry per update, that maps logical offsets to physical ones.
 
 ---
 
 ## Use Cases
 
-### Double Encryption & the "Zero-Knowledge" Provider Model
+### Two Passwords: the "Zero-Knowledge" Provider Model
 
-Franzen is designed to layer cleanly on top of ZPAQ's native AES-256 encryption, enabling a powerful two-key architecture:
+Franzen can wrap an archive that is already encrypted with zpaq's AES-256:
 
-| Layer | Cipher | Key Holder | Purpose |
+| Layer | Cipher | Key holder | Purpose |
 |:------|:-------|:-----------|:--------|
-| **Inner** (ZPAQ) | AES-256-CTR | Client only | Protects file contents, names, metadata |
-| **Outer** (Franzen) | ChaCha20-Poly1305 | Client + Provider | Enables integrity checks, access control |
+| **Inner** (zpaq) | AES-256-CTR | Client only | Protects file contents, names, metadata |
+| **Outer** (Franzen) | ChaCha20-Poly1305 | Client + Provider | Integrity checks, access control |
+
+zpaqfranz writes both layers in a single pass, into a single file:
+
+```
+zpaqfranz a backup.zpaq c:\data -key ClientSecret -franzen SharedWithProvider
+```
+
+The result is `backup.zpaq.franzen` (magic `FRENZEN`): AES inside, Franzen outside, two passwords, two salts, two key derivations. No cleartext `.zpaq` is written.
 
 **Workflow:**
 
-1. The client encrypts the ZPAQ archive with their private AES password.
-2. The client wraps the AES-encrypted file in a Franzen container with a _second_ password.
-3. The client shares _only_ the Franzen password with the backup provider.
+1. The client creates the archive with both passwords.
+2. The client sends `backup.zpaq.franzen` to the provider (`rsync --append` for the following versions).
+3. The client shares _only_ the Franzen password with the provider.
 
 **Why this matters:**
 
-- **End-to-End Privacy** — The provider can open the Franzen layer to verify integrity, but cannot see file contents (they lack the inner AES key).
-- **High-Speed Server-Side Verification** — The provider runs multi-threaded integrity checks on NVMe storage, verifying terabytes per hour, without ever exposing plaintext.
-- **Defense in Depth** — Even if one cipher is someday broken, the other layer still protects the data.
-- **GDPR / Compliance** — The provider demonstrably cannot access personal data, simplifying regulatory audits.
+- **End-to-end privacy**: the provider can verify integrity without seeing the contents (it lacks the inner AES key).
+- **Server-side verification**: the provider checks every block, with many threads, without ever seeing the data:
+  ```
+  zpaqfranz franzen test backup.zpaq.franzen -franzen SharedWithProvider -ssd -t8
+  ```
+- **Defense in depth**: if one of the two ciphers were someday broken, the other layer would still protect the data.
 
-### Ransomware Resilience
+### Interrupted Updates (and Ransomware)
 
-Franzen's append-only architecture provides natural ransomware resilience:
-
-- New data is always appended _after_ existing content. Previous segments are never overwritten.
-- If ransomware corrupts an append operation (or a transfer is interrupted), the previous valid data remains mathematically intact — every earlier block still passes its Poly1305 authentication check.
-- Recovery means rolling back to the previous valid footer. Data loss is limited to the most recent, compromised transaction.
+- New data is always appended _after_ the existing content. Previous segments are never overwritten.
+- An interrupted update leaves every earlier block untouched: zpaqfranz reads the file up to its last complete update, and the next `a` continues from there. Only the unfinished update is lost.
+- **Ransomware**: Franzen alone is not a defense (a program that can write to the archive can destroy it, like any other file). What protects is a copy that ransomware cannot reach: another machine, an offline disk, a provider with read-only snapshots. Franzen's append-only design makes keeping that copy up to date cheap: `rsync --append` sends only the new bytes.
 
 ### Rapid Integrity Verification
 
-Because each block carries its own authentication tag, verifying a file does _not_ require decryption to disk:
+Verifying a file does not require decompressing it or writing anything to disk:
 
 1. Read each block's nonce and ciphertext.
-2. Verify the Poly1305 tag.
-3. Discard the plaintext (or never compute it at all — the tag check is sufficient).
+2. Verify the Poly1305 tag (this needs the key: whoever verifies needs the Franzen password).
+3. Throw the decrypted data away.
 
-This runs at full I/O bandwidth across all cores. On NVMe storage, multi-terabyte verification completes in minutes rather than hours.
+The work is split among the threads, so the check runs at the speed of the disk. `franzen test` checks the Franzen layer only; `t` tests the whole archive (decompression, hashes) and needs every password.
 
 ---
 
-## Standalone Usage
+## Using Franzen
 
-While Franzen is tightly integrated with zpaq archive operations (where encryption happens transparently during backup), it can also be used as a **standalone encryption tool** for any file — not just `.zpaq` archives. You can encrypt a database dump, a disk image, a VM snapshot, or any other file.
+### With the archive commands
 
-### Command Reference
+| What | Command |
+|:-----|:--------|
+| Create or update a Franzen archive | `zpaqfranz a backup.zpaq c:\data -franzen pw` |
+| AES inside, Franzen outside | `zpaqfranz a backup.zpaq c:\data -key aespw -franzen pw` |
+| Test | `zpaqfranz t backup.zpaq -franzen pw` |
+| Extract | `zpaqfranz x backup.zpaq -franzen pw -to c:\restore` |
+| List | `zpaqfranz l backup.zpaq -franzen pw` |
+| Multipart backup (parts and index as `.franzen`) | `zpaqfranz backup z:\prova.zpaq c:\nz -franzen pw` |
+| Check that backup | `zpaqfranz testbackup z:\prova.zpaq -paranoid -franzen pw` |
+| Change the Franzen password | `zpaqfranz password z:\f.zpaq z:\g.zpaq -franzen old -franzen2 new -verify` |
+| Repack an AES archive into a Franzen one | `zpaqfranz repack z:\1.zpaq -to z:\2.zpaq -all -key old -key2 . -franzen2 pw` |
+
+With `-key` too, give both passwords to every command (`-key aespw -franzen pw`).
+
+What is written:
+
+- `-franzen` alone, or with `-key`: **only** `name.zpaq.franzen`. The cleartext `.zpaq` is never opened.
+- `-chunk` and `backup`: every part (and the index of a backup) is a Franzen file of its own; the parts share the salt of the first one.
+- `-debug` when the archive is created: **both** `name.zpaq` and `name.zpaq.franzen`, to compare them. A test mode, not for real data.
+- A write that fails on a Franzen file (disk full, I/O error) ends the run with an ERROR (exit code 2), never "all OK".
+
+### Standalone: the `franzen` command
+
+Franzen can also encrypt **any file** on its own: a database dump, a disk image, a VM snapshot.
 
 | Operation | Command |
 |:----------|:--------|
-| Encrypt (auto-detect output) | `zpaqfranz franzen archive.zpaq -franzen mypassword` |
-| Decrypt (auto-detect output) | `zpaqfranz franzen archive.zpaq.franzen -franzen mypassword` |
-| Encrypt with explicit output | `zpaqfranz franzen archive.zpaq -franzen mypassword -to backup.franzen` |
-| Decrypt with explicit output | `zpaqfranz franzen archive.zpaq.franzen -franzen mypassword -to restored.zpaq` |
-| Multi-threaded encrypt | `zpaqfranz franzen archive.zpaq -franzen mypassword -ssd -t 8` |
-| Test decryption (no output) | `zpaqfranz franzen test archive.zpaq.franzen -franzen mypassword` |
-| Check password only | `zpaqfranz franzen ispasswordok archive.zpaq.franzen -franzen mypassword` |
-| Dump file structure | `zpaqfranz franzen dump archive.zpaq.franzen -franzen mypassword` |
+| Encrypt (output name automatic) | `zpaqfranz franzen dump.sql -franzen pw` |
+| Decrypt (output name automatic) | `zpaqfranz franzen dump.sql.franzen -franzen pw` |
+| Encrypt with explicit output | `zpaqfranz franzen dump.sql -franzen pw -to backup.franzen` |
+| Decrypt with explicit output | `zpaqfranz franzen dump.sql.franzen -franzen pw -to restored.sql` |
+| Multi-threaded | `zpaqfranz franzen dump.sql -franzen pw -ssd -t8` |
+| Test every block (no output) | `zpaqfranz franzen test dump.sql.franzen -franzen pw` |
+| Check the password only | `zpaqfranz franzen ispasswordok dump.sql.franzen -franzen pw` |
+| Dump the structure | `zpaqfranz franzen dump dump.sql.franzen -franzen pw` |
+| Dump every block + nonce uniqueness check | `zpaqfranz franzen dump dump.sql.franzen -franzen pw -all` (`-n 20`: first and last 20) |
+| Internal self-test | `zpaqfranz franzen autotest` |
 
-**Auto-detection:** when no `-to` is specified, Franzen infers the output filename automatically. Encrypting `file.zpaq` produces `file.zpaq.franzen`; decrypting `file.zpaq.franzen` produces `file.zpaq`.
+- **Encrypt or decrypt** is decided by the file: a Franzen file is decrypted, anything else is encrypted.
+- **Output names**: `file` gives `file.franzen`, and back. If that name exists, `file.encrypted.franzen` or `file.franzen.decrypted` is used; if that one exists too, the command stops. Nothing is ever overwritten.
+- **Threads**: one by default; `-ssd` turns on multi-threading, `-tN` sets how many.
+- `franzen test` decrypts and checks every block, writing nothing. `franzen ispasswordok` reads only the header: it takes the same time whatever the size of the file.
 
-**Multi-threading with `-ssd`:** by default, Franzen uses a single thread. Adding `-ssd` enables multi-threaded parallel encryption/decryption (as is standard across all zpaqfranz commands). Combine with `-t N` to control the thread count explicitly — e.g., `-ssd -t 8` for 8 threads. On NVMe storage this can increase throughput by an order of magnitude.
+### Passwords
 
-**Testing without output:** `franzen test` decrypts and verifies every block's authentication tag without writing any plaintext to disk. This is the fastest way to verify that a `.franzen` file is intact and the password is correct, with zero disk I/O on the output side.
-
-**Password check:** `franzen ispasswordok` verifies only the key derivation and header authentication — it does _not_ read or verify any data blocks. This completes in milliseconds regardless of file size, useful for scripting and automation.
+- **The password goes right after `-franzen`**: `-franzen MyLongPassword`. A `-franzen` with nothing after it, followed by another switch, or with an empty value (`-franzen "$PW"` with `PW` not set) is an error (exit code 2), and nothing is done. The same for `-franzen2`. (Up to 65.18h such a `-franzen` was ignored, and the archive was written in clear.)
+- **Opening an existing Franzen archive without `-franzen`** (leave the switch out): zpaqfranz asks for the password on the console (no echo). With no console (scripts, cron) it stops with an error instead of waiting. `-key` without a value asks too.
+- **Keep passwords off the command line** where you can: on Linux and macOS the arguments of a command are visible to all users via `ps` and end up in the shell history. In scripts use the environment variables `FRANZFRANZEN` (for `-franzen`) and `FRANZKEY` (for `-key`), and unset them right after; at the console, `set +o history` (bash) or a leading space with `setopt HIST_IGNORE_SPACE` (zsh).
+- **Length**: up to 255 bytes. A longer `-franzen` password is refused when an archive is created.
+- **Strength**: Argon2id slows guessing down a lot, but it cannot save a weak password. `zpaqfranz franzen dump` rates the password (length, character classes, entropy, estimated brute-force time) and flags anything under 8 characters.
+- **Keyfile** (`-keyfile`, AES layer only): the content of a file (4 KB to 50 MB, at least 7.5 bit/byte of entropy: a JPEG, a `.zip`) is combined with the `-key` password: something you know plus something you have. `zpaqfranz work keyfile file` checks a file and shows its key, to keep on paper. Keep a copy of the keyfile: without it the data cannot be recovered, even with the password.
 
 ---
 
 ## Cryptographic Foundations
 
-### ChaCha20-Poly1305 (AEAD)
-
-Franzen uses the IETF variant of ChaCha20-Poly1305 (RFC 8439) via libsodium's `crypto_aead_chacha20poly1305_ietf_*` API.
-
-| Component | Role | Property |
-|:----------|:-----|:---------|
-| **ChaCha20** | Stream cipher (encryption) | Immune to cache-timing attacks; fast without hardware acceleration (AES-NI); competitive _with_ AES-NI |
-| **Poly1305** | Message Authentication Code | Generates a 16-byte tag per block; any bit-flip in ciphertext → tag verification fails → decryption refused |
-
-Together they provide **AEAD** (Authenticated Encryption with Associated Data): confidentiality _and_ tamper detection in a single pass.
-
-### Argon2id (Key Derivation)
-
-The user's password is never used directly as an encryption key. Instead, Franzen derives the key using **Argon2id** (winner of the 2015 Password Hashing Competition):
-
-| Property | Benefit |
-|:---------|:--------|
-| **Memory-hard** | Requires significant RAM per hash — makes ASIC/FPGA/GPU brute-force attacks prohibitively expensive |
-| **Hybrid defense** ("id" variant) | Resists both side-channel attacks and time-memory trade-off attacks |
-| **Configurable** | `opslimit` (CPU passes) and `memlimit` (RAM) are stored in the file header and can scale over time |
-
-The Argon2id parameters (salt, opslimit, memlimit) are stored in the file header so that any compatible implementation can re-derive the key.
-
-### Nonce Policy: Why Reuse Is Catastrophic and How Franzen Prevents It
-
-If the same key and nonce are used to encrypt two different messages with a stream cipher, the keystreams are identical. An attacker who obtains both ciphertexts can XOR them to recover the XOR of the plaintexts — effectively breaking confidentiality.
-
-Franzen enforces a strict **unique random nonce** policy:
-
-| Scope | Nonce | Generation |
-|:------|:------|:-----------|
-| File header | 12 bytes | Random at creation |
-| Each data block | 12 bytes | Random at write time |
-| Each footer | 12 bytes | Random at write time |
-
-This means encrypting the exact same file twice with the same password produces completely different output at the binary level. Because nonces are generated independently for each block, blocks can be written in any order (parallel threads) or rewritten (overwrite operations) without risk of nonce reuse.
+- **ChaCha20-Poly1305** (IETF, RFC 8439): confidentiality and tamper detection in one pass, a 16-byte tag per block. No lookup tables, so no cache-timing leaks. The data blocks are encrypted with no associated data; the header and the footers are authenticated as associated data.
+- **Argon2id** (RFC 9106): memory-hard key derivation, so every guess costs a lot of RAM. zpaqfranz uses 3 passes and 256 MB, with a random 16-byte salt per file (a multipart archive: the salt of its first part); the key is derived once per run and kept for all threads and parts. The two parameters are stored in the header: change them, and the key comes out different and the password check fails.
+- **Nonces**: a fresh random 12-byte nonce every time a block, a footer or the header is written, also when a block is rewritten in place. The same file encrypted twice with the same password gives completely different bytes (the salt is random too). With random 96-bit nonces the usual safety limit is about 2³² blocks per key: 256 TB with 64 KB blocks.
 
 ---
 
-## File Format Specification (V3)
+## File Format Specification (Version 4)
 
-### A. Header (Offset 0x00, 144 bytes)
+Files written today are **version 4**. Version 3 (the same layout, before the `FRENZEN` magic existed) is still read. All numbers are little-endian.
 
-The header is written once at file creation and is **never modified** afterwards.
+**Header** (offset 0, 144 bytes, written once, never modified):
 
-| Offset | Size (bytes) | Field | Description |
-|-------:|-------------:|:------|:------------|
-| 0 | 8 | `magic` | `"FRANZEN\x1a"` — format identification |
-| 8 | 16 | `header_auth_tag` | Poly1305 authentication tag for header fields |
-| 24 | 16 | `salt` | Random salt for Argon2id key derivation |
-| 40 | 16 | `key_check` | Encrypted null-message — used for fast password verification |
-| 56 | 8 | `block_size` | Plaintext block size in bytes (default: 65536 = 64 KB) |
-| 64 | 32 | `reserved_1` | Reserved for future use (zero-filled) |
-| 96 | 8 | `opslimit` | Argon2id CPU cost parameter |
-| 104 | 8 | `memlimit` | Argon2id memory cost parameter (bytes) |
-| 112 | 20 | `reserved_2` | Reserved for future use (zero-filled) |
-| 132 | 12 | `header_nonce` | Nonce used for header authentication |
+| Offset | Size | Field | Description |
+|-------:|-----:|:------|:------------|
+| 0 | 8 | `magic` | `"FRANZEN\x1a"` (Franzen only) or `"FRENZEN\x1a"` (AES inside + Franzen) |
+| 8 | 16 | `auth_tag` | Poly1305 tag over `key_check_tag`, `salt`, `block_size`, `quickhash`, `version`, `pad` |
+| 24 | 16 | `salt` | Random salt for Argon2id |
+| 40 | 16 | `key_check_tag` | Tag of an empty message: a fast check of the password |
+| 56 | 8 | `block_size` | Plaintext block size (default 65,536; a power of two from 4 KB to 16 MB) |
+| 64 | 16 | reserved | Zero |
+| 80 | 8 | `quickhash` | Reserved (currently zero) |
+| 88 | 8 | `version` | 4 (3 is still read) |
+| 96 | 8 | `opslimit` | Argon2id passes |
+| 104 | 8 | `memlimit` | Argon2id memory (bytes) |
+| 112 | 16 | reserved | Zero |
+| 128 | 4 | `pad` | Zero |
+| 132 | 12 | `header_nonce` | Nonce of the password check and of the header tag |
 
-**Total: 144 bytes.**
+**Data block** (repeated): `[nonce 12 B][ciphertext N B + Poly1305 tag 16 B]`, with _N_ ≤ `block_size`; the last block of each update may be shorter (no padding). A full block takes 65,564 bytes on disk.
 
-### B. Data Block (variable size, repeated)
+**Footer** (84 bytes, a new one at the end of every update; the old ones stay):
 
-Each block encrypts up to `block_size` bytes of plaintext. The final block of a segment may be smaller (no padding).
-
-| Component | Size (bytes) | Description |
-|:----------|-------------:|:------------|
-| `nonce` | 12 | Unique random nonce for this block |
-| `ciphertext` | _N_ + 16 | Encrypted plaintext (_N_ ≤ `block_size`) + 16-byte Poly1305 auth tag |
-
-**Full block on disk:** 12 + 65536 + 16 = **65564 bytes** (28 bytes overhead per 64 KB).
-
-**Overhead ratio:** 28 / 65536 = **0.043%** — negligible.
-
-### C. Footer (84 bytes, at end of file)
-
-The footer contains the mutable file state. It is rewritten on every close after modification.
-
-| Offset¹ | Size (bytes) | Field | Description |
-|--------:|-------------:|:------|:------------|
-| +0 | 8 | `file_data_size` | Total logical plaintext size (across all segments) |
+| Offset | Size | Field | Description |
+|-------:|-----:|:------|:------------|
+| +0 | 8 | `file_data_size` | Total logical plaintext size (all segments) |
 | +8 | 8 | `crc32` | Reserved (currently zero) |
 | +16 | 8 | `prefix_crc32` | Reserved (currently zero) |
 | +24 | 8 | `prefix_size` | Reserved (currently zero) |
-| +32 | 8 | `segment_count` | Number of append operations (V3) |
-| +40 | 8 | `segment_data_size` | Plaintext size of the most recent segment (V3) |
-| +48 | 8 | `segment_start_offset` | Physical file offset where the most recent segment begins (V3) |
-| +56 | 12 | `footer_nonce` | Nonce for footer authentication |
-| +68 | 16 | `footer_auth_tag` | Poly1305 tag authenticating all footer fields |
+| +32 | 8 | `segment_count` | Number of updates (segments) |
+| +40 | 8 | `segment_data_size` | Plaintext size of the most recent segment |
+| +48 | 8 | `segment_start_offset` | Physical offset where the most recent segment begins |
+| +56 | 12 | `footer_nonce` | Nonce of the footer tag |
+| +68 | 16 | `footer_auth_tag` | Poly1305 tag over the seven fields above |
 
-**Total: 84 bytes.**
-
-¹ Offsets are relative to the start of the footer structure, not the start of the file.
-
-### Complete File Layout (Single Segment)
-
-```
-Offset 0x000                          ┌─────────────────────────────┐
-                                      │  Header (144 bytes)         │
-                                      │  magic, salt, key_check,    │
-                                      │  block_size, argon2 params  │
-Offset 0x090                          ├─────────────────────────────┤
-                                      │  Block 0                    │
-                                      │  [nonce 12B][cipher+tag]    │
-                                      ├─────────────────────────────┤
-                                      │  Block 1                    │
-                                      │  [nonce 12B][cipher+tag]    │
-                                      ├─────────────────────────────┤
-                                      │       ... more blocks ...   │
-                                      ├─────────────────────────────┤
-                                      │  Block N (last, ≤ 64 KB)   │
-                                      │  [nonce 12B][cipher+tag]    │
-                                      ├─────────────────────────────┤
-                                      │  Footer (84 bytes)          │
-                                      │  file_data_size, segments,  │
-                                      │  nonce, auth_tag            │
-                                      └─────────────────────────────┘
-```
-
-### Multi-Segment File Layout (After Appends)
-
-```
-[Header 144B]
-[Segment 1: blocks 0..K]  [Footer₁ 84B]    ← orphaned, left in place
-[Segment 2: blocks 0..M]  [Footer₂ 84B]    ← orphaned
-[Segment 3: blocks 0..P]  [Footer₃ 84B]    ← active footer (EOF)
-```
-
-The active footer (always the last 84 bytes of the file) stores the total `file_data_size` across all segments and the physical location of the most recent segment. The segment cache, built at open time, reconstructs the complete logical-to-physical mapping.
+**Overhead**: 28 bytes per 64 KB block (0.043%), plus 228 bytes (header and footer), plus 84 bytes for every further update. A 1 GiB file written in one go: 458,980 bytes.
 
 ---
 
-## Performance Benchmarks
-
-### Test Environment
-
-| Component | Specification |
-|:----------|:-------------|
-| **CPU** | AMD Ryzen 9 7950X3D (16 cores / 32 threads) |
-| **Threads used** | 16 |
-| **Storage** | NVMe Gen 5 (source and destination on separate NVMe drives) |
-| **OS** | Windows (Volume Shadow Copy for live system imaging) |
-
-### Test Scenario
-
-Full system image backup of an encrypted Windows partition via VSS (Volume Shadow Copy), including NTFS metadata. The pipeline performs deduplication, LZMA compression, and encryption in a single pass:
-
-```
-Source partition:   252.55 GB  (235 GB formatted)
-NTFS used space:   180.45 GB  (168 GB actual data)
-After dedup:       145.41 GB  (19.4% deduplication ratio)
-After compression:  86.48 GB  (40.5% compression ratio)
-Total time:        11 min 56 sec
-```
-
-### Throughput by Encryption Mode
-
-All benchmarks use the same source data, same compression settings, same thread count.
-
-| Encryption Mode | Throughput | vs. Baseline | Notes |
-|:----------------|----------:|:-------------|:------|
-| **None** (plain zpaq) | 308.62 MB/s | — | Baseline: no encryption |
-| **Franzen only** (ChaCha20-Poly1305) | 317.24 MB/s | ~103%* | Single encryption layer |
-| **AES-256 only** (zpaq native) | 296.69 MB/s | ~96% | Single encryption layer |
-| **AES + Franzen** (double encryption) | 240.22 MB/s | ~78% | Two independent cipher layers |
-
-_*The slight speed increase of Franzen-only over the unencrypted baseline falls within measurement variance (OS caching, I/O scheduling, VSS overhead). It indicates that ChaCha20-Poly1305 overhead on modern CPUs is effectively invisible — masked entirely by disk I/O and compression latency._
-
-### Analysis
-
-**Single layer** — Activating either AES-256 or Franzen costs essentially nothing. Modern CPUs handle both ciphers so efficiently that the bottleneck remains the storage medium and the compression algorithm.
-
-**Double layer** — The "Zero-Knowledge" double encryption mode drops throughput to ~240 MB/s, a ~22% decrease from baseline. For context, this throughput still processes a full 168 GB system backup in under 12 minutes while simultaneously performing deduplication, LZMA compression, and two layers of authenticated encryption.
-
-**I/O bound, not CPU bound** — The dominant cost at double encryption is the doubled write I/O (both `.zpaq` and `.zpaq.franzen` are written in parallel). On systems with separate source and destination drives, throughput is limited by the destination NVMe's sustained write speed, not by cipher computation.
-
----
-
-## Operational Details
-
-### Current Development Behavior: Redundancy Mode
-
-During the maturation phase of the Franzen format, the system enforces a redundancy policy:
-
-- When encrypting `backup.zpaq`, the system generates `backup.zpaq.franzen` **and keeps** the original `backup.zpaq`.
-- **Storage impact:** This temporarily doubles the space requirement (~100% redundancy).
-- **Verification workflow:** Administrators can decrypt the `.franzen` file to a temporary location and perform a byte-for-byte comparison against the original `.zpaq`, guaranteeing absolute correctness of the encryption layer.
-- **Future roadmap:** Redundancy will become optional once the format is deemed fully stable, allowing deletion of the source `.zpaq` after successful encryption.
-
-### Threat Model
+## Threat Model
 
 **Franzen protects against:**
 
-| Threat | Mitigation |
-|:-------|:-----------|
-| Unauthorized access to data at rest | ChaCha20-Poly1305 encryption with Argon2id-derived key |
-| Silent data corruption (bit-rot) | Per-block Poly1305 authentication tags detect any modification |
-| Malicious tampering | Footer authentication prevents metadata manipulation |
-| Brute-force password attacks | Argon2id's memory-hardness makes GPU/ASIC attacks prohibitively expensive |
-| Nonce-reuse attacks | Unique random nonce per block, per footer, per header |
-| Interrupted writes / partial corruption | Append-only architecture preserves all previous valid data |
+- Unauthorized access to the data at rest (ChaCha20-Poly1305, with an Argon2id-derived key).
+- Silent data corruption (bit rot): the tag of every block detects it.
+- Altered bytes in the data blocks, in the footers and in the header fields that matter.
+- Brute-force password guessing: 256 MB of RAM and 3 passes for every guess.
+- Nonce reuse: a fresh random nonce for everything written.
+- Interrupted writes: the previous updates stay intact and readable.
 
-**Franzen does _not_ protect against (but offers mitigations):**
+**Franzen does _not_ protect against:**
 
-#### Key extraction from running process memory
+- **Block reordering.** Whole blocks swapped, repeated or moved (also between the parts of a multipart archive, which share one key) are not noticed by Franzen. Inside a zpaq archive, zpaq's own hashes catch it (`t`, `x`). For a file encrypted with the standalone `franzen` command, keep a hash of the original if this matters.
+- **Older copies (rollback).** An older, complete version of the file, or the file cut back to one of its earlier footers, is a valid Franzen file. To know you have the latest version, compare sizes or hashes with what you expect.
 
-The derived encryption key must exist in RAM during encryption and decryption. An attacker with access to a memory dump (or a forensic tool on a running system) could potentially extract it.
-
-**Mitigation:** zpaqfranz provides a `-memzero` switch that actively overwrites sensitive memory regions (keys, plaintext buffers, nonces) with zeros as soon as they are no longer needed. This is not a complete solution — the key must still be in memory while operations are in progress — but it significantly reduces the attack window and prevents keys from lingering in freed memory pages.
-
-#### Compromised host OS
-
-If the attacker controls the operating system, they can intercept keys, plaintext, or passwords at input time. No userspace encryption can defend against a compromised kernel.
-
-**Mitigation (password hygiene):** On any system — not just zpaqfranz — avoid passing passwords as command-line arguments (e.g., `-key pippo`). On Linux and macOS, command-line arguments are visible to all users via `ps` and are typically saved in the shell history file (`~/.bash_history`, `~/.zsh_history`, etc.).
-
-Best practices:
-
-- **Enter passwords interactively** — when `-key` or `-franzen` is specified without a value, zpaqfranz prompts for the password on the console (no echo).
-- **Disable shell history** for the session: `set +o history` (bash) or `setopt HIST_IGNORE_SPACE` (zsh, then prefix the command with a space).
-- **Use environment variables** if scripting is required, and unset them immediately after.
-
-This is not specific to zpaqfranz and does not protect against a kernel-level attacker, but it eliminates the most common credential leakage vector.
-
-#### Weak passwords
-
-Argon2id dramatically slows brute-force attacks, but it cannot compensate for a fundamentally weak password.
-
-**Mitigation (password quality analysis):** The `zpaqfranz franzen dump` command includes a heuristic password strength evaluator that analyzes entropy, character diversity, and estimated brute-force time. Example output for a weak password:
-
-```
-Password Analysis
-Length               :    5 characters
-Lowercase            :    5
-Uppercase            :    0
-Digits               :    0
-Special              :    0
-Char types           :    1/4
-Charset size         :   26
-Entropy              : 1.37 bit/char
-Security bits        : 23.5
-Search space         : 10^7.1 combinations
-Brute force time     : INSTANT @ 10^9 attempts/s
-WARNING              : Low variance (>50% same char type)!
-Score                :    0/100
-Verdict              : WEAK - Choose a better password!
-```
-
-The scorer evaluates length, character class diversity (lowercase, uppercase, digits, special), per-character entropy, total security bits, and estimated brute-force time at 10⁹ attempts/second. Passwords below the minimum threshold (8 characters) are flagged immediately.
-
-**Mitigation (keyfile for AES layer):** For the inner AES-256 encryption layer, zpaqfranz supports a `-keyfile` option that combines a file's content with the password to derive the encryption key. This provides two-factor key derivation: _something you know_ (password) + _something you have_ (keyfile).
-
-Requirements for the keyfile:
-
-| Constraint | Value |
-|:-----------|:------|
-| Minimum size | 4 KB |
-| Maximum size | 50 MB |
-| Minimum entropy | Checked automatically; low-entropy files are rejected |
-
-zpaqfranz computes the file's Shannon entropy and rejects files that don't meet the threshold:
-
-```
-> zpaqfranz work keyfile myfile.bin
-Entropy: 5.6684 bit/byte : Not suitable — entropy too low, choose a better one
-```
-
-Internally, the keyfile is hashed with WHIRLPOOL, encoded to Base58, and combined with the password before key derivation. A good keyfile is any high-entropy binary file: a JPEG photo, a `.zip` archive, an audio clip. Text files and files with repetitive content will be rejected.
-
-> **Tip:** Keep a backup of your keyfile. If you lose it, the data is irrecoverable — even if you remember the password.
-
-#### Traffic analysis
-
-File size, access timestamps, and I/O patterns are visible to anyone with filesystem access. Franzen does not attempt to hide these metadata — it encrypts _content_, not _existence_.
+  These two are limits of integrity, not of confidentiality: in neither case can anyone read the data without the password (see [What Franzen is for](#how-safe-is-it)).
+- **A key in the memory of the running process.** The key must be in RAM while data is encrypted and decrypted; a memory dump of the running process can contain it. `-memzero` wipes keys and buffers as soon as they are no longer needed (slower): it shortens the window, it does not close it.
+- **A compromised operating system.** Whoever controls the system can read keys, plaintext and passwords as they are typed. No user-space encryption can defend against that.
+- **Weak passwords.** Argon2id slows guessing down; it cannot make a weak password strong (see [Passwords](#passwords)).
+- **Traffic analysis.** File sizes, timestamps and I/O patterns stay visible: Franzen encrypts the _content_, not the _existence_ of the data.
 
 ---
 
-## Dependencies & Runtime Configuration
-
-### About Libsodium
-
-**[Libsodium](https://doc.libsodium.org/)** is the de-facto standard for modern cryptography in software. It provides only secure-by-default primitives (Curve25519, ChaCha20, Poly1305, Argon2, BLAKE2) and is designed to be hard to misuse. Implementations are resistant to timing side-channel attacks. It is used in production by Google, Discord, and countless open-source projects.
-
-By building on libsodium, Franzen inherits a battle-tested, expert-audited cryptographic foundation.
-
-### Windows
-
-`zpaqfranz` handles the `libsodium.dll` dependency through three mechanisms:
-
-1. **Pre-existing DLL** — If `libsodium.dll` is in the executable's directory or the system PATH, it is loaded immediately.
-2. **Automatic download** — If missing, `zpaqfranz.exe` downloads the correct version from the author's repository, verifies its hash against an internal whitelist, and loads it.
-3. **Embedded (air-gapped systems)** — The `zpaqfranz-full.exe` variant contains `libsodium.dll` embedded as a resource. On first run, it extracts the DLL to the current directory automatically — no network access required.
-
-### Linux, macOS, BSD
-
-The standard dynamic-linking approach:
-
-```bash
-# Debian/Ubuntu
-apt install libsodium23
-
-# macOS
-brew install libsodium
-
-# Arch Linux
-pacman -S libsodium
-```
-
-The library must be in the standard library path (`LD_LIBRARY_PATH`, `/usr/lib`, etc.) for `zpaqfranz` to locate it.
-
----
-
-## Technical Reference
-
-### Key Constants
-
-| Constant | Value | Description |
-|:---------|------:|:------------|
-| `MAGIC_BYTES` | `"FRANZEN\x1a"` | 8-byte file identification |
-| `block_size` (default) | 65536 | 64 KB plaintext per block |
-| Nonce length | 12 | IETF ChaCha20-Poly1305 standard |
-| Auth tag length | 16 | Poly1305 MAC |
-| Header size | 144 | Immutable, written once |
-| Footer size | 84 | Rewritten on every modification |
-| Block overhead | 28 | 12 (nonce) + 16 (tag) per block |
-
-### Disk Overhead Calculation
-
-For a file of _S_ bytes with block size _B_ = 65536:
-
-```
-Number of blocks  = ⌈S / B⌉
-Block overhead    = 28 × ⌈S / B⌉  bytes
-Fixed overhead    = 144 (header) + 84 (footer) = 228 bytes
-Total overhead    = 236 + 28 × ⌈S / B⌉
-
-Example: 1 GB file (1,073,741,824 bytes)
-  Blocks     = 16,384
-  Overhead   = 228 + 28 × 16,384 = 458,980 bytes ≈ 448 KB
-  Ratio      = 0.043%
-```
-
-### API Entry Points (C++ class `franzcri`)
-
-| Method | Description |
-|:-------|:------------|
-| `open(filename, create_new)` | Open or create a Franzen file |
-| `close()` | Flush, write footer (if modified), release handle |
-| `write(buffer, size)` | Append plaintext data (encrypts to blocks) |
-| `writeat(offset, buffer, size)` | Overwrite existing data at logical offset |
-| `read_at_to(buffer, size, offset)` | Decrypt and read data at logical offset |
-| `decrypt_to_buffer(buffer, size)` | Decrypt entire file into memory |
-| `encode_parallela(in, out, threads)` | Multi-threaded encryption of an entire file |
-| `decode_parallela(in, out, threads)` | Multi-threaded decryption of an entire file |
-| `get_file_data_size()` | Returns total logical plaintext size |
-
-### Diagnostic Tool: `franzen dump`
-
-The `zpaqfranz franzen dump` command provides a complete inspection of a `.franzen` file's structure, including header fields, footer state, block map, and password quality analysis. This is invaluable for debugging, auditing, and verifying file integrity.
-
-Example (truncated for brevity):
-
-```
-> zpaqfranz franzen dump z:\uno.zpaq.franzen -franzen pippo
-
-FRANZEN FILE DUMP
-=========================================================================
-HEADER: MAGIC & AUTH
-  magic            [8] : FRANZEN\x1A
-  auth_tag        [16] : 5DABF472847B328E481301EA6DEC4E52
-  salt            [16] : EBFE062C00F1749E0D11C60CB586B96A
-  key_check_tag   [16] : EAA8228F536404C00AA39242743968F6
-
-HEADER: METADATA
-  block_size           : 65.536 bytes (64.00 KB)
-  version              : 3
-
-HEADER: KEY DERIVATION (Argon2)
-  pwhash_opslimit      : 3
-  pwhash_memlimit      : 268.435.456 bytes (256.00 MB)
-  strength             : MODERATE (balanced)
-
-FOOTER: VARIABLE DATA
-  file_data_size       : 1.429.354.145 bytes (1.33 GB)
-
-BLOCK STRUCTURE
-  num_blocks           : 21.811
-  num_full_blocks      : 21.810
-  last_block_data_size : 13.985 bytes
-  full_block_on_disk   : 65.564 bytes
-  encryption_overhead  : 610.936 bytes (0.04%)
-
-BLOCKS MAP (first 10 and last 5)
-  Block#     File_Offset     Data_Offset     Data_Size  Disk_Size
-       0             144               0        65.536     65.564
-       1          65.708          65.536        65.536     65.564
-       2         131.272         131.072        65.536     65.564
-     ...
-  21.810     1.429.950.984   1.429.340.160      13.985     14.013 *
-  (* = partial/variable size block)
-```
-
-The block map shows exactly where each encrypted block sits on disk and which logical byte range it covers — useful for forensic analysis or manual recovery.
-
+_Franzen is part of [zpaqfranz](https://github.com/fcorbelli/zpaqfranz), a Swiss Army knife for backup and archiving._
