@@ -87,7 +87,7 @@ A recent libsodium is still faster on the bare cipher (its Poly1305 is vectorize
   - **32-bit Windows, NAS, ESXi**: these builds have no libsodium support. There `-libsodium` and `-sodiumcheck` stop at once with an error (exit code 2), and nothing is done.
 - For who compiles: libsodium support is under `#define ZPAQLIBSODIUM`; comment it out to build without it.
 
-The "open" build of zpaqfranz has no Franzen at all: `-franzen` stops with an error, and nothing is written.
+The "open" build of zpaqfranz does have Franzen now.
 
 ---
 
