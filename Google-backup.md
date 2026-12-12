@@ -445,6 +445,4 @@ Nothing to worry about, really.
 
 And yes, you can! 😄 
 
-Here's the long, boring, step-by-step explanation (aka: the spiegone)
-
-[[Google backup on your own project](https://github.com/fcorbelli/zpaqfranz/wiki/Google-backup-on-your-own-project)](https://github.com/fcorbelli/zpaqfranz/wiki/Google-backup-on-your-own-project)
+[The spiegone: Google backup on your own project with the step-by-step explanation ](https://github.com/fcorbelli/zpaqfranz/wiki/Google-backup-on-your-own-project)
