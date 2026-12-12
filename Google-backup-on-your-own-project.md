@@ -186,7 +186,7 @@ If you already had a token of the built-in client in the same place, zpaqfranz s
 zpaqfranz uploads with the **token**, a file on your disk (a kind of "password for Google"): the one named in the terminal above, or the one you give with `-googletoken`.
 On another computer, after a reinstall, or if you delete it, it is not there.
 
-- **Keep the token.** It is "the password" to upload your backups (and to read and delete them). As long as you have it, the JSON is not needed for anything: you could even delete it.
+- **Keep the token.** It is "the password" to upload your backups (and to read them back). As long as you have it, the JSON is not needed for anything: you could even delete it.
 - **Keep the JSON too**, somewhere safe, not with the backups. If you lose the token, the next run with `-googleclient file.json` makes a new one, with a new authorization in the browser.
   Nobody stops you from deleting the token by hand on purpose, say to switch between my project and yours (simpler: two token files, picked with `-googletoken`).
   Careful: with no token and no `-googleclient`, zpaqfranz authorizes with **my** client. A scheduled `cloudgoogle` does not get yours back by itself.
