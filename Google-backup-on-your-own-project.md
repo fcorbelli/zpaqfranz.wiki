@@ -38,17 +38,16 @@ So go by feel: follow the logic of each step, rather than every single click.
 
 Open **https://console.cloud.google.com/projectcreate**, signed in with the Google account whose Drive will receive the backups (the first time, Google asks you to accept its terms). Give the project a name, say `My backup`, and press **Create**.
 
-![New project](01_new_project.png)
-
+![New project](https://github.com/user-attachments/assets/20c5465b-a664-4769-8fb9-bfe53f048bb8)
 ## 2. Turn on the Google Drive API
 
 Open **https://console.cloud.google.com/apis/library/drive.googleapis.com** (check at the top that your new project is selected) and press **Enable**.
 
-![Enable the Drive API](02_drive_api_enable.png)
+![Enable the Drive API](https://github.com/user-attachments/assets/4c2838ea-c5cf-4245-bd26-c93f93218f7c)
 
 The page that follows says **Status: Enabled**.
 
-![Drive API enabled](03_drive_api_enabled.png)
+![Drive API enabled](https://github.com/user-attachments/assets/b08f6596-6126-48bc-8af2-789cb5a6db48)
 
 ## 3. The name of your app (Google Auth Platform)
 
@@ -56,19 +55,19 @@ Open **https://console.cloud.google.com/auth/overview** and press **Get started*
 
 1. **App Information**: the app name (Google shows it when you authorize, say `My backup`) and your e-mail as user support e-mail. **Next**.
 
-   ![App information](04_app_information.png)
+   ![App information](https://github.com/user-attachments/assets/40613784-4c02-454d-8aab-50cc24bbaa00)
 
 2. **Audience**: **External** (an ordinary Gmail account). With Google Workspace, if only people of your company will use it: **Internal**. **Next**.
 
-   ![Audience](05_audience_external.png)
+   ![Audience](https://github.com/user-attachments/assets/0e01928c-b2a8-44ed-a426-b096fcee2ed4)
 
 3. **Contact Information**: your e-mail again. **Next**.
 
-   ![Contact](06_contact.png)
+   ![Contact](https://github.com/user-attachments/assets/267d7e49-8fe1-4241-a625-6ad932444168)
 
 4. **Finish**: tick *I agree to the Google API Services: User Data Policy*, **Continue**, then **Create**.
 
-   ![Finish](07_finish_agree.png)
+   ![Finish](https://github.com/user-attachments/assets/77671051-c8af-4de1-87b6-e75772dff348)
 
 ## 4. The permission: drive.file, nothing else
 
@@ -78,11 +77,11 @@ You want it to touch only files on the Drive (that much it needs, or it could no
 
 Open **https://console.cloud.google.com/auth/scopes**, press **Add or remove scopes**, type `drive.file` in the filter, tick the line *Google Drive API .../auth/drive.file*, press **Update**.
 
-![The drive.file scope](08_scope_drive_file.png)
+![The drive.file scope](https://github.com/user-attachments/assets/588e24ed-906b-4f13-8925-6eb2d49def68)
 
 The scope is now among **Your non-sensitive scopes**. Scroll down and press **Save**.
 
-![Scope saved](09_scope_saved.png)
+![Scope saved](https://github.com/user-attachments/assets/4098ab9e-1813-40bd-8dd7-6b43586a9ba8)
 
 `drive.file` lets zpaqfranz see only the files it makes itself: not the rest of your Drive.
 Instead of a free hand on the whole Drive, the access is limited to what zpaqfranz uploaded.
@@ -105,7 +104,7 @@ Open **https://console.cloud.google.com/auth/branding** and fill in:
 
 then **Save**. (Any page of yours works as well, with its domain.) **Do not upload a logo**: with a logo Google wants a verification of the app, which takes days.
 
-![Branding links](10_branding_links.png)
+![Branding links](https://github.com/user-attachments/assets/4bef2242-809d-4511-924f-ca075c81804e)
 
 ## 6. Publish the app: do not skip it
 
@@ -117,11 +116,11 @@ You want your project in production.
 
 Open **https://console.cloud.google.com/auth/audience**, press **Publish app**, then **Confirm**.
 
-![Publish](11_publish_dialog.png)
+![Publish](https://github.com/user-attachments/assets/1f4d7eba-21e9-4365-b1ac-b1dcebd0c79b)
 
 The status becomes **In production**.
 
-![In production](12_in_production.png)
+![In production](https://github.com/user-attachments/assets/a5bb7ba7-47a9-4fcf-9869-df35609d54bd)
 
 **Why it matters.** An app left in *Testing* works, but Google refuses its tokens after **7 days**: the first backup goes well, the one a week later fails. Publish it **before** you authorize zpaqfranz. With only `drive.file`, no logo and fewer than 10 domains no verification is needed (the dialog says so), and Google shows no "unverified app" warning. Internal apps (Workspace) have no Testing at all.
 
@@ -139,11 +138,11 @@ Keep this JSON file: it makes a new token without going back to the console (see
 
 Open **https://console.cloud.google.com/auth/clients/create**. Application type: **Desktop app**. Name: whatever you like (only you see it), say `zpaqfranz`. Press **Create**.
 
-![Desktop app](13_client_desktop.png)
+![Desktop app](https://github.com/user-attachments/assets/c0cb9b8b-323a-4e2c-b396-9689efad57fb)
 
 In the window that opens press **Download JSON** **before** pressing OK: **once this window is closed, Google never shows the secret again**. You get a file named like `client_secret_123456789012-abc...apps.googleusercontent.com.json`: keep it in a folder of yours, not among the data of the backup.
 
-![Download JSON](14_client_download_json.png)
+![Download JSON](https://github.com/user-attachments/assets/3a395b3c-a566-49f3-a6a1-1e9cce184787)
 
 ## 8. zpaqfranz: authorize once
 
@@ -160,15 +159,15 @@ zpaqfranz work google -googleclient c:\cred\client_secret_123456789012-abc.apps.
 
 The browser opens on the Google page, with the name of **your** app. Choose the account:
 
-![Choose the account](15_consent_account.png)
+![Choose the account](https://github.com/user-attachments/assets/d1f878c6-5147-40c0-879c-e79ed9e18ec8)
 
 then **Continue**:
 
-![Continue](16_consent_continue.png)
+![Continue](https://github.com/user-attachments/assets/f2db1efa-3986-43ae-a872-34938f79ad4f)
 
 The page says `zpaqfranz: authorized. You can close this page`.
 
-![Authorized](17_authorized.png)
+![Authorized](https://github.com/user-attachments/assets/9ca492ec-51cc-4316-80dd-a04badb6a269)
 
 In the terminal:
 
@@ -207,7 +206,7 @@ The same line as with the built-in client. The first run of a backup that alread
 
 In the Drive the backups of your project are in **myzpaqfranz**, the ones of the built-in client stay in **zpaqfranz**:
 
-![Two folders](18_drive_two_folders.png)
+![Two folders](https://github.com/user-attachments/assets/57c11e25-9c34-4e69-8418-640063ba8e18)
 
 (The Drive is shown in the language of the account.)
 
