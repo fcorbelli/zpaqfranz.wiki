@@ -434,5 +434,17 @@ rc: 0 good, 1 to look at (complete, but with something to see), 2 not good. `wor
 ## Not yet
 
 - **one backup on more accounts** (two or three free accounts as one bigger Drive): planned, the folders already end with `_001` for it;
-- **deleting old backups** from the Drive: not done (the browser does it); as now I don't think to implement a "delete-something" in zpaqfranz, at all
-- the open version and the static NAS builds have no `cloudgoogle`.
+
+# Finally, for the paranoid (just like me)
+
+By default, the `cloudgoogle` command uses *my* Google Cloud project.
+
+Nothing to worry about, really.
+
+**BUT** if you're as paranoid as I am, you may want to use your very own Google Cloud project instead.
+
+And yes, you can! 😄 
+
+Here's the long, boring, step-by-step explanation (aka: the spiegone)
+
+[[Google backup on your own project](https://github.com/fcorbelli/zpaqfranz/wiki/Google-backup-on-your-own-project)](https://github.com/fcorbelli/zpaqfranz/wiki/Google-backup-on-your-own-project)
