@@ -208,7 +208,7 @@ In the Drive the backups of your project are in **myzpaqfranz**, the ones of the
 
 ![Two folders](https://github.com/user-attachments/assets/57c11e25-9c34-4e69-8418-640063ba8e18)
 
-(The Drive is shown in the language of the account.)
+(The Drive is shown in the language of the account. Aka: ITALIAN 😄 )
 
 ---
 
